@@ -1,6 +1,7 @@
-# GenSIE2026-YiDiArCaDe
-## Técnica: Ingeniería de instrucciones (Prompt Engineering)
+# Técnica: Ingeniería de instrucciones (Prompt Engineering)
 
-### Revisión SOTA
+## Revisión SOTA
 
-### Propuesta
+## Propuesta
+
+## Referencias

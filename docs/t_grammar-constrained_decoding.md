@@ -1,6 +1,7 @@
-# GenSIE2026-YiDiArCaDe
-## Técnica: 
+# Técnica: 
 
-### Revisión SOTA
+## Revisión SOTA
 
-### Propuesta
+## Propuesta
+
+## Referencias
