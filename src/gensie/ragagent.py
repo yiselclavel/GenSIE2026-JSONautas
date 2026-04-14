@@ -4,6 +4,7 @@ from typing import Any, Dict
 from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
+from gensie.baseline import BasicAgent                          
 
 
 class RAGAgent(GenSIEAgent):
@@ -12,9 +13,8 @@ class RAGAgent(GenSIEAgent):
     Configurable via environment variables:
     - OPENAI_BASE_URL: (Optional) Custom endpoint for local LLMs.
     - OPENAI_API_KEY: (Required) Your API key.
+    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
     """
-    OPENAI_API_KEY="your-api-key"
-    OPENAI_BASE_URL="http://localhost:1234/v1"
 
     def __init__(self):
         self.client = OpenAI(
@@ -36,6 +36,8 @@ class RAGAgent(GenSIEAgent):
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt},
             ],
+            temperature=0.0,  # Ensure deterministic output for evaluation
+            reasoning_effort="medium",  # Optional parameter for RAG agents 
             response_format={
                 "type": "json_schema",
                 "json_schema": {
@@ -65,8 +67,8 @@ class OfficialParticipant(Participant):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
             "baseline": BasicAgent(),
-            "rag": MyCustomAgent(),
-            "pipeline3": AnotherAgent(),
+            "rag": RAGAgent(),
+           # "pipeline3": AnotherAgent(),
         }
 
     def get_info(self) -> ParticipantInfo:
@@ -89,3 +91,18 @@ class OfficialParticipant(Participant):
             # Fallback to default if pipeline not found, or raise error
             return self.pipelines["baseline"]
         return self.pipelines[pipeline_name]
+
+
+def app():
+    """Main entry point for testing the RAGAgent."""
+    participant = OfficialParticipant()
+    info = participant.get_info()
+    print(f"Team: {info.team_name}")
+    print(f"Institution: {info.institution}")
+    print("Pipelines:")
+    for pipeline in info.pipelines:
+        print(f"  - {pipeline.name}: {pipeline.description}")
+
+
+if __name__ == "__main__":
+    app()
