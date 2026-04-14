@@ -68,15 +68,16 @@ class OfficialParticipant(Participant):
 
     def get_info(self) -> ParticipantInfo:
         return ParticipantInfo(
-            team_name="GenSIE Baseline Team",
-            institution="Official",
+            team_name="GenSIE Test Team",
+            institution="UHO-UO-UCI",
             pipelines=[
                 PipelineInfo(
                     name="baseline",
                     description="Standard OpenAI agent using structured outputs."
                 ),
                 # Add descriptions for your other pipelines here:
-                # PipelineInfo(name="pipeline2", description="My advanced RAG agent"),
+                PipelineInfo(name="rag", description="My advanced RAG agent"),
+                PipelineInfo(name="pipeline3", description="My advanced agent"),
             ]
         )
 

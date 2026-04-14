@@ -3,8 +3,7 @@ import json
 from typing import Any, Dict
 from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
-from gensie.task import Task
-from gensie.baseline import BasicAgent                          
+from gensie.task import Task                     
 
 
 class RAGAgent(GenSIEAgent):
@@ -26,7 +25,7 @@ class RAGAgent(GenSIEAgent):
         """
         Executes the extraction using OpenAI's response_format for strict schema compliance.
         """
-        system_prompt = "You are a precise data extraction agent."
+        system_prompt = os.open("src\gensie\system_prompt_rag.md")
         prompt = task.get_input_prompt()
 
         # Call OpenAI with the task's JSON schema
@@ -66,15 +65,14 @@ class OfficialParticipant(Participant):
     def __init__(self):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
-            "baseline": BasicAgent(),
             "rag": RAGAgent(),
            # "pipeline3": AnotherAgent(),
         }
 
     def get_info(self) -> ParticipantInfo:
         return ParticipantInfo(
-            team_name="GenSIE Baseline Team",
-            institution="Official",
+            team_name="GenSIE Genes Team",
+            institution="UHO-UO-UCI",
             pipelines=[
                 PipelineInfo(
                     name="baseline",
@@ -82,14 +80,14 @@ class OfficialParticipant(Participant):
                 ),
                 # Add descriptions for your other pipelines here:
                 PipelineInfo(name="rag", description="My advanced RAG agent"),
-                PipelineInfo(name="pipeline3", description="My advanced RAG agent"),
+                PipelineInfo(name="pipeline3", description="My advanced agent"),
             ]
         )
 
     def get_agent(self, pipeline_name: str) -> GenSIEAgent:
         if pipeline_name not in self.pipelines:
             # Fallback to default if pipeline not found, or raise error
-            return self.pipelines["baseline"]
+            return self.pipelines["rags"]
         return self.pipelines[pipeline_name]
 
 
