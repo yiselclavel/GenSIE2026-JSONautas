@@ -1,14 +1,14 @@
 {
-  "team_name": "name",
-  "institution": "University of Holguín - University of Orient",
+  "team_name": "TestN",
+  "institution": "University of Holguín - University of Orient - UCI",
   "pipelines": [
     {
       "name": "baseline",
       "description": "Standard prompt-based extraction."
     },
     {
-      "name": "rag-v1",
-      "description": "RAG pipeline using a local SQLite index of domain manuals."
+      "name": "rag",
+      "description": "RAG pipeline using local vocab for medical domain."
     }
   ]
 }

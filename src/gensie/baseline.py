@@ -62,10 +62,12 @@ class OfficialParticipant(Participant):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
             "baseline": BasicAgent(),
+            "rag": RAGAgent(),
             # "pipeline2": MyCustomAgent(arg1, arg2...),
             # "pipeline3": AnotherAgent(...),
         }
 
+    @app.get("/info")
     def get_info(self) -> ParticipantInfo:
         return ParticipantInfo(
             team_name="GenSIE Test Team",
