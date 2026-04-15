@@ -25,7 +25,10 @@ class RAGAgent(GenSIEAgent):
         """
         Executes the extraction using OpenAI's response_format for strict schema compliance.
         """
-        system_prompt = os.open("src\gensie\system_prompt_rag.md")
+        system_prompt = ""
+        with open('system_prompt_rag.md', 'r', encoding='utf-8') as file:
+            system_prompt = file.read()
+            print(system_prompt)        
         prompt = task.get_input_prompt()
 
         # Call OpenAI with the task's JSON schema
@@ -56,11 +59,9 @@ class RAGAgent(GenSIEAgent):
             return {"error": f"Failed to parse model response: {str(e)}"}
 
 
+"""
 class OfficialParticipant(Participant):
-    """
-    Standard entry point for the competition.
-    Participants can configure up to 3 pipelines here.
-    """
+    
 
     def __init__(self):
         # Default pipeline using the reference BasicAgent
@@ -92,7 +93,7 @@ class OfficialParticipant(Participant):
 
 
 def app():
-    """Main entry point for testing the RAGAgent."""
+    '''Main entry point for testing the RAGAgent.'''
     participant = OfficialParticipant()
     info = participant.get_info()
     print(f"Team: {info.team_name}")
@@ -104,3 +105,4 @@ def app():
 
 if __name__ == "__main__":
     app()
+"""
