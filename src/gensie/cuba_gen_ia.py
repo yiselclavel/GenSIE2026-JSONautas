@@ -1,0 +1,48 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Cargamos las variables de entorno desde el archivo .env usando la librería estándar python-dotenv
+# Esto garantiza que las variables se carguen en os.environ si no están definidas a nivel de SO.
+env_path = Path(__file__).parent.parent.parent / ".env"
+load_dotenv(dotenv_path=env_path)
+
+from gensie.agent import Participant, ParticipantInfo, PipelineInfo, GenSIEAgent
+from gensie.baseline import BasicAgent
+# Importamos la clase que creamos en el paso anterior
+from gensie.qwen_advanced_agent import QwenAdvancedAgent
+
+class CubaGenIAParticipant(Participant):
+    """
+    Punto de entrada oficial para el equipo CubaGenIA.
+    Aquí registramos los pipelines que competirán en GenSIE.
+    """
+
+    def __init__(self):
+        # Registramos nuestros agentes instanciados
+        self.pipelines = {
+            "baseline": BasicAgent(),
+            "qwen_advanced": QwenAdvancedAgent(),
+        }
+
+    def get_info(self) -> ParticipantInfo:
+        return ParticipantInfo(
+            team_name="CubaGenIA",
+            institution="Universidad de Holguin y Universidad de Oriente",  # Cámbialo por el nombre real de tu institución
+            pipelines=[
+                PipelineInfo(
+                    name="baseline",
+                    description="Agente estándar de OpenAI usando Structured Outputs como referencia."
+                ),
+                PipelineInfo(
+                    name="qwen_advanced",
+                    description="Agente avanzado basado en Qwen 3 14B con estrategia de Chain of Thought (Pre-generada) y penalización de alucinaciones."
+                ),
+            ]
+        )
+
+    def get_agent(self, pipeline_name: str) -> GenSIEAgent:
+        # Si piden un pipeline que no tenemos, podemos devolver un error o un fallback
+        if pipeline_name not in self.pipelines:
+            raise ValueError(f"El pipeline '{pipeline_name}' no está registrado en CubaGenIAParticipant.")
+        return self.pipelines[pipeline_name]
