@@ -18,17 +18,11 @@ uv sync --group dev
 ```
 
 ### 2. Configuration
-Create a `.env` file to configure your inference backend. We provide an interactive script to download local models via Ollama and configure the `.env` automatically:
+Create a `.env` file to configure your inference backend:
 
-```bash
-chmod +x scripts/install_models.sh
-./scripts/install_models.sh
-```
-
-Alternatively, set it up manually:
 ```bash
 OPENAI_API_KEY="your-api-key"
-OPENAI_BASE_URL="http://localhost:11434/v1" # Local Ollama or external provider
+OPENAI_BASE_URL="http://localhost:1234/v1" # Optional: for local LLMs
 ```
 
 ### 3. Serving your Agent
@@ -64,7 +58,6 @@ For more details, see our guides:
 *   🚀 [**Starter Kit Guide**](./docs/starter-kit.md)
 *   📂 [**Submission Guidelines**](./docs/submission.md)
 *   📊 [**Task Description**](./docs/description.md)
-*   🐳 [**Integración de Modelos y Docker**](./docs/integracion_modelos_docker.md)
 
 ## ⚖️ License
 
