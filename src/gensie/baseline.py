@@ -4,7 +4,7 @@ from typing import Any, Dict
 from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
-
+from gensie.qwen_advanced_agent import QwenAdvancedAgent
 
 class BasicAgent(GenSIEAgent):
     """
@@ -62,6 +62,7 @@ class OfficialParticipant(Participant):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
             "baseline": BasicAgent(),
+            "qwen_advanced": QwenAdvancedAgent(),
             # "pipeline2": MyCustomAgent(arg1, arg2...),
             # "pipeline3": AnotherAgent(...),
         }
