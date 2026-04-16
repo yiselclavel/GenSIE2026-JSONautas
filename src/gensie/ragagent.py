@@ -17,8 +17,8 @@ class RAGAgent(GenSIEAgent):
 
     def __init__(self):
         self.client = OpenAI(
-            base_url=os.getenv(OPENAI_BASE_URL),
-            api_key=os.getenv(OPENAI_API_KEY, "sk-dummy"),
+            base_url=os.getenv("OPENAI_BASE_URL"),
+            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
         )
 
     def run(self, task: Task, model: str) -> Dict[str, Any]:
