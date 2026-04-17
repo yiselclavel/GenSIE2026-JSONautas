@@ -1,0 +1,304 @@
+{
+  "participant": {
+    "team_name": "GenSIE Baseline Team",
+    "institution": "Official",
+    "pipelines": [
+      {
+        "name": "baseline",
+        "description": "Standard OpenAI agent using structured outputs."
+      }
+    ]
+  },
+  "config": {
+    "model": "llama-3@q8_0",
+    "pipeline": "preng",
+    "data_source": "/home/naharai/Documentos/Codes/Gensie_Team/2/GenSIE2026-YiDiArCaDe/data/starter"
+  },
+  "metrics": {
+    "precision": 0.08387635991773215,
+    "recall": 0.07108166094723063,
+    "f1": 0.07695078891535058
+  },
+  "tasks": [
+    {
+      "task_id": "cultural_extraction_001",
+      "tps": 0.05555555555555555,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_media_003",
+      "tps": 0.5138888888888888,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_legislation_001",
+      "tps": 0.6,
+      "gold_keys": 5,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_legislation_005",
+      "tps": 0.1576923076923077,
+      "gold_keys": 5,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_entities_001",
+      "tps": 0.09090909090909093,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_software_003",
+      "tps": 0.2911111111111111,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_software_004",
+      "tps": 0.3968253968253968,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_media_004",
+      "tps": 0.25,
+      "gold_keys": 8,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_media_005",
+      "tps": 0.125,
+      "gold_keys": 8,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_software_001",
+      "tps": 0.22685185185185183,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_extraction_001",
+      "tps": 0.2777777777777778,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_extraction_002",
+      "tps": 0.3,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_legislation_002",
+      "tps": 0.49333333333333335,
+      "gold_keys": 5,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_extraction_001",
+      "tps": 0.16666666666666666,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_entities_002",
+      "tps": 0.36,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_drug_001",
+      "tps": 0.5402633142571224,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_software_006",
+      "tps": 0.2222222222222222,
+      "gold_keys": 9,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_entities_001",
+      "tps": 0.5,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_entities_002",
+      "tps": 0.08051948051948052,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_drug_004",
+      "tps": 0.2672413793103448,
+      "gold_keys": 6,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_software_002",
+      "tps": 0.29411764705882354,
+      "gold_keys": 9,
+      "system_keys": 9,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_legislation_004",
+      "tps": 0.32,
+      "gold_keys": 5,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_drug_005",
+      "tps": 0.6071428571428571,
+      "gold_keys": 6,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_extraction_002",
+      "tps": 0.06666666666666667,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_software_005",
+      "tps": 0.25925925925925924,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_drug_003",
+      "tps": 0.33768873403019745,
+      "gold_keys": 6,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_extraction_001",
+      "tps": 0.125,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_entities_001",
+      "tps": 0.36585365853658536,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_extraction_002",
+      "tps": 0.2222222222222222,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_software_007",
+      "tps": 0.18518518518518517,
+      "gold_keys": 9,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_entities_002",
+      "tps": 0.28,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_entities_001",
+      "tps": 0.21212121212121213,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_entities_003",
+      "tps": 0.25,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_media_001",
+      "tps": 0.375,
+      "gold_keys": 8,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_drug_002",
+      "tps": 0.16478494623655915,
+      "gold_keys": 6,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_extraction_003",
+      "tps": 0.6363636363636364,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_media_002",
+      "tps": 0.5352934820193637,
+      "gold_keys": 9,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_extraction_002",
+      "tps": 0.125,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_extraction_003",
+      "tps": 0.8181818181818182,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_legislation_003",
+      "tps": 0.48571428571428565,
+      "gold_keys": 5,
+      "system_keys": 5,
+      "status": "PASS"
+    }
+  ]
+}
