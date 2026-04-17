@@ -63,6 +63,7 @@ class OfficialParticipant(Participant):
         self.pipelines = {
             "baseline": BasicAgent(),
             "rag": RAGAgent(),
+            "preng" : PromptEngAgent(),
             # "pipeline2": MyCustomAgent(arg1, arg2...),
             # "pipeline3": AnotherAgent(...),
         }
@@ -79,6 +80,7 @@ class OfficialParticipant(Participant):
                 ),
                 # Add descriptions for your other pipelines here:
                 PipelineInfo(name="rag", description="My advanced RAG agent"),
+                PipelineInfo(name="preng", description="My Prompt Eng agent"),
                 PipelineInfo(name="pipeline3", description="My advanced agent"),
             ]
         )
