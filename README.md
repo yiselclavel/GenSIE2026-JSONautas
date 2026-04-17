@@ -59,6 +59,13 @@ For more details, see our guides:
 *   📂 [**Submission Guidelines**](./docs/submission.md)
 *   📊 [**Task Description**](./docs/description.md)
 
+## Note
+ For execute own .env files you can use with uv
+
+ ```bash
+ uv run --env-file .env gensie eval --data data/starter/ --url http://localhost:8000 --pipeline qwen_advanced --model Qwen/Qwen3-14B
+ ```
+
 ## ⚖️ License
 
 This starter kit is licensed under the **MIT License**.
