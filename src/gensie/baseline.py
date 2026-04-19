@@ -5,6 +5,7 @@ from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
 from gensie.qwen_advanced_agent import QwenAdvancedAgent
+from gensie.llama_advanced_agent import LlamaAdvancedAgent
 from dotenv import load_dotenv
 from logging import getLogger
 
@@ -75,6 +76,7 @@ class OfficialParticipant(Participant):
         self.pipelines = {
             "baseline": BasicAgent(),
             "qwen_advanced": QwenAdvancedAgent(),
+            "llama_advanced": LlamaAdvancedAgent(),
             # "pipeline2": MyCustomAgent(arg1, arg2...),
             # "pipeline3": AnotherAgent(...),
         }
@@ -87,6 +89,10 @@ class OfficialParticipant(Participant):
                 PipelineInfo(
                     name="baseline",
                     description="Standard OpenAI agent using structured outputs.",
+                ),
+                PipelineInfo(
+                    name="llama_advanced",
+                    description="Advanced agent for Llama 3.2 1B utilizing COT and JSON outputs.",
                 ),
                 # Add descriptions for your other pipelines here:
                 # PipelineInfo(name="pipeline2", description="My advanced RAG agent"),

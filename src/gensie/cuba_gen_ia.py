@@ -11,6 +11,7 @@ from gensie.agent import Participant, ParticipantInfo, PipelineInfo, GenSIEAgent
 from gensie.baseline import BasicAgent
 # Importamos la clase que creamos en el paso anterior
 from gensie.qwen_advanced_agent import QwenAdvancedAgent
+from gensie.llama_advanced_agent import LlamaAdvancedAgent
 
 class CubaGenIAParticipant(Participant):
     """
@@ -23,6 +24,7 @@ class CubaGenIAParticipant(Participant):
         self.pipelines = {
             "baseline": BasicAgent(),
             "qwen_advanced": QwenAdvancedAgent(),
+            "llama_advanced": LlamaAdvancedAgent(),
         }
 
     def get_info(self) -> ParticipantInfo:
@@ -37,6 +39,10 @@ class CubaGenIAParticipant(Participant):
                 PipelineInfo(
                     name="qwen_advanced",
                     description="Agente avanzado basado en Qwen 3 14B con estrategia de Chain of Thought (Pre-generada) y penalización de alucinaciones."
+                ),
+                PipelineInfo(
+                    name="llama_advanced",
+                    description="Agente avanzado basado en Llama 3.2 1B usando la API compatible con OpenAI para extracción estructurada."
                 ),
             ]
         )
