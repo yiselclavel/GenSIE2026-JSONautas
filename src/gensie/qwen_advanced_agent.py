@@ -79,12 +79,7 @@ class QwenAdvancedAgent(GenSIEAgent):
                     {"role": "user", "content": prompt},
                 ],
                 response_format={
-                    "type": "json_schema",
-                    "json_schema": {
-                        "name": "qwen_cot_extraction",
-                        "schema": schema_with_cot,
-                        "strict": True, 
-                    },
+                    "type": "json_object",
                 },
                 temperature=0.1, # Temperatura baja para que sea más determinista y halucine menos
             )

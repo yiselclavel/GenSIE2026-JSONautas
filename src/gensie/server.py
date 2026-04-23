@@ -4,6 +4,9 @@ from gensie.agent import Participant
 from typing import Any, Dict
 import importlib
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from logging import getLogger
 

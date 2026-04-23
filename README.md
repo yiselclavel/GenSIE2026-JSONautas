@@ -18,12 +18,23 @@ uv sync --group dev
 ```
 
 ### 2. Configuration
-Create a `.env` file to configure your inference backend:
+Create a `.env` file from the example:
 
 ```bash
-OPENAI_API_KEY="your-api-key"
-OPENAI_BASE_URL="http://localhost:1234/v1" # Optional: for local LLMs
+cp .env.example .env
 ```
+
+### 🤖 Local LLM Setup
+If you want to run models locally (Ollama or LM Studio), we provide a setup script that automates the installation and configuration:
+
+```bash
+python scripts/setup_llm.py
+```
+
+This script will:
+- Check if **Ollama** or **LM Studio** are installed (and offer to install them).
+- Allow you to download optimized models: **Llama 3.2 (1B/3B)**, **Salamandra 7b**, or **Qwen 3 14b**.
+- Automatically update your `.env` with the correct `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `LLM_MODEL`.
 
 ### 3. Serving your Agent
 Start the FastAPI server:

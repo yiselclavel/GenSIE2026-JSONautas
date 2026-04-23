@@ -2,6 +2,11 @@ import typer
 import uvicorn
 import httpx
 import json
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from pathlib import Path
 from typing import Optional, Dict, Any, List
 from rich.console import Console
@@ -66,7 +71,7 @@ def eval(
 
     participant_info = {"team_name": "Unknown", "institution": "Unknown"}
 
-    with httpx.Client(timeout=60.0) as client:
+    with httpx.Client(timeout=300.0) as client:
         # 1. Fetch Participant Info
         try:
             info_resp = client.get(f"{url}/info")
@@ -97,6 +102,23 @@ def eval(
                 g_count = len(flatten_json(task.output, expand_lists=False))
                 s_count = len(flatten_json(system_output, expand_lists=False))
                 status = "PASS"
+
+            except httpx.HTTPStatusError as e:
+                status = "FAIL"
+                tps = 0.0
+                s_count = 0
+                g_count = (
+                    len(flatten_json(task.output, expand_lists=False)) if task else 0
+                )
+                # Extract detailed error from server response
+                try:
+                    detail = e.response.json().get("detail", str(e))
+                except Exception:
+                    detail = e.response.text or str(e)
+
+                console.print(
+                    f"[bold red]Server Error in {file_path.name}:[/bold red] {detail}"
+                )
 
             except Exception as e:
                 # Penalize failures with 0 score
