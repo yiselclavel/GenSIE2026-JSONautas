@@ -1,0 +1,46 @@
+# examples for local running: copy and paste to another bash console
+
+gensie eval \
+    --data data/starter/ \
+    --url http://localhost:8000 \
+    --pipeline baseline \
+    --model llama-3.2-1b-instruct \
+    --output results/report_bs_llama3.2_1b.json 
+
+gensie eval \
+    --data data/starter/ \
+    --url http://localhost:8000 \
+    --pipeline rag \
+    --model llama-3.2-1b-instruct \
+    --output results/report_rag_llama3.2_1b.json 
+
+
+gensie eval \
+    --data data/starter/ \
+    --url http://localhost:8000 \
+    --pipeline prompt \
+    --model llama-3.2-1b-instruct \
+    --output results/report_prompt_llama3.2_1b.json 
+
+gensie eval \
+    --data data/starter/ \
+    --url http://localhost:8000 \
+    --pipeline rag \
+    --model llama-3.2-1b-instruct \
+    --output results/report_prompt_rag_llama3.2_1b.json 
+
+---
+	
+gensie eval \
+  --data data/starter/ \
+  --url http://localhost:8000 \
+  --pipeline prompt \
+  --model lmstudio-community/meta-llama-3.1-8b-instruct \
+  --output results/report_prompt_llama3.1_8b.json
+  
+gensie eval \
+  --data data/starter/ \
+  --url http://localhost:8000 \
+  --pipeline rag \
+  --model lmstudio-community/meta-llama-3.1-8b-instruct \
+  --output results/report_rag_llama3.1_8b.json
