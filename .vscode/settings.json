@@ -5,6 +5,11 @@
             "path": ".",
             "envManager": "ms-python.python:conda",
             "packageManager": "ms-python.python:conda"
+        },
+        {
+            "path": "src/gensie/lmstudio_adapter.py",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:conda"
         }
     ]
 }

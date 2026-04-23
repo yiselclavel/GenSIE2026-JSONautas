@@ -15,40 +15,57 @@ class PromptEngAgent(GenSIEAgent):
 
     def _load_template(self) -> str:
         try:
-            with open('system_prompt.md', 'r', encoding='utf-8') as file:
+            with open('system_prompt_v2.md', 'r', encoding='utf-8') as file:
+                print("COMPLETO CAMAJAN")
                 return file.read()
         except FileNotFoundError:
             return "Extrae la información de {context} usando el esquema {schema}. Devuelve solo JSON."
 
     def run(self, task: Task, model: str) -> Dict[str, Any]:
-        # Minifying the schema string to save valuable tokens in the context window
-        minified_schema = json.dumps(task.target_schema, ensure_ascii=False, separators=(',', ':'))
+        schema_str = json.dumps(task.target_schema, ensure_ascii=False, indent=2)
         
         full_system_instructions = self.prompt_template.replace(
-            "{schema}", minified_schema
+            "{schema}", schema_str
         ).replace(
             "{context}", task.get_input_prompt()
         )
+
+        # Configuración común
+        configuracion = {
+            "temperature": 0.0,      # Determinista
+            "top_p": 0.9,
+            "max_tokens": 1024,      # Suficiente para JSON esperado
+            "stop": ["```"], # Prevenir markdown residual
+        }
 
         try:
             response = self.client.chat.completions.create(
                 model=model,
                 messages=[
                     {"role": "system", "content": full_system_instructions},
-                    {"role": "user", "content": "Por favor, extrae la información en formato JSON."}
+                    {"role": "user", "content": "Extrae."}
                 ],
-                temperature=0.0,
-                response_format={ "type": "json_schema",
-                                 "json_schema": {
-                                "name": "extraction",
-                                "schema": task.target_schema,
-                                 "strict": True,
-                                },
-                } 
+                **configuracion,   # Expande temperature, top_p, max_tokens, stop
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": "extraction_response",
+                        "schema": task.target_schema,
+                        "strict": True,
+                    },
+                }
             )
-            return json.loads(response.choices[0].message.content)
+            
+            content = response.choices[0].message.content.strip()
+            # Limpieza opcional, aunque stop=["```"] ayuda a que no aparezcan
+            if content.startswith("```json"):
+                content = content[7:]
+            if content.endswith("```"):
+                content = content[:-3]
+                
+            return json.loads(content)
+            
         except json.JSONDecodeError:
             return {"error": "El modelo no devolvió un JSON válido."}
         except Exception as e:
             return {"error": f"Error: {str(e)}"}
-        
