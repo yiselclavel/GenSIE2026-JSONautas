@@ -1,11 +1,6 @@
 {
-    "python-envs.defaultPackageManager": "ms-python.python:conda",
+    "python-envs.defaultPackageManager": "ms-python.python:pip",
     "python-envs.pythonProjects": [
-        {
-            "path": ".",
-            "envManager": "ms-python.python:conda",
-            "packageManager": "ms-python.python:conda"
-        },
         {
             "path": "src/gensie/lmstudio_adapter.py",
             "envManager": "ms-python.python:venv",
