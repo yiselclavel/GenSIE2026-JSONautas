@@ -77,6 +77,19 @@ For more details, see our guides:
  uv run --env-file .env gensie eval --data data/starter/ --url http://localhost:8000 --pipeline qwen_advanced --model Qwen/Qwen3-14B
  ```
 
+### Measures
+
+| Pipelines  | Model          | Micro-F1 | Hardware              | Timeout | Environment | Quantization |
+|------------|----------------|----------|-----------------------|---------|------------|--------------|
+| baseline   | Salamadra7b    | 0.0169   | CPU:i5-10 RAM:16GB    | 60      | LM Studio | IQ4_NL |
+| prompting  | Salamadra7b    |          |                       |         | LM Studio |  IQ4_NL |
+| rag        | Salamadra7b    | 0.0674   | CPU:i5-10 RAM:16GB    | 60      | LM Studio |  IQ4_NL |
+| baseline   | llama 3.2 1b   | 0.0888   | CPU:i5-10 RAM:16GB    | 120     | LM Studio |  Q8_0 |
+| prompting  | llama 3.2 1b   |          |                       |         | LM Studio |  Q8_0 |
+| rag        | llama 3.2 1b   |          | CPU:i5-10 RAM:16GB    |         | LM Studio |  Q8_0 |
+| baseline   | llama3.2:1b    | 0.0      | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         |
+| grammar_cd | llama3.2:1b    | 0.0      | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         |
+
 ## ⚖️ License
 
 This starter kit is licensed under the **MIT License**.

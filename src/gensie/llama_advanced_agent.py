@@ -9,7 +9,7 @@ from openai import OpenAI
 # Cargamos las variables de entorno para que esta clase sea robusta 
 # incluso si se importa directamente sin pasar por cuba_gen_ia.py
 env_path = Path(__file__).parent.parent.parent / ".env"
-load_dotenv(dotenv_path=env_path)
+load_dotenv(dotenv_path=env_path, override=True)
 
 from gensie.agent import GenSIEAgent
 from gensie.task import Task

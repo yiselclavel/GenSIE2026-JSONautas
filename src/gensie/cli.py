@@ -5,7 +5,7 @@ import json
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 from pathlib import Path
 from typing import Optional, Dict, Any, List

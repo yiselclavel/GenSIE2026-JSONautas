@@ -6,10 +6,11 @@ from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
 from gensie.qwen_advanced_agent import QwenAdvancedAgent
 from gensie.llama_advanced_agent import LlamaAdvancedAgent
+from gensie.grammar_cd_approach import GrammarCDApproachAgent
 from dotenv import load_dotenv
 from logging import getLogger
 
-load_dotenv()
+load_dotenv(override=True)
 logger = getLogger("gensie")
 
 
@@ -90,6 +91,7 @@ class OfficialParticipant(Participant):
             "baseline": BasicAgent(),
             "qwen_advanced": QwenAdvancedAgent(),
             "llama_advanced": LlamaAdvancedAgent(),
+            "grammar_cd": GrammarCDApproachAgent(),
             # "pipeline2": MyCustomAgent(arg1, arg2...),
             # "pipeline3": AnotherAgent(...),
         }
@@ -106,6 +108,10 @@ class OfficialParticipant(Participant):
                 PipelineInfo(
                     name="llama_advanced",
                     description="Advanced agent for Llama 3.2 1B utilizing COT and JSON outputs.",
+                ),
+                PipelineInfo(
+                    name="grammar_cd",
+                    description="Advanced agent utilizing outlines and OpenAI with Grammar CD approach.",
                 ),
                 # Add descriptions for your other pipelines here:
                 # PipelineInfo(name="pipeline2", description="My advanced RAG agent"),

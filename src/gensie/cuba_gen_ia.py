@@ -5,13 +5,14 @@ from dotenv import load_dotenv
 # Cargamos las variables de entorno desde el archivo .env usando la librería estándar python-dotenv
 # Esto garantiza que las variables se carguen en os.environ si no están definidas a nivel de SO.
 env_path = Path(__file__).parent.parent.parent / ".env"
-load_dotenv(dotenv_path=env_path)
+load_dotenv(dotenv_path=env_path, override=True)
 
 from gensie.agent import Participant, ParticipantInfo, PipelineInfo, GenSIEAgent
 from gensie.baseline import BasicAgent
 # Importamos la clase que creamos en el paso anterior
 from gensie.qwen_advanced_agent import QwenAdvancedAgent
 from gensie.llama_advanced_agent import LlamaAdvancedAgent
+from gensie.grammar_cd_approach import GrammarCDApproachAgent
 
 class CubaGenIAParticipant(Participant):
     """
@@ -25,6 +26,7 @@ class CubaGenIAParticipant(Participant):
             "baseline": BasicAgent(),
             "qwen_advanced": QwenAdvancedAgent(),
             "llama_advanced": LlamaAdvancedAgent(),
+            "grammar_cd": GrammarCDApproachAgent(),
         }
 
     def get_info(self) -> ParticipantInfo:
@@ -43,6 +45,10 @@ class CubaGenIAParticipant(Participant):
                 PipelineInfo(
                     name="llama_advanced",
                     description="Agente avanzado basado en Llama 3.2 1B usando la API compatible con OpenAI para extracción estructurada."
+                ),
+                PipelineInfo(
+                    name="grammar_cd",
+                    description="Agente avanzado utilizando outlines y OpenAI con enfoque de Gramáticas CD."
                 ),
             ]
         )

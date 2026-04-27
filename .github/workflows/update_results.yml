@@ -1,0 +1,56 @@
+name: Update Results Table
+
+on:
+  workflow_dispatch:
+    inputs:
+      pipeline:
+        description: 'Pipeline name'
+        required: true
+      model:
+        description: 'Model name'
+        required: true
+      f1:
+        description: 'Micro-F1 score (optional)'
+        required: false
+      hardware:
+        description: 'Hardware info'
+        default: 'GitHub Actions Runner'
+      timeout:
+        description: 'Timeout'
+        default: '120'
+      env:
+        description: 'Environment'
+        default: 'Production'
+      quant:
+        description: 'Quantization'
+        default: 'None'
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          
+      - name: Update README
+        run: |
+          python scripts/update_results.py \
+            --pipeline "${{ github.event.inputs.pipeline }}" \
+            --model "${{ github.event.inputs.model }}" \
+            --f1 "${{ github.event.inputs.f1 }}" \
+            --hardware "${{ github.event.inputs.hardware }}" \
+            --timeout "${{ github.event.inputs.timeout }}" \
+            --env "${{ github.event.inputs.env }}" \
+            --quant "${{ github.event.inputs.quant }}"
+            
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add README.md
+          git commit -m "Update results for ${{ github.event.inputs.pipeline }} / ${{ github.event.inputs.model }}" || echo "No changes to commit"
+          git push
