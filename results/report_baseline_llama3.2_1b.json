@@ -1,7 +1,25 @@
 {
   "participant": {
-    "team_name": "Unknown",
-    "institution": "Unknown"
+    "team_name": "CubaGenIA",
+    "institution": "Universidad de Holguin y Universidad de Oriente",
+    "pipelines": [
+      {
+        "name": "baseline",
+        "description": "Agente estándar de OpenAI usando Structured Outputs como referencia."
+      },
+      {
+        "name": "qwen_advanced",
+        "description": "Agente avanzado basado en Qwen 3 14B con estrategia de Chain of Thought (Pre-generada) y penalización de alucinaciones."
+      },
+      {
+        "name": "llama_advanced",
+        "description": "Agente avanzado basado en Llama 3.2 1B usando la API compatible con OpenAI para extracción estructurada."
+      },
+      {
+        "name": "grammar_cd",
+        "description": "Agente avanzado utilizando outlines y OpenAI con enfoque de Gramáticas CD."
+      }
+    ]
   },
   "config": {
     "model": "llama3.2:1b",
@@ -9,38 +27,38 @@
     "data_source": "E:\\PROJECTS\\Challenges_GenSIE\\source\\GenSIE2026-YiDiArCaDe\\data\\simple"
   },
   "metrics": {
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0
+    "precision": 0.012671767093913582,
+    "recall": 0.09503825320435187,
+    "f1": 0.022361941930435735
   },
   "tasks": [
     {
       "task_id": "cultural_entities_001",
-      "tps": 0.0,
+      "tps": 0.008016840351955464,
       "gold_keys": 1,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 14,
+      "status": "PASS"
     },
     {
       "task_id": "cultural_entities_002",
       "tps": 0.0,
       "gold_keys": 1,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 14,
+      "status": "PASS"
     },
     {
       "task_id": "cultural_extraction_001",
       "tps": 0.0,
       "gold_keys": 1,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 1,
+      "status": "PASS"
     },
     {
       "task_id": "cultural_extraction_002",
-      "tps": 0.0,
+      "tps": 0.372136172465452,
       "gold_keys": 1,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 1,
+      "status": "PASS"
     }
   ]
 }
