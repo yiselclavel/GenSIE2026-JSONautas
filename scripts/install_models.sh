@@ -43,46 +43,62 @@ fi
 echo "[✓] Todas las dependencias validadas."
 echo ""
 
-# 2. Selección de Modelo
+# 2. Definición de Modelos Disponibles
+# Array de pares: "tag:nombre_display"
+MODELS=(
+    "llama3.1:8b:Llama 3.1 8b"
+    "llama3.2:3b:Llama 3.2 3b"
+    "salamandra:7b:Salamandra 7b"
+    "qwen3:14b:Qwen 3 14b"
+    "gemma2:2b:Gemma 2b (aprox. Gema 4b3)"
+    "phi4:Phi4"
+)
+
+# Función para descargar un modelo por su tag
+install_model() {
+    local tag="$1"
+    echo "[*] Ejecutando ollama pull $tag..."
+    ollama pull "$tag"
+    echo "[✓] Modelo $tag descargado/actualizado exitosamente."
+}
+
+# 3. Selección de Modelo
 echo "==========================================================="
 echo "   Selección de Modelo Local a Instalar (Vía Ollama)      "
 echo "==========================================================="
 echo "Selecciona el modelo que deseas descargar:"
-echo "1) Llama 3.1 8b"
-echo "2) Llama 3.2 3b"
-echo "3) Salamandra 7b"
-echo "4) Qwen 3 14b"
-echo "5) Gema 4b3"
-echo "6) Phi4"
-echo "7) Ninguno (Solo configurar .env para plataforma externa)"
+
+idx=1
+for entry in "${MODELS[@]}"; do
+    # El tag es todo antes del segundo ':', el nombre es el resto
+    tag="$(echo "$entry" | cut -d: -f1,2)"
+    name="$(echo "$entry" | cut -d: -f3-)"
+    echo "$idx) $name  ($tag)"
+    idx=$((idx + 1))
+done
+echo "$idx) Todos los modelos (descarga secuencial)"
+NUMERO_TODOS=$idx
+echo "$((idx + 1))) Ninguno (Solo configurar .env para plataforma externa)"
+NUMERO_NINGUNO=$((idx + 1))
 echo ""
 
 read -p "Ingresa el número del modelo: " model_choice
 
-MODEL_TAG=""
-MODEL_NAME=""
-
-case $model_choice in
-    1) MODEL_TAG="llama3.1:8b"; MODEL_NAME="llama3.1:8b" ;;
-    2) MODEL_TAG="llama3.2:3b"; MODEL_NAME="llama3.2:3b" ;;
-    3) MODEL_TAG="salamandra:7b"; MODEL_NAME="salamandra:7b" ;;
-    4) MODEL_TAG="qwen3:14b"; MODEL_NAME="qwen3:14b" ;;
-    5) MODEL_TAG="gemma2:2b"; MODEL_NAME="gemma2:2b" ;; # Aproximación para Gema 4b3
-    6) MODEL_TAG="phi4"; MODEL_NAME="phi4" ;;
-    7) echo "[*] Saltando instalación de modelo local." ;;
-    *) echo "[X] Opción inválida."; exit 1 ;;
-esac
-
-if [ -n "$MODEL_TAG" ]; then
-    echo "[*] Descargando modelo $MODEL_NAME con Ollama..."
-    ollama run $MODEL_TAG --keepalive 1m &
-    OLLAMA_PID=$!
-    sleep 5
-    kill $OLLAMA_PID 2>/dev/null || true # Solo para forzar el pull y salir, pero run lo dejaría interactivo.
-    # Mejor usar ollama pull
-    echo "[*] Ejecutando ollama pull $MODEL_TAG..."
-    ollama pull $MODEL_TAG
-    echo "[✓] Modelo $MODEL_NAME descargado/actualizado exitosamente."
+if [ "$model_choice" == "$NUMERO_TODOS" ]; then
+    echo "[*] Instalando TODOS los modelos..."
+    for entry in "${MODELS[@]}"; do
+        tag="$(echo "$entry" | cut -d: -f1,2)"
+        install_model "$tag"
+    done
+    echo "[✓] Todos los modelos han sido descargados."
+elif [ "$model_choice" == "$NUMERO_NINGUNO" ]; then
+    echo "[*] Saltando instalación de modelo local."
+elif [[ "$model_choice" =~ ^[0-9]+$ ]] && [ "$model_choice" -ge 1 ] && [ "$model_choice" -lt "$NUMERO_TODOS" ]; then
+    entry="${MODELS[$((model_choice - 1))]}"
+    tag="$(echo "$entry" | cut -d: -f1,2)"
+    install_model "$tag"
+else
+    echo "[X] Opción inválida."; exit 1
 fi
 
 echo ""

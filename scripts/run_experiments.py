@@ -2,6 +2,7 @@ import os
 import subprocess
 import time
 import socket
+from datetime import date
 from pathlib import Path
 from dotenv import set_key
 
@@ -97,7 +98,8 @@ def run_experiment(pipeline: str, model: str, base_url: str = None, api_key: str
             "python", "scripts/update_results.py",
             "--pipeline", pipeline,
             "--model", model,
-            "--env", env
+            "--env", env,
+            "--date", str(date.today())
         ]
         subprocess.run(update_cmd, check=True)
         

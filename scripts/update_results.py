@@ -3,6 +3,7 @@ import sys
 import argparse
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 def parse_args():
@@ -14,6 +15,7 @@ def parse_args():
     parser.add_argument("--timeout", default="120", help="Timeout in seconds")
     parser.add_argument("--env", default="LM Studio", help="Environment (e.g., LM Studio, Ollama)")
     parser.add_argument("--quant", default="Q8_0", help="Quantization (e.g., Q8_0, IQ4_NL)")
+    parser.add_argument("--date", default=str(date.today()), help="Experiment date (YYYY-MM-DD, defaults to today)")
     parser.add_argument("--readme", default="README.md", help="Path to README.md")
     return parser.parse_args()
 
@@ -84,8 +86,8 @@ def update_readme(args):
         rows.pop()
         table_end -= 1
 
-    # Columns: | Pipelines | Model | Micro-F1 | Hardware | Timeout | Environment | Quantization |
-    new_row = f"| {args.pipeline:<10} | {args.model:<14} | {str(f1):<8} | {args.hardware:<21} | {args.timeout:<7} | {args.env:<10} | {args.quant:<12} |"
+    # Columns: | Pipelines | Model | Micro-F1 | Hardware | Timeout | Environment | Quantization | Date |
+    new_row = f"| {args.pipeline:<10} | {args.model:<14} | {str(f1):<8} | {args.hardware:<21} | {args.timeout:<7} | {args.env:<10} | {args.quant:<12} | {args.date:<10} |"
     
     updated = False
     for i, row in enumerate(rows):
@@ -110,11 +112,11 @@ def update_readme(args):
     
     # Print summary table to stdout
     print("\nSummary of Results:")
-    print("-" * 100)
-    print(f"{'Pipeline':<15} | {'Model':<20} | {'F1':<10} | {'Environment':<15}")
-    print("-" * 100)
-    print(f"{args.pipeline:<15} | {args.model:<20} | {str(f1):<10} | {args.env:<15}")
-    print("-" * 100)
+    print("-" * 115)
+    print(f"{'Pipeline':<15} | {'Model':<20} | {'F1':<10} | {'Environment':<15} | {'Date':<10}")
+    print("-" * 115)
+    print(f"{args.pipeline:<15} | {args.model:<20} | {str(f1):<10} | {args.env:<15} | {args.date:<10}")
+    print("-" * 115)
 
 if __name__ == "__main__":
     args = parse_args()
