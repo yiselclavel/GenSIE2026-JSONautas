@@ -118,19 +118,26 @@ if __name__ == "__main__":
     # You can modify base_url and api_key depending on whether you use ollama, lmstudio, etc.
     experiments = [
         {
-            "pipeline": "grammar_cd",
+            "pipeline": "grammar_cd_english",
             "model": "llama3.2:1b",
             "base_url": "http://localhost:11434/v1",
             "api_key": "ollama",   
             "data_dir": "data/simple"
         },
-        {
-            "pipeline": "baseline",
-            "model": "llama3.2:1b",
-            "base_url": "http://localhost:11434/v1",
-            "api_key": "ollama",
-            "data_dir": "data/simple"
-        }
+        # {
+        #     "pipeline": "grammar_cd",
+        #     "model": "llama3.2:1b",
+        #     "base_url": "http://localhost:11434/v1",
+        #     "api_key": "ollama",   
+        #     "data_dir": "data/simple"
+        # },
+        # {
+        #     "pipeline": "baseline",
+        #     "model": "llama3.2:1b",
+        #     "base_url": "http://localhost:11434/v1",
+        #     "api_key": "ollama",
+        #     "data_dir": "data/simple"
+        # }
         # You can add more model or pipeline combinations here...
     ]
     

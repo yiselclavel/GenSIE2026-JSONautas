@@ -1,3 +1,4 @@
+from gensie.grammar_cd_english_approach import GrammarCDEnglishApproachAgent
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -27,6 +28,7 @@ class CubaGenIAParticipant(Participant):
             "qwen_advanced": QwenAdvancedAgent(),
             "llama_advanced": LlamaAdvancedAgent(),
             "grammar_cd": GrammarCDApproachAgent(),
+            "grammar_cd_english": GrammarCDEnglishApproachAgent(),
         }
 
     def get_info(self) -> ParticipantInfo:
@@ -49,6 +51,10 @@ class CubaGenIAParticipant(Participant):
                 PipelineInfo(
                     name="grammar_cd",
                     description="Agente avanzado utilizando outlines y OpenAI con enfoque de Gramáticas CD."
+                ),
+                   PipelineInfo(
+                    name="grammar_cd_english",
+                    description="Agente avanzado utilizando outlines y OpenAI con enfoque de Gramáticas CD y prompts en Inglés."
                 ),
             ]
         )

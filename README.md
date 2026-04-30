@@ -89,6 +89,56 @@ For more details, see our guides:
 | rag        | llama 3.2 1b   |          | CPU:i5-10 RAM:16GB    |         | LM Studio   | Q8_0         |            |
 | baseline   | llama3.2:1b    | 0.022361941930435735 | CPU:i5-10 RAM:16GB    | 120     | Ollama      | Q8_0         |            |
 | grammar_cd | llama3.2:1b    | 0.3340273764350468 | CPU:i5-10 RAM:16GB    | 120     | Ollama      | Q8_0         |            |
+| grammar_cd_english | llama3.2:1b    | 0.0      | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-04-29 |
+
+## ⚙️ Generation Parameters
+
+The `GrammarCDEnglishApproachAgent` pipeline supports two optional generation parameters configurable via your `.env` file:
+
+| Variable | Default | Description |
+|---|---|---|
+| `GENERATION_TEMPERATURE` | `0.1` | Controls creativity vs. determinism of the model output |
+| `GENERATION_MAX_TOKENS` | `2048` | Maximum tokens the model may generate per call |
+
+> **What happens if you omit a variable?**
+> Both parameters have hardcoded fallback defaults in the agent's `__init__`:
+> ```python
+> self.temperature = float(os.getenv("GENERATION_TEMPERATURE", "0.1"))
+> self.max_tokens  = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
+> ```
+> If `GENERATION_TEMPERATURE` is not set → the agent uses `0.1`.  
+> If `GENERATION_MAX_TOKENS` is not set → the agent uses `2048`.  
+> If **both** are missing → both defaults apply. The pipeline **never crashes** due to missing generation parameters.
+
+### Recommended values per model
+
+| Model | Provider | `GENERATION_TEMPERATURE` | `GENERATION_MAX_TOKENS` |
+|---|---|---|---|
+| Llama 3.2 1B | Ollama / LM Studio | `0.1` | `2048` |
+| Llama 3.2 3B | Ollama / LM Studio | `0.1` | `2048` |
+| Salamandra 7B | Ollama / LM Studio / vLLM | `0.1` | `2048` |
+| Qwen 3 14B | Ollama / HuggingFace / vLLM | `0.1` | `4096` |
+
+### Temperature guide
+
+| Value | Effect | Use case |
+|---|---|---|
+| `0.0` | Fully deterministic | Maximum reproducibility between runs |
+| `0.1` | Near-deterministic ✅ | **Recommended** — strict grounding, minimal hallucination |
+| `0.3–0.5` | Moderate variation | Exploratory experiments |
+| `0.7–1.0` | Creative / diverse | ❌ Not recommended — increases hallucination risk |
+
+> **Note on the Efficiency Leaderboard**: Low temperature values reduce the number of retries and self-corrections required, directly lowering total token consumption — which improves your score on the secondary efficiency ranking.
+
+### Example `.env` configuration for Qwen 3 14B (local Ollama)
+
+```dotenv
+OPENAI_BASE_URL=http://localhost:11434/v1
+OPENAI_API_KEY=ollama
+MODEL=qwen3:14b
+GENERATION_TEMPERATURE=0.1
+GENERATION_MAX_TOKENS=4096
+```
 
 ## ⚖️ License
 
