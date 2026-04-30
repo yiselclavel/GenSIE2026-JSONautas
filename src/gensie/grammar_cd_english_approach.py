@@ -162,6 +162,9 @@ class GrammarCDEnglishApproachAgent(GenSIEAgent):
             return extracted_data
 
         except (json.JSONDecodeError, AttributeError, IndexError, TypeError) as e:
+            print(f"❌ [ERROR] Fallo al parsear la respuesta del modelo con outlines: {str(e)}")
             return {"error": f"Fallo al parsear la respuesta del modelo con outlines: {str(e)}"}
         except Exception as e:
+            print(f"❌ [ERROR] Error de Inferencia (Outlines/OpenAI): {str(e)}")
             return {"error": f"Error de Inferencia (Outlines/OpenAI): {str(e)}"}
+
