@@ -123,10 +123,14 @@ class GrammarCDEnglishApproachAgent(GenSIEAgent):
         #      - Qwen 3     →  <|im_start|>system\n...<|im_end|>  (ChatML)
         #      - Salamandra →  <|im_start|>system\n...<|im_end|>  (ChatML)
         #    This makes the pipeline model-agnostic without any code changes.
-        messages = [
+        raw_messages = [
             {"role": "system", "content": self.system_prompt},
             {"role": "user", "content": prompt},
         ]
+        
+        # In outlines >= 0.1, passing a raw list is interpreted as a list of images.
+        # We must use outlines.inputs.Chat to pass chat messages.
+        messages = outlines.inputs.Chat(raw_messages)
 
         # 3. Call outlines to generate forcing the expected JSON format
         try:

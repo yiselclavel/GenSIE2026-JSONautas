@@ -2,7 +2,7 @@ import os
 import subprocess
 import time
 import socket
-from datetime import date
+from datetime import datetime
 from pathlib import Path
 from dotenv import set_key
 
@@ -99,7 +99,7 @@ def run_experiment(pipeline: str, model: str, base_url: str = None, api_key: str
             "--pipeline", pipeline,
             "--model", model,
             "--env", env,
-            "--date", str(date.today())
+            "--date", datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         ]
         subprocess.run(update_cmd, check=True)
         
@@ -117,20 +117,20 @@ if __name__ == "__main__":
     # Define here the test configurations you wish to run
     # You can modify base_url and api_key depending on whether you use ollama, lmstudio, etc.
     experiments = [
-        {
-            "pipeline": "grammar_cd_english",
-            "model": "llama3.2:1b",
-            "base_url": "http://localhost:11434/v1",
-            "api_key": "ollama",   
-            "data_dir": "data/simple"
-        },
         # {
-        #     "pipeline": "grammar_cd",
+        #     "pipeline": "grammar_cd_english",
         #     "model": "llama3.2:1b",
         #     "base_url": "http://localhost:11434/v1",
         #     "api_key": "ollama",   
         #     "data_dir": "data/simple"
         # },
+        {
+            "pipeline": "grammar_cd",
+            "model": "llama3.2:1b",
+            "base_url": "http://localhost:11434/v1",
+            "api_key": "ollama",   
+            "data_dir": "data/simple"
+        },
         # {
         #     "pipeline": "baseline",
         #     "model": "llama3.2:1b",
