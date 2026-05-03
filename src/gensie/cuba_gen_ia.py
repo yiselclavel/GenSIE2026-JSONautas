@@ -1,5 +1,7 @@
 from gensie.grammar_cd_english_approach import GrammarCDEnglishApproachAgent
+from gensie.grammar_cd_english_no_cot_approach import GrammarCDEnglishNoCoTApproachAgent
 from gensie.grammar_cd_spanish_approach import GrammarCDSpanishApproachAgent
+from gensie.grammar_cd_spanish_no_cot_approach import GrammarCDSpanishNoCoTApproachAgent
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -30,7 +32,9 @@ class CubaGenIAParticipant(Participant):
             "llama_advanced": LlamaAdvancedAgent(),
             "grammar_cd": GrammarCDApproachAgent(),
             "grammar_cd_english": GrammarCDEnglishApproachAgent(),
+            "grammar_cd_english_no_cot": GrammarCDEnglishNoCoTApproachAgent(),
             "grammar_cd_spanish": GrammarCDSpanishApproachAgent(),
+            "grammar_cd_spanish_no_cot": GrammarCDSpanishNoCoTApproachAgent(),
         }
 
     def get_info(self) -> ParticipantInfo:
@@ -59,8 +63,16 @@ class CubaGenIAParticipant(Participant):
                     description="Agente avanzado utilizando outlines y OpenAI con enfoque de Gramáticas CD y prompts en Inglés."
                 ),
                 PipelineInfo(
+                    name="grammar_cd_english_no_cot",
+                    description="Agente avanzado utilizando outlines y OpenAI con enfoque de Gramáticas CD y prompts en Inglés (Sin CoT)."
+                ),
+                PipelineInfo(
                     name="grammar_cd_spanish",
                     description="Agente avanzado utilizando outlines y OpenAI con enfoque de Gramáticas CD y prompts en Español."
+                ),
+                PipelineInfo(
+                    name="grammar_cd_spanish_no_cot",
+                    description="Agente avanzado utilizando outlines y OpenAI con enfoque de Gramáticas CD y prompts en Español (Sin CoT)."
                 ),
             ]
         )
