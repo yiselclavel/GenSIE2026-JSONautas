@@ -120,7 +120,6 @@ $$ Sim(g_k, s_k) = \alpha \cdot \text{CosSim}(\mathbf{e}_{g_k}, \mathbf{e}_{s_k}
 * **$\alpha$:** Weighting parameter (default $\approx 0.7$).
 
 #### Case C: Null Values (Hallucination Penalty)
-
 The evaluator penalizes hallucinations where the system fabricates information not present in the source text:
 
 | Gold | System | Score |
@@ -135,7 +134,6 @@ The evaluator penalizes hallucinations where the system fabricates information n
 - System keys not in gold do not contribute to similarity but increase the system size, reducing precision
 
 #### Lists: Order-Independent Matching
-
 Since JSON lists have no inherent order, we use a **greedy bipartite matching** heuristic to maximize the alignment score:
 
 1. Construct a similarity matrix between all gold items and all system items

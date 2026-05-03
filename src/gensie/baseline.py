@@ -89,6 +89,8 @@ class OfficialParticipant(Participant):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
             "baseline": BasicAgent(),
+            "rag": RAGAgent(),
+            "preng" : PromptEngAgent(),
             "qwen_advanced": QwenAdvancedAgent(),
             "llama_advanced": LlamaAdvancedAgent(),
             "grammar_cd": GrammarCDApproachAgent(),
@@ -96,10 +98,11 @@ class OfficialParticipant(Participant):
             # "pipeline3": AnotherAgent(...),
         }
 
+    @app.get("/info")
     def get_info(self) -> ParticipantInfo:
         return ParticipantInfo(
-            team_name="GenSIE Baseline Team",
-            institution="Official",
+            team_name="GenSIE Test Team",
+            institution="UHO-UO-UCI",
             pipelines=[
                 PipelineInfo(
                     name="baseline",
@@ -114,7 +117,9 @@ class OfficialParticipant(Participant):
                     description="Advanced agent utilizing outlines and OpenAI with Grammar CD approach.",
                 ),
                 # Add descriptions for your other pipelines here:
-                # PipelineInfo(name="pipeline2", description="My advanced RAG agent"),
+                PipelineInfo(name="rag", description="My advanced RAG agent"),
+                PipelineInfo(name="preng", description="My Prompt Eng agent"),
+                PipelineInfo(name="pipeline3", description="My advanced agent"),
             ],
         )
 

@@ -1,4 +1,4 @@
-# GenSIE 2026 Public Starter Kit
+# GenSIE2026-YiDiArCaDe
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/downloads/)
@@ -136,6 +136,17 @@ MODEL=qwen3:14b
 GENERATION_TEMPERATURE=0.1
 GENERATION_MAX_TOKENS=4096
 ```
+
+### Technical setup
+
+### Specific runtime requirements
+
+### Pipelines
+
+### Members
+
+| Name | Affiliation | Role |
+| :--- | :--- | :--- |
 
 ## ⚖️ License
 
