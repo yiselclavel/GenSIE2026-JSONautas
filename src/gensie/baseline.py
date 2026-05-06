@@ -7,6 +7,9 @@ from gensie.task import Task
 from gensie.qwen_advanced_agent import QwenAdvancedAgent
 from gensie.llama_advanced_agent import LlamaAdvancedAgent
 from gensie.grammar_cd_approach import GrammarCDApproachAgent
+from gensie.ragagent import RAGAgent
+from gensie.prompt_eng_agent import PromptEngAgent
+
 from dotenv import load_dotenv
 from logging import getLogger
 
@@ -98,7 +101,6 @@ class OfficialParticipant(Participant):
             # "pipeline3": AnotherAgent(...),
         }
 
-    @app.get("/info")
     def get_info(self) -> ParticipantInfo:
         return ParticipantInfo(
             team_name="GenSIE Test Team",
