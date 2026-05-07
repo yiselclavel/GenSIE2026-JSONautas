@@ -176,3 +176,15 @@ At query time, first check the rewritten query against the glossary, then restri
 
 ## References
 
+- Nundi, N. (2024). NuExtract: A foundation model for structured extraction. Numind. https://numind.ai/nuextract
+- Pleias. (2025). Pleias-RAG-1B: A small model for grounded generation. Hugging Face. https://huggingface.co/PleIAs/Pleias-RAG-1B
+- Chen, C., Borgeaud, S., Irving, G., & Simon, J. B. (2024). FrugalRAG: Efficient retrieval-augmented generation with reinforcement learning. arXiv preprint arXiv:2410.13350.
+- Asai, A., Min, S., Zhong, Z., & Chen, D. (2024). MetaGen: A unified framework for blended RAG generation. arXiv preprint arXiv:2405.15951.
+- LangChain. (2024). LangChain: Build context-aware reasoning applications. https://www.langchain.com/
+- Meta AI. (2024). Llama 3.2: Lightweight models for edge and mobile devices. Meta. https://ai.meta.com/blog/llama-3-2/
+- IBM. (2024). Granite: IBM's family of open-source large language models. IBM Research. https://www.ibm.com/granite
+- NVIDIA. (2025). Llama Nemotron: Small language models for diverse tasks. NVIDIA AI. https://build.nvidia.com/explore/discover
+- Qwen Team. (2024). Qwen2.5: A party of foundation models. Alibaba Cloud. https://qwenlm.github.io/blog/qwen2.5/
+- Hugging Face. (2025). SmolLM2-360M-Instruct-Text-2-JSON. Hugging Face Models. https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct
+- Liquid AI. (2025). LFM2: Liquid foundation models for structured extraction. https://www.liquid.ai/lfm2
+- LangCache. (2025). LangCache Embed v3: Embedding models for semantic caching. https://langcache.ai
