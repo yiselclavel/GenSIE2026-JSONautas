@@ -21,7 +21,7 @@ Participation in GenSIE 2026 (<https://github.com/gia-uh/gensie>)
 
 ### Pipelines
 
-* prompting: Standard prompt-based extraction.
+* prompt_eng: Standard prompt-based extraction.
 * rag: RAG-based extraction.
 * gcdecoding: Extraction based on Grammar-Constrained Decoding.
 

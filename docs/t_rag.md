@@ -9,7 +9,7 @@ The current state-of-the-art (SOTA) for running RAG with small LLMs centers on *
 | **Embedding & Retrieval** | Specialized small embeddings, hybrid search (dense + sparse), reranking, and semantic caching | **NVIDIA Llama Nemotron (1B)** delivers strong multimodal retrieval; **LangCache Embed v3 (20M)** is purpose-built for low-latency semantic caching |
 | **Generation & Reasoning** | Iterative/agentic RAG, Reinforcement Learning (RL) for efficient retrieval, and fine-tuning (SFT) for domain-specific tasks | **Llama 3.2 (3B)** rivals larger models on extraction tasks; **IBM Granite (8B)** runs advanced multi-agent RAG locally; **FrugalRAG** uses RL to cut retrieval costs while maintaining accuracy |
 
-### 🧩 Key Components for High-Performance Small LLM RAG
+### Key Components for High-Performance Small LLM RAG
 A SOTA RAG system with small LLMs involves a few crucial, interconnected parts:
 
 *   **Specialized Small Embedding Models**: General-purpose embedding models aren't always the best fit. Specialized models like `langcache-embed-v3-small` (~20M parameters) are designed for specific tasks like semantic caching, excelling at identifying identical intents behind differently worded queries . For multimodal RAG (e.g., searching PDFs with text and images), models like **NVIDIA's Llama Nemotron (1B)** family offer strong performance in a small package .
@@ -17,7 +17,7 @@ A SOTA RAG system with small LLMs involves a few crucial, interconnected parts:
 *   **Agentic and Efficient Reasoning**: Advanced workflows are key. Techniques like **multi-agent RAG**, where separate agents plan, research, and reflect on tasks, allow 8B-parameter models to handle complex, multi-step queries . On the efficiency front, frameworks like **FrugalRAG** use Reinforcement Learning to teach the model *when to stop* searching, reducing the number of retrieval steps and API calls without hurting accuracy .
 *   **Fine-tuning for Precision**: Lightweight, parameter-efficient fine-tuning (PEFT) methods like **QLoRA** can adapt a small base model (e.g., **Llama 3.2 3B**) to excel at specific tasks such as structured data extraction from documents. This allows the model to match or even surpass the performance of much larger models on targeted tasks .
 
-### 📊 Performance Snapshot: Small vs. Large
+### Performance Snapshot: Small vs. Large
 When evaluated head-to-head on document processing tasks, several small open-weight models are closing the gap with larger, proprietary models:
 
 *   **Strong Contenders**: Models like **Llama 3.1 8B**, **Llama 3.2 3B**, and **Qwen3 8B** have demonstrated extraction accuracy and coverage comparable to larger models, making them highly viable for local RAG deployments .
@@ -26,7 +26,7 @@ When evaluated head-to-head on document processing tasks, several small open-wei
 
 In summary, the SOTA for small LLM RAG is defined by **modular, specialized components** and **intelligent orchestration**. When building a local RAG system to process JSON text with small models, the state-of-the-art is defined by **specialization and efficiency over raw power**. A new, and sometimes more effective, approach is to bypass the traditional "embedding + vector database" pipeline entirely, with methods that enable LLMs to directly parse and reason over the structure of JSON files.
 
-### 🧠 1. Specialized Small LLMs for JSON Extraction
+### 1. Specialized Small LLMs for JSON Extraction
 
 Instead of fine-tuning, many modern SLMs are specifically built for structured extraction. Here are the top performers for turning raw text into JSON:
 
@@ -37,20 +37,20 @@ Instead of fine-tuning, many modern SLMs are specifically built for structured e
 | **LiquidAI/LFM2-1.2B-Extract** | 1.2B | Optimized for local, multi-language data extraction; comes in a GGUF format for CPU inference. |
 | **SmolLM2-360M-Instruct-Text-2-JSON** | 360M | Ultra-small model fine-tuned for tasks like extracting calendar events into structured JSON. |
 
-### 🔄 2. New RAG Pipelines for Structured (JSON) Data
+### 2. New RAG Pipelines for Structured (JSON) Data
 
 The biggest shift in 2025-2026 is moving away from a one-size-fits-all embedding pipeline.
 
 *   **Vectorless & Hierarchical Reasoning**: Tools like **`ragzero-core`** challenge the traditional RAG stack. Instead of using embeddings and vector databases, it parses documents (like JSON) into a hierarchical tree and uses an LLM to select the most relevant sections for a query. This is simpler to deploy, reduces infrastructure needs, and is particularly effective for structured data like JSON files.
 *   **Agentic RAG with Small Models**: Frameworks like **PolyRAG** and **Haystack** enable agentic workflows specifically for SLMs with smaller context windows. These systems can chain multiple tools—like a SQL query tool and a document retriever—allowing a small LLM to break down complex questions about your JSON data into manageable steps.
 
-### 🛠️ 3. Core Techniques for Optimal Performance
+### 3. Core Techniques for Optimal Performance
 
 *   **Semantic Caching**: For repeated queries, specialized tiny embedding models like **`langcache-embed-v3-small`** (20M parameters) are essential. They can detect if a new query has the same intent as a previous one, allowing you to return a cached answer instantly, saving significant compute time.
 *   **Efficient Retrieval with RL**: Research from **FrugalRAG** shows that you can train a small 7B model with Reinforcement Learning to decide *when* to stop searching for information, cutting retrieval costs by up to 50% without losing accuracy.
 *   **Use Specialized RAG Models**: **Pleias-RAG-1B** is a 1.2B parameter model trained specifically for retrieval-augmented generation, outperforming many larger models on RAG benchmarks. It's designed to be run on constrained infrastructure, including CPUs, and has built-in support for fact-checking and source citation.
 
-### 💻 4. Deployment Tools & Stacks
+### 4. Deployment Tools & Stacks
 
 To run these models and pipelines locally, the following tools are essential:
 
@@ -58,7 +58,7 @@ To run these models and pipelines locally, the following tools are essential:
 *   **Orchestration**: Frameworks like **LangChain**, **Haystack**, and the newer **Loom** simplify building and connecting these components. Loom, for instance, lets you chain steps like "Extract → Classify → Summarize" using different local models for each task.
 *   **The All-in-One Stack**: A robust, community-validated stack for this task combines **Ollama** (for LLM inference), **ChromaDB/FAISS** (for vector storage if you choose to use it), and **LangChain** (for orchestration).
 
-### 💎 Summary & Recommendations
+### Summary & Recommendations
 
 Main components for a high-performance, local JSON RAG system on a standard hardaware:
 
@@ -98,18 +98,19 @@ In summary, integrating a glossary is a powerful, low-cost way to get your small
 
 A curated list of open-source or standard **domain-dependent resources** (lexicons, ontologies, and taxonomies) for technical or specialized field is proposed to build the "Knowledge Base Files" component of the local RAG stack.
 
-### 🏗️ Methodology: Building the Domain Resource Layer
+### Methodology: Building the Domain Resource Layer
+
 Pipeline to make glossaries useful for a small local LLM (3B-8B):
 1.  **Acquire**: Find a structured vocabulary (CSV, JSON, OWL, or simple TXT).
 2.  **Transform**: Convert it into a simple JSON format your local parser can read (e.g., `{"term": "API", "definition": "Application Programming Interface..."}`).
 3.  **Augment (Optional)**: Use a small model like **NuExtract-tiny** to generate synonyms or "layman explanations" for technical terms to bridge the vocabulary gap.
 4.  **Index**: Treat each term+definition as a separate chunk in **ChromaDB** or **FAISS**, or use it as a direct lookup dictionary in a **LangChain** pipeline for query rewriting.
 
-### 📚 Curated Domain-Dependent Resources for RAG
+### Curated Domain-Dependent Resources for RAG
 
-Here are specific, high-quality, open-access resources broken down by domain. 
+Here are specific, high-quality, open-access resources broken down by domain.
 
-#### 🎨 Cultural Heritage
+#### Cultural Heritage
 | Resource | Description & URL | Access Methods & Notes |
 | :--- | :--- | :--- |
 | **Getty Vocabularies** | The gold standard for art, architecture, and cultural objects. Includes the Art & Architecture Thesaurus (AAT), Union List of Artist Names (ULAN), and Thesaurus of Geographic Names (TGN). | **LOD, XML, Relational Tables, APIs**<br>🌐 `https://www.getty.edu/research/tools/vocabularies/index.html`<br>✅ Open license (ODC-By 1.0). |
@@ -117,7 +118,7 @@ Here are specific, high-quality, open-access resources broken down by domain.
 | **PACTOLS** | A polyhierarchical thesaurus for archaeology, covering peoples, cultures, chronology, and more. | **Web Interface**<br>🌐 `https://pactols.frantiq.fr/`<br>✅ Available in multiple languages. |
 | **Partage Plus Vocabulary** | A controlled vocabulary for indexing cultural heritage metadata, covering object types, techniques, and materials. | **SKOS (via BARTOC)**<br>🌐 `https://dev.bartoc.org/vocabulary/1849` |
 
-#### ⚖️ Legal & Regulatory
+#### Legal & Regulatory
 | Resource | Description & URL | Access Methods & Notes |
 | :--- | :--- | :--- |
 | **SOLI (Standard for Open Legal Information)** | A comprehensive, open standard ontology for legal data with over 18,000 concepts. | **OWL File (GitHub)**<br>🌐 `https://github.com/alea-institute/SOLI`<br>✅ CC-BY 4.0 licensed. |
@@ -125,7 +126,7 @@ Here are specific, high-quality, open-access resources broken down by domain.
 | **Legal Ontologies (Liquid Legal Institute)** | A curated list of legal ontologies, data schemas, and knowledge graphs. | **GitHub Repository**<br>🌐 `https://github.com/Liquid-Legal-Institute/Legal-Ontologies`<br>✅ A great starting point for exploring other resources. |
 | **NyOn: A Multilingual Legal Ontology** | An ontology designed for globalized judicial systems. | **Linked Open Data**<br>🌐 `http://purl.obolibrary.org/obo/iao.owl` |
 
-#### 💻 Software & Engineering
+#### Software & Engineering
 | Resource | Description & URL | Access Methods & Notes |
 | :--- | :--- | :--- |
 | **NFDI4Ing Terminology Service** | A repository for engineering ontologies, including many for software, with over 147,000 terms. | **Web UI, REST API**<br>🌐 `https://terminology.nfdi4ing.de/ts/`<br>✅ Free to use. |
@@ -133,14 +134,14 @@ Here are specific, high-quality, open-access resources broken down by domain.
 | **Linked Open Vocabularies (LOV)** | A searchable catalog of ontologies, including a dedicated entry for describing software. | **Web Portal**<br>🌐 `https://lov.linkeddata.es/dataset/lov` |
 | **Global Ontology and Vocabulary Index (GOVI)** | A community-driven index containing over 3,300 ontologies, many relevant to software engineering. | **CSV, JSONL**<br>🌐 `https://github.com/k00ni/global-ontology-and-vocabulary-index` |
 
-#### 🏥 Medical & Life Sciences
+#### Medical & Life Sciences
 | Resource | Description & URL | Access Methods & Notes |
 | :--- | :--- | :--- |
 | **Unified Medical Language System (UMLS)** | A massive integration of over 200 biomedical vocabularies, including SNOMED CT and RxNorm. | **REST API, File Download**<br>🌐 `https://www.nlm.nih.gov/research/umls/`<br>🔑 **Free license required** for full access. |
 | **NLM Clinical Table Search Service** | An API for querying clinical data tables directly, returning results in JSON. | **REST API (FHIR compatible)**<br>🌐 `https://clinicaltables.nlm.nih.gov/`<br>✅ Public API, no license needed. |
 | **Disease Ontology** | An open-source ontology for the integration of biomedical data related to human disease. | **REST API**<br>🌐 `https://disease-ontology.org/`<br>✅ Public API. |
 
-#### 🗺️ Multi-Domain & Meta-Resources
+#### Multi-Domain & Meta-Resources
 These resources can help to find vocabularies across many domains, providing a unified entry point for exploration.
 | Resource | Description & URL |
 | :--- | :--- |
@@ -149,7 +150,7 @@ These resources can help to find vocabularies across many domains, providing a u
 | **The Global Ontology and Vocabulary Index (GOVI)** | A community-maintained list of over 3,300 ontologies in CSV/JSONL format. | 🌐 `https://github.com/k00ni/global-ontology-and-vocabulary-index` |
 | **Schema.org** | The de-facto standard vocabulary for structured data on the web. Widely used in software and beyond. | 🌐 `https://schema.org/` |
 
-### 🔧 Implementation workflow for the local stack
+### Implementation workflow for the local stack
 
 **Step 1: Convert Ontology to Simple Glossary JSON**
 Use a Python script to flatten a complex ontology (like FIBO or SNOMED) into this structure:
@@ -175,26 +176,3 @@ At query time, first check the rewritten query against the glossary, then restri
 
 ## References
 
-[1] N. Nundi, "NuExtract: A foundation model for structured extraction," Numind, 2024. [Online]. Available: https://numind.ai/nuextract
-
-[2] Pleias, "Pleias-RAG-1B: A small model for grounded generation," Hugging Face, 2025. [Online]. Available: https://huggingface.co/PleIAs/Pleias-RAG-1B
-
-[3] C. Chen, S. Borgeaud, G. Irving, and J. B. Simon, "FrugalRAG: Efficient retrieval-augmented generation with reinforcement learning," arXiv preprint arXiv:2410.13350, 2024.
-
-[4] A. Asai, S. Min, Z. Zhong, and D. Chen, "MetaGen: A unified framework for blended RAG generation," arXiv preprint arXiv:2405.15951, 2024.
-
-[5] LangChain, "LangChain: Build context-aware reasoning applications," 2024. [Online]. Available: https://www.langchain.com/
-
-[6] Meta AI, "Llama 3.2: Lightweight models for edge and mobile devices," Meta, 2024. [Online]. Available: https://ai.meta.com/blog/llama-3-2/
-
-[7] IBM, "Granite: IBM's family of open-source large language models," IBM Research, 2024. [Online]. Available: https://www.ibm.com/granite
-
-[8] NVIDIA, "Llama Nemotron: Small language models for diverse tasks," NVIDIA AI, 2025. [Online]. Available: https://build.nvidia.com/explore/discover
-
-[9] Qwen Team, "Qwen2.5: A party of foundation models," Alibaba Cloud, 2024. [Online]. Available: https://qwenlm.github.io/blog/qwen2.5/
-
-[10] Hugging Face, "SmolLM2-360M-Instruct-Text-2-JSON," Hugging Face Models, 2025. [Online]. Available: https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct
-
-[11] Liquid AI, "LFM2: Liquid foundation models for structured extraction," Liquid AI, 2025. [Online]. Available: https://www.liquid.ai/lfm2
-
-[12] LangCache, "LangCache Embed v3: Embedding models for semantic caching," LangCache Documentation, 2025. [Online]. Available: https://langcache.ai
