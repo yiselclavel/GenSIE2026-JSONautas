@@ -7,3 +7,4 @@ data/vocab/drug+review+dataset+druglib+com.zip
 data/vocab/glove.6B.50d.txt
 data/vocab/fulltext/
 data/vocab/bag+of+words.zip
+src/gensie/rag_test.py
