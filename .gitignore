@@ -1,10 +1,13 @@
 .vscode
 gensie
-.vscode
 data/vocab/cond_proc_download-2025-10-01.json.zip
 data/vocab/RxTerms202604.zip
 data/vocab/drug+review+dataset+druglib+com.zip
 data/vocab/glove.6B.50d.txt
 data/vocab/fulltext/
 data/vocab/bag+of+words.zip
+src/gensie/lmstudio_adapter.py
+src/gensie/rag_agent.py
 src/gensie/rag_test.py
+src/gensie/scrape_fair_terms.py
+src/gensie/fair_terminology_from_selenium.json
