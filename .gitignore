@@ -4,3 +4,5 @@ data/vocab/cond_proc_download-2025-10-01.json.zip
 data/vocab/RxTerms202604.zip
 data/vocab/drug+review+dataset+druglib+com.zip
 data/vocab/glove.6B.50d.txt
+data/vocab/fulltext/
+data/vocab/bag+of+words.zip
