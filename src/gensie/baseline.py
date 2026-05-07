@@ -71,17 +71,17 @@ class OfficialParticipant(Participant):
     @app.get("/info")
     def get_info(self) -> ParticipantInfo:
         return ParticipantInfo(
-            team_name="GenSIE Test Team",
+            team_name="JSONautas",
             institution="UHO-UO-UCI",
             pipelines=[
-                PipelineInfo(
+                PipelineInfo( # GenSIE baseline
                     name="baseline",
                     description="Standard OpenAI agent using structured outputs."
                 ),
                 # Add descriptions for your other pipelines here:
-                PipelineInfo(name="rag", description="My advanced RAG agent"),
-                PipelineInfo(name="preng", description="My Prompt Eng agent"),
-                PipelineInfo(name="pipeline3", description="My advanced agent"),
+                PipelineInfo(name="prompt", description="Standard prompt-based extraction."),
+                PipelineInfo(name="rag", description="RAG-based extraction.t"),                
+                PipelineInfo(name="gcdecoding", description="Extraction based on Grammar-Constrained Decoding."),
             ]
         )
 
