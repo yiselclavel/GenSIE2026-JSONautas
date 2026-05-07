@@ -1,7 +1,6 @@
 .vscode
 gensie
-data\vocab\cond_proc_download-2025-10-01.json.zip
-data\vocab\RxTerms202604.zip
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -211,3 +210,8 @@ marimo/_lsp/
 __marimo__/
 
 .env
+data\vocab\cond_proc_download-2025-10-01.json.zip
+data\vocab\RxTerms202604.zip
+data/vocab/bag+of+words.zip
+data/vocab/drug+review+dataset+druglib+com.zip
+data/vocab/glove.6B.50d.txt
