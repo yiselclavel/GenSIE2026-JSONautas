@@ -1,6 +1,6 @@
-# Técnica: 
+# Technique: Retrieval-Augmented Generation (RAG)
 
-## Revisión SOTA
+## SOTA review
 
 The current state-of-the-art (SOTA) for running RAG with small LLMs centers on **specialization and optimized pipelines**. The latest approach isn't about finding one "best" model, but rather selecting the right combination of small, specialized components for embedding, retrieval, and generation to achieve a balance of high accuracy and low computational cost.
 
@@ -24,9 +24,7 @@ When evaluated head-to-head on document processing tasks, several small open-wei
 *   **Trade-offs**: While overall performance is strong, even the best small models may exhibit nuanced differences in areas like **summary quality** when compared to a GPT-4 baseline .
 *   **Efficiency Gains**: The primary advantage is cost and speed. By using RL to be "frugal," a 7B model can cut retrieval costs nearly in half while maintaining accuracy on complex multi-hop questions .
 
-In summary, the SOTA for small LLM RAG is defined by **modular, specialized components** and **intelligent orchestration**. You can now build a system that is private, cost-effective, and surprisingly capable by combining a small embedding model, a reranker, and a fine-tuned 3B-8B parameter LLM within an agentic framework.
-
-When building a local RAG system to process JSON text with small models, the state-of-the-art is defined by **specialization and efficiency over raw power**. A new, and sometimes more effective, approach is to bypass the traditional "embedding + vector database" pipeline entirely, with methods that enable LLMs to directly parse and reason over the structure of JSON files.
+In summary, the SOTA for small LLM RAG is defined by **modular, specialized components** and **intelligent orchestration**. When building a local RAG system to process JSON text with small models, the state-of-the-art is defined by **specialization and efficiency over raw power**. A new, and sometimes more effective, approach is to bypass the traditional "embedding + vector database" pipeline entirely, with methods that enable LLMs to directly parse and reason over the structure of JSON files.
 
 ### 🧠 1. Specialized Small LLMs for JSON Extraction
 
@@ -62,15 +60,13 @@ To run these models and pipelines locally, the following tools are essential:
 
 ### 💎 Summary & Recommendations
 
-You can build a high-performance, private JSON RAG system on a standard laptop by focusing on these components:
+Main components for a high-performance, local JSON RAG system on a standard hardaware:
 
 1.  **For JSON Extraction**: Use **NuExtract-tiny** or **LFM2-1.2B-Extract**.
 2.  **For Querying the Data**: Experiment with a **vectorless approach** like `ragzero-core` or use an agentic RAG framework like **PolyRAG** with a small, powerful model like **Llama 3.2 3B**.
 3.  **For Speed & Efficiency**: Implement **semantic caching** and consider RL techniques for optimizing retrieval.
 
-This modular approach allows you to balance accuracy, speed, and complete data privacy. If you have any more specific questions, feel free to ask.
-
-Incorporating domain-specific lexicons and term glossaries is considered a **SOTA (state-of-the-art) best practice**. Doing so directly tackles a critical weakness in RAG systems: the "vocabulary gap" between how a user asks a question and how that concept is written in your knowledge base.
+This modular approach allows to balance accuracy, speed, and complete data privacy. If you have any more specific questions, feel free to ask. Incorporating domain-specific lexicons and term glossaries is considered a **SOTA (state-of-the-art) best practice**. Doing so directly tackles a critical weakness in RAG systems: the "vocabulary gap" between how a user asks a question and how that concept is written in your knowledge base.
 
 These specialized knowledge files are most effective when woven into the different stages of the RAG pipeline. Here's a breakdown of the key integration strategies and their impact:
 
@@ -96,11 +92,9 @@ These specialized knowledge files are most effective when woven into the differe
 *   **How it Works**: Once the most relevant glossary definitions are retrieved, they are added directly to the LLM's prompt as explicit context (e.g., "Use the following definitions: EMR = Electronic Medical Record...").
 *   **Why it's Effective**: This provides the model with the necessary background to generate accurate and fluent responses that correctly use the domain's specialized vocabulary.
 
-In summary, integrating a glossary is a powerful, low-cost way to get your small, locally-deployed RAG system to think and speak like a domain expert.
+In summary, integrating a glossary is a powerful, low-cost way to get your small, locally-deployed RAG system to think and speak like a domain expert. 
 
-Do you have a specific domain or type of glossary in mind? Knowing that could help me provide more tailored implementation guidance.
-
-## Propuesta
+## Proposal
 
 A curated list of open-source or standard **domain-dependent resources** (lexicons, ontologies, and taxonomies) for technical or specialized field is proposed to build the "Knowledge Base Files" component of the local RAG stack.
 
@@ -179,4 +173,28 @@ During ingestion of the primary JSON documents, scan them for matches against th
 `chunk.metadata = {"domain_concepts": ["Myocardial Infarction", "Cardiology"]}`
 At query time, first check the rewritten query against the glossary, then restrict the vector search to only chunks containing that metadata tag. This **drastically improves precision** for small LLMs that get confused by irrelevant context.
 
-## Referencias
+## References
+
+[1] N. Nundi, "NuExtract: A foundation model for structured extraction," Numind, 2024. [Online]. Available: https://numind.ai/nuextract
+
+[2] Pleias, "Pleias-RAG-1B: A small model for grounded generation," Hugging Face, 2025. [Online]. Available: https://huggingface.co/PleIAs/Pleias-RAG-1B
+
+[3] C. Chen, S. Borgeaud, G. Irving, and J. B. Simon, "FrugalRAG: Efficient retrieval-augmented generation with reinforcement learning," arXiv preprint arXiv:2410.13350, 2024.
+
+[4] A. Asai, S. Min, Z. Zhong, and D. Chen, "MetaGen: A unified framework for blended RAG generation," arXiv preprint arXiv:2405.15951, 2024.
+
+[5] LangChain, "LangChain: Build context-aware reasoning applications," 2024. [Online]. Available: https://www.langchain.com/
+
+[6] Meta AI, "Llama 3.2: Lightweight models for edge and mobile devices," Meta, 2024. [Online]. Available: https://ai.meta.com/blog/llama-3-2/
+
+[7] IBM, "Granite: IBM's family of open-source large language models," IBM Research, 2024. [Online]. Available: https://www.ibm.com/granite
+
+[8] NVIDIA, "Llama Nemotron: Small language models for diverse tasks," NVIDIA AI, 2025. [Online]. Available: https://build.nvidia.com/explore/discover
+
+[9] Qwen Team, "Qwen2.5: A party of foundation models," Alibaba Cloud, 2024. [Online]. Available: https://qwenlm.github.io/blog/qwen2.5/
+
+[10] Hugging Face, "SmolLM2-360M-Instruct-Text-2-JSON," Hugging Face Models, 2025. [Online]. Available: https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct
+
+[11] Liquid AI, "LFM2: Liquid foundation models for structured extraction," Liquid AI, 2025. [Online]. Available: https://www.liquid.ai/lfm2
+
+[12] LangCache, "LangCache Embed v3: Embedding models for semantic caching," LangCache Documentation, 2025. [Online]. Available: https://langcache.ai
