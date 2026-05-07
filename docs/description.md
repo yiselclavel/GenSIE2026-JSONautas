@@ -102,6 +102,7 @@ $$\Phi(J) = \{ (k_1, v_1), (k_2, v_2), \dots, (k_n, v_n) \}$$
 Once aligned by keys, we compare the values. The scoring method depends strictly on the **data type** defined in the schema.
 
 #### Case A: Rigid Types
+
 For fields where precision is binary (Numbers, Dates, Booleans, and Enum Strings), we require an **Exact Match**.
 
 $$ Sim(g_k, s_k) = \mathbb{I}(g_k = s_k) $$
@@ -109,6 +110,7 @@ $$ Sim(g_k, s_k) = \mathbb{I}(g_k = s_k) $$
 * **Example:** If the Gold schema expects `"clinical_outcome": "POSITIVE"` and the system outputs `"positive"` (lowercase) or `"SUCCESS"`, the score is $0$.
 
 #### Case B: Free Text
+
 For fields describing content (Descriptions, Summaries), we use a hybrid metric combining semantic and lexical similarity.
 
 $$ Sim(g_k, s_k) = \alpha \cdot \text{CosSim}(\mathbf{e}_{g_k}, \mathbf{e}_{s_k}) + (1 - \alpha) \cdot \text{Lexical}(g_k, s_k) $$

@@ -1,19 +1,146 @@
 # GenSIE2026-YiDiArCaDe
+<<<<<<< HEAD
 
 Participation in GenSIE 2026 (<https://github.com/gia-uh/gensie>)
+=======
+>>>>>>> qwen3_14b_develop_evaluation
 
-## Description
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/downloads/)
+[![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](./Dockerfile)
+
+**GenSIE (General-purpose Schema-guided Information Extraction)** is a shared task at [IberLEF 2026](https://sites.google.com/view/iberlef-2026). This repository provides the official starter kit for participants.
+
+## 🚀 Quick Start
+
+### 1. Installation
+We recommend using [**uv**](https://github.com/astral-sh/uv) for fast dependency management:
+
+```bash
+git clone <repository-url>
+cd gensie
+uv sync --group dev
+```
+
+### 2. Configuration
+Create a `.env` file from the example:
+
+```bash
+cp .env.example .env
+```
+
+### 🤖 Local LLM Setup
+If you want to run models locally (Ollama or LM Studio), we provide a setup script that automates the installation and configuration:
+
+```bash
+python scripts/setup_llm.py
+```
+
+This script will:
+- Check if **Ollama** or **LM Studio** are installed (and offer to install them).
+- Allow you to download optimized models: **Llama 3.2 (1B/3B)**, **Salamandra 7b**, or **Qwen 3 14b**.
+- Automatically update your `.env` with the correct `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `LLM_MODEL`.
+
+### 3. Serving your Agent
+Start the FastAPI server:
+```bash
+uv run gensie serve --port 8000
+```
+
+### 4. Running Benchmarks
+Evaluate your agent against the 40 starter instances:
+```bash
+uv run gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model gpt-4o-mini
+```
+
+## 🛠️ How to Participate
+
+1.  **Inherit from `GenSIEAgent`**: Implement your extraction logic in `src/gensie/`.
+2.  **Register your Pipelines**: Configure up to 3 pipelines in `OfficialParticipant` (see `src/gensie/baseline.py`).
+3.  **Submit**: Open a [**Competition Submission Issue**](https://github.com/gia-uh/gensie/issues/new?template=submission.md) to register your team and repository.
+4.  **Dockerize**: Use the provided `Dockerfile` and `docker-compose.yml` for testing and final submission.
+
+```bash
+docker compose up --build
+```
+
+## 📊 Dataset & Metrics
+
+The kit includes **40 silver-generated instances** for initial testing. Official metrics use **Flattened Schema Scoring** (Micro-F1), which combines exact matches for rigid fields and semantic similarity for free-text fields.
+
+## 📜 Documentation
+
+For more details, see our guides:
+*   🚀 [**Starter Kit Guide**](./docs/starter-kit.md)
+*   📂 [**Submission Guidelines**](./docs/submission.md)
+*   📊 [**Task Description**](./docs/description.md)
+
+## Note
+ For execute own .env files you can use with uv
+
+ ```bash
+ uv run --env-file .env gensie eval --data data/starter/ --url http://localhost:8000 --pipeline qwen_advanced --model Qwen/Qwen3-14B
+ ```
 
 ### Measures
 
-| Pipelines  | Model          | Micro-F1 | Hardware              | Timeout | Environment | Quantization |
-|------------|----------------|----------|-----------------------|---------|------------|--------------|
-| baseline   | Salamadra7b    | 0.0169   | CPU:i5-10 RAM:16GB    | 60      | LM Studio | IQ4_NL |
-| prompting  | Salamadra7b    |          |                       |         | LM Studio |  IQ4_NL |
-| rag        | Salamadra7b    | 0.0674   | CPU:i5-10 RAM:16GB    | 60      | LM Studio |  IQ4_NL |
-| baseline   | llama 3.2 1b   | 0.0888   | CPU:i5-10 RAM:16GB    | 120     | LM Studio |  Q8_0 |
-| prompting  | llama 3.2 1b   |          |                       |         | LM Studio |  Q8_0 |
-| rag        | llama 3.2 1b   |          | CPU:i5-10 RAM:16GB    |         | LM Studio |  Q8_0 |
+| Pipelines  | Model          | Micro-F1 | Hardware              | Timeout | Environment | Quantization | Date                |
+|------------|----------------|----------|-----------------------|---------|-------------|--------------|---------------------|
+| baseline   | Salamadra7b    | 0.0169   | CPU:i5-10 RAM:16GB    | 60      | LM Studio   | IQ4_NL       |            |
+| prompting  | Salamadra7b    |          |                       |         | LM Studio   | IQ4_NL       |            |
+| rag        | Salamadra7b    | 0.0674   | CPU:i5-10 RAM:16GB    | 60      | LM Studio   | IQ4_NL       |            |
+| baseline   | llama 3.2 1b   | 0.0888   | CPU:i5-10 RAM:16GB    | 120     | LM Studio   | Q8_0         |            |
+| prompting  | llama 3.2 1b   |          |                       |         | LM Studio   | Q8_0         |            |
+| rag        | llama 3.2 1b   |          | CPU:i5-10 RAM:16GB    |         | LM Studio   | Q8_0         |            |
+
+## ⚙️ Generation Parameters
+
+The `GrammarCDEnglishApproachAgent` pipeline supports two optional generation parameters configurable via your `.env` file:
+
+| Variable | Default | Description |
+|---|---|---|
+| `GENERATION_TEMPERATURE` | `0.1` | Controls creativity vs. determinism of the model output |
+| `GENERATION_MAX_TOKENS` | `2048` | Maximum tokens the model may generate per call |
+
+> **What happens if you omit a variable?**
+> Both parameters have hardcoded fallback defaults in the agent's `__init__`:
+> ```python
+> self.temperature = float(os.getenv("GENERATION_TEMPERATURE", "0.1"))
+> self.max_tokens  = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
+> ```
+> If `GENERATION_TEMPERATURE` is not set → the agent uses `0.1`.  
+> If `GENERATION_MAX_TOKENS` is not set → the agent uses `2048`.  
+> If **both** are missing → both defaults apply. The pipeline **never crashes** due to missing generation parameters.
+
+### Recommended values per model
+
+| Model | Provider | `GENERATION_TEMPERATURE` | `GENERATION_MAX_TOKENS` |
+|---|---|---|---|
+| Llama 3.2 1B | Ollama / LM Studio | `0.1` | `2048` |
+| Llama 3.2 3B | Ollama / LM Studio | `0.1` | `2048` |
+| Salamandra 7B | Ollama / LM Studio / vLLM | `0.1` | `2048` |
+| Qwen 3 14B | Ollama / HuggingFace / vLLM | `0.1` | `4096` |
+
+### Temperature guide
+
+| Value | Effect | Use case |
+|---|---|---|
+| `0.0` | Fully deterministic | Maximum reproducibility between runs |
+| `0.1` | Near-deterministic ✅ | **Recommended** — strict grounding, minimal hallucination |
+| `0.3–0.5` | Moderate variation | Exploratory experiments |
+| `0.7–1.0` | Creative / diverse | ❌ Not recommended — increases hallucination risk |
+
+> **Note on the Efficiency Leaderboard**: Low temperature values reduce the number of retries and self-corrections required, directly lowering total token consumption — which improves your score on the secondary efficiency ranking.
+
+### Example `.env` configuration for Qwen 3 14B (local Ollama)
+
+```dotenv
+OPENAI_BASE_URL=http://localhost:11434/v1
+OPENAI_API_KEY=ollama
+MODEL=qwen3:14b
+GENERATION_TEMPERATURE=0.1
+GENERATION_MAX_TOKENS=4096
+```
 
 ### Technical setup
 
@@ -30,6 +157,13 @@ Participation in GenSIE 2026 (<https://github.com/gia-uh/gensie>)
 
 | Name | Affiliation | Role |
 | :--- | :--- | :--- |
+<<<<<<< HEAD
 | Yisel Clavel Quintero  |   University of Holguín (UHO) | PhD Student, Associate Professor  | 
 | Dionis López Ramos |   University of Oriente (UO) |  PhD, Professor | 
 | Derek Naharai Herrera Domínguez |   University of Computer Science (UCI) |  Pre-grade Student | 
+=======
+
+## ⚖️ License
+
+This starter kit is licensed under the **MIT License**.
+>>>>>>> qwen3_14b_develop_evaluation

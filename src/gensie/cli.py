@@ -2,6 +2,11 @@ import typer
 import uvicorn
 import httpx
 import json
+import os
+from dotenv import load_dotenv
+
+load_dotenv(override=True)
+
 from pathlib import Path
 from typing import Optional, Dict, Any, List
 from rich.console import Console
@@ -18,7 +23,9 @@ console = Console()
 @app.command()
 def serve(host: str = "0.0.0.0", port: int = 8000):
     """Starts the FastAPI server for the agent."""
-    console.print(f"[bold green]Starting GenSIE Agent Server on {host}:{port}...[/bold green]")
+    console.print(
+        f"[bold green]Starting GenSIE Agent Server on {host}:{port}...[/bold green]"
+    )
     uvicorn.run("gensie.server:app", host=host, port=port, reload=True)
 
 
@@ -28,8 +35,12 @@ def eval(
     url: str = typer.Option("http://localhost:8000", help="Agent service URL"),
     pipeline: str = typer.Option("baseline", help="Name of the pipeline to evaluate"),
     model: str = typer.Option(..., help="The exact model name to use for inference"),
-    limit: Optional[int] = typer.Option(None, help="Limit the number of tasks to evaluate"),
-    output: Optional[Path] = typer.Option(None, help="Path to save the JSON evaluation report"),
+    limit: Optional[int] = typer.Option(
+        None, help="Limit the number of tasks to evaluate"
+    ),
+    output: Optional[Path] = typer.Option(
+        None, help="Path to save the JSON evaluation report"
+    ),
 ):
     """Evaluates the agent against a local dataset and generates a report."""
     evaluator = Evaluator()
@@ -60,7 +71,7 @@ def eval(
 
     participant_info = {"team_name": "Unknown", "institution": "Unknown"}
 
-    with httpx.Client(timeout=60.0) as client:
+    with httpx.Client(timeout=300.0) as client:
         # 1. Fetch Participant Info
         try:
             info_resp = client.get(f"{url}/info")
@@ -88,17 +99,38 @@ def eval(
                 tps = evaluator.score_instance(
                     task.output, system_output, task.target_schema
                 )
-                g_count = len(flatten_json(task.output))
-                s_count = len(flatten_json(system_output))
+                g_count = len(flatten_json(task.output, expand_lists=False))
+                s_count = len(flatten_json(system_output, expand_lists=False))
                 status = "PASS"
+
+            except httpx.HTTPStatusError as e:
+                status = "FAIL"
+                tps = 0.0
+                s_count = 0
+                g_count = (
+                    len(flatten_json(task.output, expand_lists=False)) if task else 0
+                )
+                # Extract detailed error from server response
+                try:
+                    detail = e.response.json().get("detail", str(e))
+                except Exception:
+                    detail = e.response.text or str(e)
+
+                console.print(
+                    f"[bold red]Server Error in {file_path.name}:[/bold red] {detail}"
+                )
 
             except Exception as e:
                 # Penalize failures with 0 score
                 status = "FAIL"
                 tps = 0.0
                 s_count = 0
-                g_count = len(flatten_json(task.output)) if task else 0
-                console.print(f"[bold red]Error processing {file_path.name}:[/bold red] {e}")
+                g_count = (
+                    len(flatten_json(task.output, expand_lists=False)) if task else 0
+                )
+                console.print(
+                    f"[bold red]Error processing {file_path.name}:[/bold red] {e}"
+                )
 
             tps_list.append(tps)
             gold_counts.append(g_count)
@@ -106,16 +138,23 @@ def eval(
 
             if task:
                 results_table.add_row(
-                    task.id, f"{tps:.2f}", str(g_count), str(s_count), 
-                    f"[green]{status}[/green]" if status == "PASS" else f"[red]{status}[/red]"
+                    task.id,
+                    f"{tps:.2f}",
+                    str(g_count),
+                    str(s_count),
+                    f"[green]{status}[/green]"
+                    if status == "PASS"
+                    else f"[red]{status}[/red]",
                 )
-                individual_results.append({
-                    "task_id": task.id,
-                    "tps": tps,
-                    "gold_keys": g_count,
-                    "system_keys": s_count,
-                    "status": status
-                })
+                individual_results.append(
+                    {
+                        "task_id": task.id,
+                        "tps": tps,
+                        "gold_keys": g_count,
+                        "system_keys": s_count,
+                        "status": status,
+                    }
+                )
 
     # 3. Calculate final metrics
     metrics = evaluator.calculate_metrics(tps_list, gold_counts, system_counts)
@@ -135,10 +174,10 @@ def eval(
             "config": {
                 "model": model,
                 "pipeline": pipeline,
-                "data_source": str(data.absolute())
+                "data_source": str(data.absolute()),
             },
             "metrics": metrics,
-            "tasks": individual_results
+            "tasks": individual_results,
         }
         with open(output, "w", encoding="utf-8") as f:
             json.dump(report, f, indent=2, ensure_ascii=False)
@@ -150,7 +189,9 @@ def leaderboard(
     results_dir: Path = typer.Argument(
         Path("results"), help="Directory containing evaluation JSON reports"
     ),
-    plain: bool = typer.Option(False, "--plain", help="Output in plain Markdown format"),
+    plain: bool = typer.Option(
+        False, "--plain", help="Output in plain Markdown format"
+    ),
 ):
     """
     Aggregates evaluation reports and displays a leaderboard.
