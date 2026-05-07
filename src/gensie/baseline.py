@@ -79,7 +79,7 @@ class OfficialParticipant(Participant):
                     description="Standard OpenAI agent using structured outputs."
                 ),
                 # Add descriptions for your other pipelines here:
-                PipelineInfo(name="prompt", description="Standard prompt-based extraction."),
+                PipelineInfo(name="prompting", description="Standard prompt-based extraction."),
                 PipelineInfo(name="rag", description="RAG-based extraction.t"),                
                 PipelineInfo(name="gcdecoding", description="Extraction based on Grammar-Constrained Decoding."),
             ]

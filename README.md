@@ -21,7 +21,15 @@ Participation in GenSIE 2026 (<https://github.com/gia-uh/gensie>)
 
 ### Pipelines
 
+* prompting: Standard prompt-based extraction.
+* rag: RAG-based extraction.
+* gcdecoding: Extraction based on Grammar-Constrained Decoding.
+
+
 ### Members
 
 | Name | Affiliation | Role |
 | :--- | :--- | :--- |
+| Yisel Clavel Quintero  |   University of Holguín (UHO) | PhD Student, Associate Professor  | 
+| Dionis López Ramos |   University of Oriente (UO) |  PhD, Professor | 
+| Derek Naharai Herrera Domínguez |   University of Computer Science (UCI) |  Pre-grade Student | 
