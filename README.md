@@ -79,7 +79,7 @@ For execute own .env files you can use with uv:
 | prompting  | llama 3.2 1b   |          |                       |         | LM Studio   | Q8_0         |            |
 | rag        | llama 3.2 1b   |          | CPU:i5-10 RAM:16GB    |         | LM Studio   | Q8_0         |            |
 
-## ⚙️ Generation Parameters
+## Generation Parameters
 
 The `GrammarCDEnglishApproachAgent` pipeline supports two optional generation parameters configurable via your `.env` file:
 
@@ -146,4 +146,4 @@ GENERATION_MAX_TOKENS=4096
 ## ⚖️ License
 
 This starter kit is licensed under the **MIT License**.
->>>>>>> qwen3_14b_develop_evaluation
+
