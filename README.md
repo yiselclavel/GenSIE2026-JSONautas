@@ -1,35 +1,41 @@
 # GenSIE2026-YiDiArCaDe
-<<<<<<< HEAD
 
-Participation in GenSIE 2026 (<https://github.com/gia-uh/gensie>)
-=======
->>>>>>> qwen3_14b_develop_evaluation
+Participation in GenSIE 2026.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/downloads/)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](./Dockerfile)
 
-**GenSIE (General-purpose Schema-guided Information Extraction)** is a shared task at [IberLEF 2026](https://sites.google.com/view/iberlef-2026). This repository provides the official starter kit for participants.
+**GenSIE (General-purpose Schema-guided Information Extraction)** is a shared task at [IberLEF 2026](https://sites.google.com/view/iberlef-2026). See the official repository here: <https://github.com/gia-uh/gensie>.
 
-## 🚀 Quick Start
+## Technical setup
 
-### 1. Installation
+### Installation
+
 We recommend using [**uv**](https://github.com/astral-sh/uv) for fast dependency management:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/gia-uh/gensie.git # Clone the gensie repository inside this repository and install it as lib.
 cd gensie
 uv sync --group dev
 ```
 
-### 2. Configuration
+Or you can use Docker: Use the provided `Dockerfile` and `docker-compose.yml`.
+
+```bash
+docker compose up --build
+```
+
+### Configuration
+
 Create a `.env` file from the example:
 
 ```bash
-cp .env.example .env
+cp .env
 ```
 
-### 🤖 Local LLM Setup
+### Local LLM Setup
+
 If you want to run models locally (Ollama or LM Studio), we provide a setup script that automates the installation and configuration:
 
 ```bash
@@ -41,42 +47,22 @@ This script will:
 - Allow you to download optimized models: **Llama 3.2 (1B/3B)**, **Salamandra 7b**, or **Qwen 3 14b**.
 - Automatically update your `.env` with the correct `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `LLM_MODEL`.
 
-### 3. Serving your Agent
+### Serving your Agent
+
 Start the FastAPI server:
 ```bash
 uv run gensie serve --port 8000
 ```
 
-### 4. Running Benchmarks
+### Running Benchmarks
+
 Evaluate your agent against the 40 starter instances:
+
 ```bash
 uv run gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model gpt-4o-mini
 ```
 
-## 🛠️ How to Participate
-
-1.  **Inherit from `GenSIEAgent`**: Implement your extraction logic in `src/gensie/`.
-2.  **Register your Pipelines**: Configure up to 3 pipelines in `OfficialParticipant` (see `src/gensie/baseline.py`).
-3.  **Submit**: Open a [**Competition Submission Issue**](https://github.com/gia-uh/gensie/issues/new?template=submission.md) to register your team and repository.
-4.  **Dockerize**: Use the provided `Dockerfile` and `docker-compose.yml` for testing and final submission.
-
-```bash
-docker compose up --build
-```
-
-## 📊 Dataset & Metrics
-
-The kit includes **40 silver-generated instances** for initial testing. Official metrics use **Flattened Schema Scoring** (Micro-F1), which combines exact matches for rigid fields and semantic similarity for free-text fields.
-
-## 📜 Documentation
-
-For more details, see our guides:
-*   🚀 [**Starter Kit Guide**](./docs/starter-kit.md)
-*   📂 [**Submission Guidelines**](./docs/submission.md)
-*   📊 [**Task Description**](./docs/description.md)
-
-## Note
- For execute own .env files you can use with uv
+For execute own .env files you can use with uv:
 
  ```bash
  uv run --env-file .env gensie eval --data data/starter/ --url http://localhost:8000 --pipeline qwen_advanced --model Qwen/Qwen3-14B
@@ -142,26 +128,20 @@ GENERATION_TEMPERATURE=0.1
 GENERATION_MAX_TOKENS=4096
 ```
 
-### Technical setup
-
-### Specific runtime requirements
-
 ### Pipelines
 
 * prompt_eng: Standard prompt-based extraction.
 * rag: RAG-based extraction.
-* gcdecoding: Extraction based on Grammar-Constrained Decoding.
+* grammar_cd: Extraction based on Grammar-Constrained Decoding.
 
 
 ### Members
 
 | Name | Affiliation | Role |
 | :--- | :--- | :--- |
-<<<<<<< HEAD
 | Yisel Clavel Quintero  |   University of Holguín (UHO) | PhD Student, Associate Professor  | 
 | Dionis López Ramos |   University of Oriente (UO) |  PhD, Professor | 
 | Derek Naharai Herrera Domínguez |   University of Computer Science (UCI) |  Pre-grade Student | 
-=======
 
 ## ⚖️ License
 
