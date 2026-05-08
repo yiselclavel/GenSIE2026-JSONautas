@@ -163,6 +163,7 @@ if __name__ == "__main__":
             "data_dir": "data/simple/"
             # output results/report_rag_llama3.2_1b.json
         },
+    ]
 	
     print("Starting experiment suite...")
     for experiment in experiments:

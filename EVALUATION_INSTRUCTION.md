@@ -45,6 +45,7 @@ pruebas = [
 ```
 
 ### Parameters
+
 - **`pipeline`**: The exact name of the pipeline as registered in your `CubaGenIAParticipant` or `OfficialParticipant` class (e.g., `baseline`, `grammar_cd`, `llama_advanced`).
 - **`model`**: The specific model identifier required by the API endpoint.
 - **`base_url`** *(Optional)*: The base URL for the OpenAI-compatible API (e.g., your local Ollama port, LM Studio, or a cloud provider endpoint).
