@@ -1,14 +1,18 @@
 {
-  "team_name": "TestN",
-  "institution": "University of Holguín - University of Orient - UCI",
+  "team_name": "JSONautas",
+  "institution": "University of Holguín - University of Oriente - University of Computer Science",
   "pipelines": [
     {
-      "name": "baseline",
+      "name": "prompt_eng",
       "description": "Standard prompt-based extraction."
     },
     {
       "name": "rag",
-      "description": "RAG pipeline using local vocab for medical domain."
+      "description": "RAG-based extraction."
+    },
+    {
+      "name": "grammar_cd",
+      "description": "Extraction based on Grammar-Constrained Decoding."
     }
   ]
 }

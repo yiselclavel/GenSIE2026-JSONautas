@@ -1,6 +1,5 @@
 .vscode
 gensie
-<<<<<<< HEAD
 data/vocab/cond_proc_download-2025-10-01.json.zip
 data/vocab/RxTerms202604.zip
 data/vocab/drug+review+dataset+druglib+com.zip
@@ -12,7 +11,6 @@ src/gensie/rag_agent.py
 src/gensie/rag_test.py
 src/gensie/scrape_fair_terms.py
 src/gensie/fair_terminology_from_selenium.json
-=======
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -228,4 +226,4 @@ data\vocab\RxTerms202604.zip
 data/vocab/bag+of+words.zip
 data/vocab/drug+review+dataset+druglib+com.zip
 data/vocab/glove.6B.50d.txt
->>>>>>> qwen3_14b_develop_evaluation
+

@@ -139,9 +139,9 @@ GENERATION_MAX_TOKENS=4096
 
 | Name | Affiliation | Role |
 | :--- | :--- | :--- |
-| Yisel Clavel Quintero  |   University of Holguín (UHO) | PhD Student, Associate Professor  | 
-| Dionis López Ramos |   University of Oriente (UO) |  PhD, Professor | 
-| Derek Naharai Herrera Domínguez |   University of Computer Science (UCI) |  Pre-grade Student | 
+| Yisel Clavel Quintero | University of Holguín (UHO) | PhD Student, Associate Professor  | 
+| Dionis López Ramos | University of Oriente (UO) |  PhD, Full Professor | 
+| Derek Naharai Herrera Domínguez | University of Computer Science (UCI) |  Pre-grade Student | 
 
 ## ⚖️ License
 
