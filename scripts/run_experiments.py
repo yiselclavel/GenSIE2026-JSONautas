@@ -139,8 +139,31 @@ if __name__ == "__main__":
         #     "data_dir": "data/simple"
         # }
         # You can add more model or pipeline combinations here...
-    ]
-    
+        {
+            "pipeline": "baseline",
+            "model": "llama-3.2-1b-instruct",
+            "base_url": "http://localhost:8000",
+            "api_key": "lmstudio",   
+            "data_dir": "data/starter/"
+            # output results/report_bs_llama3.2_1b.json
+        },
+        {
+            "pipeline": "prompt_eng",
+            "model": "llama-3.2-1b-instruct",
+            "base_url": "http://localhost:8000",
+            "api_key": "lmstudio",   
+            "data_dir": "data/simple/"
+            # output results/report_prompt_llama3.2_1b.json
+        },    
+        {
+            "pipeline": "rag",
+            "model": "llama-3.2-1b-instruct",
+            "base_url": "http://localhost:8000",
+            "api_key": "lmstudio",   
+            "data_dir": "data/simple/"
+            # output results/report_rag_llama3.2_1b.json
+        },
+	
     print("Starting experiment suite...")
     for experiment in experiments:
         run_experiment(

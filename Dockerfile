@@ -26,7 +26,7 @@ RUN uv pip install --system -e /app/gensie-lib
 EXPOSE 8000
 
 # Set default environment variables for the agent
-ENV PARTICIPANT_PATH="gensie.baseline.OfficialParticipant"
+ENV PARTICIPANT_PATH="src.gensie.baseline.OfficialParticipant"
 ENV OPENAI_BASE_URL=""
 ENV OPENAI_API_KEY="sk-dummy"
 

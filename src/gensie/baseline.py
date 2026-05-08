@@ -94,11 +94,10 @@ class OfficialParticipant(Participant):
             "baseline": BasicAgent(),
             "rag": RAGAgent(),
             "preng" : PromptEngAgent(),
-            "qwen_advanced": QwenAdvancedAgent(),
-            "llama_advanced": LlamaAdvancedAgent(),
             "grammar_cd": GrammarCDApproachAgent(),
-            # "pipeline2": MyCustomAgent(arg1, arg2...),
-            # "pipeline3": AnotherAgent(...),
+            #"qwen_advanced": QwenAdvancedAgent(),
+            #"llama_advanced": LlamaAdvancedAgent(),
+            
         }
 
     def get_info(self) -> ParticipantInfo:
@@ -109,27 +108,12 @@ class OfficialParticipant(Participant):
                 PipelineInfo( # GenSIE baseline
                     name="baseline",
                     description="Standard OpenAI agent using structured outputs.",
-                ),
-                PipelineInfo(
-                    name="llama_advanced",
-                    description="Advanced agent for Llama 3.2 1B utilizing COT and JSON outputs.",
-                ),
-                PipelineInfo(
-                    name="grammar_cd",
-                    description="Advanced agent utilizing outlines and OpenAI with Grammar CD approach.",
-                ),
+                ),       
                 # Add descriptions for your other pipelines here:
-<<<<<<< HEAD
                 PipelineInfo(name="prompt_eng", description="Standard prompt-based extraction."),
-                PipelineInfo(name="rag", description="RAG-based extraction.t"),                
-                PipelineInfo(name="gcdecoding", description="Extraction based on Grammar-Constrained Decoding."),
-            ]
-=======
-                PipelineInfo(name="rag", description="My advanced RAG agent"),
-                PipelineInfo(name="preng", description="My Prompt Eng agent"),
-                PipelineInfo(name="pipeline3", description="My advanced agent"),
-            ],
->>>>>>> qwen3_14b_develop_evaluation
+                PipelineInfo(name="rag", description="RAG-based extraction.t"), 
+                PipelineInfo(name="grammar_cd", description="Extraction based on Grammar-Constrained Decoding."),
+            ]                
         )
 
     def get_agent(self, pipeline_name: str) -> GenSIEAgent:

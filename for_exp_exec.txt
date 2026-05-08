@@ -1,4 +1,4 @@
-# examples for local running: copy and paste to another bash console
+# examples for local experiment execution in the bash console: copy and paste to another bash console
 
 gensie eval \
     --data data/starter/ \
