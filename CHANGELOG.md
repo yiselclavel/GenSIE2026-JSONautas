@@ -6,8 +6,8 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- **Inference agents**: `GenSIEAgent` extraction agents for GenSIE participation.
+- **Inference agents**: `GenSIEAgent` extraction agents based for GenSIE participation.
 - **Baselines**: Baselines configuration.
-- **Scripts**: Standardized scripts for local running for LMStudio and Ollama.
-- **Data**: Knowledge data for different domains.
+- **Scripts**: Standardized scripts for local running with LMStudio and Ollama.s
+- **Data**: Knowledge data for different domains (data/vocab).
 - **Documentation**: Comprehensive guide for the inference techniques.

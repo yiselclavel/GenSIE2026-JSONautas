@@ -1,8 +1,8 @@
-# GenSIE2026-YiDiArCaDe
+# GenSIE2026-JSONautas
 
 Participation in GenSIE 2026.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: Apache 2.0](https://img.shields.io/badge/Licencia-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/downloads/)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](./Dockerfile)
 
@@ -12,11 +12,13 @@ Participation in GenSIE 2026.
 
 ### Installation
 
-We recommend using [**uv**](https://github.com/astral-sh/uv) for fast dependency management:
+It's recommend using [**uv**](https://github.com/astral-sh/uv) for fast dependency management:
 
 ```bash
-git clone https://github.com/gia-uh/gensie.git # Clone the gensie repository inside this repository and install it as lib.
+git clone https://github.com/gia-uh/gensie.git # Clone the gensie repository inside this repository.
 cd gensie
+pip install -e .  # Install the gensie repo as lib.
+cd ../
 uv sync --group dev
 ```
 
@@ -44,7 +46,7 @@ python scripts/setup_llm.py
 
 This script will:
 - Check if **Ollama** or **LM Studio** are installed (and offer to install them).
-- Allow you to download optimized models: **Llama 3.2 (1B/3B)**, **Salamandra 7b**, or **Qwen 3 14b**.
+- Allow you to download optimized models: **Llama 3.2 (1B/3B/8B)**, **Salamandra 7b**, or **Qwen 3 14b**.
 - Automatically update your `.env` with the correct `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `LLM_MODEL`.
 
 ### Serving your Agent
@@ -59,7 +61,7 @@ uv run gensie serve --port 8000
 Evaluate your agent against the 40 starter instances:
 
 ```bash
-uv run gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model gpt-4o-mini
+uv run gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model meta-llama-3.1-8b-instruct
 ```
 
 For execute own .env files you can use with uv:
@@ -73,16 +75,16 @@ For execute own .env files you can use with uv:
 | Pipelines  | Model          | Micro-F1 | Hardware              | Timeout | Environment | Quantization | Date                |
 |------------|----------------|----------|-----------------------|---------|-------------|--------------|---------------------|
 | baseline   | Salamadra7b    | 0.0169   | CPU:i5-10 RAM:16GB    | 60      | LM Studio   | IQ4_NL       |            |
-| prompting  | Salamadra7b    |          |                       |         | LM Studio   | IQ4_NL       |            |
+| prompt_eng  | Salamadra7b    |          |                       |         | LM Studio   | IQ4_NL       |            |
 | rag        | Salamadra7b    | 0.0674   | CPU:i5-10 RAM:16GB    | 60      | LM Studio   | IQ4_NL       |            |
 | baseline   | llama 3.2 1b   | 0.0888   | CPU:i5-10 RAM:16GB    | 120     | LM Studio   | Q8_0         |            |
-| prompting  | llama 3.2 1b   |          |                       |         | LM Studio   | Q8_0         |            |
+| prompt_eng  | llama 3.2 1b   |          |                       |         | LM Studio   | Q8_0         |            |
 | rag        | llama 3.2 1b   |          | CPU:i5-10 RAM:16GB    |         | LM Studio   | Q8_0         |            |
 | grammar_cd | llama3.2:1b    | 0.5076920854750769 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-09 10:32:23 |
 
 ## Generation Parameters
 
-The `GrammarCDEnglishApproachAgent` pipeline supports two optional generation parameters configurable via your `.env` file:
+The pipelines supports two optional generation parameters configurable via your `.env` file:
 
 | Variable | Default | Description |
 |---|---|---|
@@ -142,9 +144,8 @@ GENERATION_MAX_TOKENS=4096
 | :--- | :--- | :--- |
 | Yisel Clavel Quintero | University of Holguín (UHO) | PhD Student, Associate Professor  | 
 | Dionis López Ramos | University of Oriente (UO) |  PhD, Full Professor | 
-| Derek Naharai Herrera Domínguez | University of Computer Science (UCI) |  Pre-grade Student | 
+| Derek Naharai Herrera Domínguez | University of Computer Science (UCI) | Undergraduate Student | 
 
-## ⚖️ License
+## License
 
-This starter kit is licensed under the **MIT License**.
-
+This repository is licensed under the [**Apache License 2.0**](LICENSE).
