@@ -145,4 +145,4 @@ GENERATION_MAX_TOKENS=4096
 
 ## License
 
-This repository is licensed under the **Apache License 2.0**.
+This repository is licensed under the **Apache License 2.0**(LICENSE).
