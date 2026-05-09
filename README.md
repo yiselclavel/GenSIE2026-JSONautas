@@ -46,7 +46,7 @@ python scripts/setup_llm.py
 
 This script will:
 - Check if **Ollama** or **LM Studio** are installed (and offer to install them).
-- Allow you to download optimized models: **Llama 3.2 (1B/3B)**, **Salamandra 7b**, or **Qwen 3 14b**.
+- Allow you to download optimized models: **Llama 3.2 (1B/3B/8B)**, **Salamandra 7b**, or **Qwen 3 14b**.
 - Automatically update your `.env` with the correct `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `LLM_MODEL`.
 
 ### Serving your Agent
@@ -61,7 +61,7 @@ uv run gensie serve --port 8000
 Evaluate your agent against the 40 starter instances:
 
 ```bash
-uv run gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model gpt-4o-mini
+uv run gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model meta-llama-3.1-8b-instruct
 ```
 
 For execute own .env files you can use with uv:
@@ -83,7 +83,7 @@ For execute own .env files you can use with uv:
 
 ## Generation Parameters
 
-The `GrammarCDEnglishApproachAgent` pipeline supports two optional generation parameters configurable via your `.env` file:
+The pipelines supports two optional generation parameters configurable via your `.env` file:
 
 | Variable | Default | Description |
 |---|---|---|
