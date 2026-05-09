@@ -7,7 +7,8 @@ from gensie.task import Task
 from gensie.qwen_advanced_agent import QwenAdvancedAgent
 from gensie.llama_advanced_agent import LlamaAdvancedAgent
 from gensie.grammar_cd_approach import GrammarCDApproachAgent
-from gensie.ragagent import RAGAgent
+from gensie.grammar_cd_prompt_approach import GrammarCDPromptApproachAgent
+#from gensie.ragagent import RAGAgent
 from gensie.prompt_eng_agent import PromptEngAgent
 
 from dotenv import load_dotenv
@@ -92,9 +93,10 @@ class OfficialParticipant(Participant):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
             "baseline": BasicAgent(),
-            "rag": RAGAgent(),
+            #"rag": RAGAgent(),
             "preng" : PromptEngAgent(),
             "grammar_cd": GrammarCDApproachAgent(),
+            "gramar_cd_prompt": GrammarCDPromptApproachAgent(),
             #"qwen_advanced": QwenAdvancedAgent(),
             #"llama_advanced": LlamaAdvancedAgent(),
             
