@@ -15,8 +15,10 @@ Participation in GenSIE 2026.
 We recommend using [**uv**](https://github.com/astral-sh/uv) for fast dependency management:
 
 ```bash
-git clone https://github.com/gia-uh/gensie.git # Clone the gensie repository inside this repository and install it as lib.
+git clone https://github.com/gia-uh/gensie.git # Clone the gensie repository inside this repository.
 cd gensie
+pip install -e .  # Install the gensie repo as lib.
+cd ../
 uv sync --group dev
 ```
 
