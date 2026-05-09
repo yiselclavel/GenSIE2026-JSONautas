@@ -2,7 +2,7 @@
 
 Participation in GenSIE 2026.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: Apache 2.0](https://img.shields.io/badge/Licencia-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/downloads/)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](./Dockerfile)
 
@@ -143,7 +143,6 @@ GENERATION_MAX_TOKENS=4096
 | Dionis López Ramos | University of Oriente (UO) |  PhD, Full Professor | 
 | Derek Naharai Herrera Domínguez | University of Computer Science (UCI) |  Pre-grade Student | 
 
-## ⚖️ License
+## License
 
-This starter kit is licensed under the **MIT License**.
-
+This repository is licensed under the **Apache License 2.0**.
