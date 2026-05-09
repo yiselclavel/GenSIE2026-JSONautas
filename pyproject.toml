@@ -1,0 +1,15 @@
+[project]
+name = "gensie2026-jsonautas"
+version = "0.1.0"
+description = "Participation in GenSIE 2026."
+license = "Apache 2.0"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "gensie @ git+https://github.com/yiselclavel/GenSIE2026-JSONautas.git"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
