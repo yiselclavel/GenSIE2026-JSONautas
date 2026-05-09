@@ -1,4 +1,4 @@
-# GenSIE2026-YiDiArCaDe
+# GenSIE2026-JSONautas
 
 Participation in GenSIE 2026.
 
