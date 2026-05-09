@@ -144,8 +144,14 @@ class GrammarCDSpanishApproachAgent(GenSIEAgent):
             return extracted_data
 
         except (json.JSONDecodeError, AttributeError, IndexError, TypeError) as e:
-            print(f"❌ [ERROR] Fallo al parsear la respuesta del modelo con outlines: {str(e)}")
-            return {"error": f"Fallo al parsear la respuesta del modelo con outlines: {str(e)}"}
+            err_msg = f"Fallo al parsear la respuesta del modelo con outlines: {str(e)}"
+            print(f"❌ [ERROR] {err_msg}")
+            with open("last_error.txt", "w", encoding="utf-8") as f: f.write(err_msg)
+            return {"error": err_msg}
         except Exception as e:
-            print(f"❌ [ERROR] Error de Inferencia (Outlines/OpenAI): {str(e)}")
-            return {"error": f"Error de Inferencia (Outlines/OpenAI): {str(e)}"}
+            err_msg = f"Error de Inferencia (Outlines/OpenAI): {str(e)}"
+            import traceback
+            tb = traceback.format_exc()
+            print(f"❌ [ERROR] {err_msg}\n{tb}")
+            with open("last_error.txt", "w", encoding="utf-8") as f: f.write(f"{err_msg}\n{tb}")
+            return {"error": err_msg}

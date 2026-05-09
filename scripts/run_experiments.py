@@ -23,7 +23,7 @@ def wait_for_port(port: int, host: str = 'localhost', timeout: int = 30):
 def update_env(key: str, value: str):
     """Updates a variable in the .env file"""
     print(f"[*] Updating {key} = {value} in .env")
-    set_key(str(ENV_PATH), key, value)
+    set_key(str(ENV_PATH), key, value, quote_mode="never")
 
 def run_experiment(pipeline: str, model: str, base_url: str = None, api_key: str = None, data_dir: str = "data/starter"):
     """
@@ -51,12 +51,19 @@ def run_experiment(pipeline: str, model: str, base_url: str = None, api_key: str
         # By opening a new process, the agent's Python scripts (e.g. grammar_cd_approach.py) 
         # will read the updated .env from scratch upon initialization.
         print("[*] Starting GenSIE server to apply the new configuration...")
+        import sys
+        process_env = os.environ.copy()
+        process_env["PYTHONIOENCODING"] = "utf-8"
+        process_env["PYTHONUTF8"] = "1"
+        
+        # Abrir archivo para logs del servidor
+        log_file = open("server_logs.txt", "w", encoding="utf-8")
+        
         server_process = subprocess.Popen(
             ["uv", "run", "gensie", "serve", "--port", "8000"],
-            # Redirigimos stderr a stdout para poder capturar errores si fuera necesario
-            # aunque por ahora los mantenemos silenciados en DEVNULL para no ensuciar la consola
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
+            stdout=log_file,
+            stderr=subprocess.STDOUT,
+            env=process_env
         )
         
         # 3. Wait for the server to be ready
@@ -95,7 +102,7 @@ def run_experiment(pipeline: str, model: str, base_url: str = None, api_key: str
                 env = "LM Studio"
         
         update_cmd = [
-            "python", "scripts/update_results.py",
+            sys.executable, "scripts/update_results.py",
             "--pipeline", pipeline,
             "--model", model,
             "--env", env,
@@ -109,7 +116,10 @@ def run_experiment(pipeline: str, model: str, base_url: str = None, api_key: str
         # 5. Terminate the server
         if server_process:
             print("[*] Stopping the GenSIE server...")
-            server_process.terminate()
+            if os.name == 'nt':
+                subprocess.run(['taskkill', '/F', '/T', '/PID', str(server_process.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            else:
+                server_process.terminate()
             server_process.wait(timeout=5)
             print("[*] Server stopped.\n")
 
@@ -129,7 +139,7 @@ if __name__ == "__main__":
             "model": "llama3.2:1b",
             "base_url": "http://localhost:11434/v1",
             "api_key": "ollama",   
-            "data_dir": "data/simple"
+            "data_dir": "data/starter"
         },
         # {
         #     "pipeline": "baseline",
@@ -139,30 +149,30 @@ if __name__ == "__main__":
         #     "data_dir": "data/simple"
         # }
         # You can add more model or pipeline combinations here...
-        {
-            "pipeline": "baseline",
-            "model": "llama-3.2-1b-instruct",
-            "base_url": "http://localhost:8000",
-            "api_key": "lmstudio",   
-            "data_dir": "data/starter/"
-            # output results/report_bs_llama3.2_1b.json
-        },
-        {
-            "pipeline": "prompt_eng",
-            "model": "llama-3.2-1b-instruct",
-            "base_url": "http://localhost:8000",
-            "api_key": "lmstudio",   
-            "data_dir": "data/simple/"
-            # output results/report_prompt_llama3.2_1b.json
-        },    
-        {
-            "pipeline": "rag",
-            "model": "llama-3.2-1b-instruct",
-            "base_url": "http://localhost:8000",
-            "api_key": "lmstudio",   
-            "data_dir": "data/simple/"
-            # output results/report_rag_llama3.2_1b.json
-        },
+        # {
+        #     "pipeline": "baseline",
+        #     "model": "llama-3.2-1b-instruct",
+        #     "base_url": "http://localhost:8000",
+        #     "api_key": "lmstudio",   
+        #     "data_dir": "data/starter/"
+        #     # output results/report_bs_llama3.2_1b.json
+        # },
+        # {
+        #     "pipeline": "prompt_eng",
+        #     "model": "llama-3.2-1b-instruct",
+        #     "base_url": "http://localhost:8000",
+        #     "api_key": "lmstudio",   
+        #     "data_dir": "data/simple/"
+        #     # output results/report_prompt_llama3.2_1b.json
+        # },    
+        # {
+        #     "pipeline": "rag",
+        #     "model": "llama-3.2-1b-instruct",
+        #     "base_url": "http://localhost:8000",
+        #     "api_key": "lmstudio",   
+        #     "data_dir": "data/simple/"
+        #     # output results/report_rag_llama3.2_1b.json
+        # },
     ]
 	
     print("Starting experiment suite...")
