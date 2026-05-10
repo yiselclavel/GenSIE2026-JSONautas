@@ -1,3 +1,10 @@
+""" 
+gensie escucha http://localhost:8000
+LMStudio escucha en http://localhost:1234/v1
+Este adaptador escucha en 8080 y envía a LMStudio (1234).
+Luego de ejecutar, se debe copiar en otra consola powershell 
+el comando 'gensie eval' con las opciones del experimento a correr.
+"""
 from fastapi import FastAPI, HTTPException, Request, Query
 from typing import Dict, Any, Optional
 import httpx
