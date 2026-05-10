@@ -93,8 +93,8 @@ class OfficialParticipant(Participant):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
             "baseline": BasicAgent(),
-            #"rag": RAGAgent(),
-            "preng" : PromptEngAgent(),
+            "rag": RAGAgent(),
+            "prompt_eng" : PromptEngAgent(),
             "grammar_cd": GrammarCDApproachAgent(),
             "gramar_cd_prompt": GrammarCDPromptApproachAgent(),
             #"qwen_advanced": QwenAdvancedAgent(),
