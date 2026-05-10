@@ -80,6 +80,15 @@ For execute own .env files you can use with uv:
 | baseline   | llama 3.2 1b   | 0.0888   | CPU:i5-10 RAM:16GB    | 120     | LM Studio   | Q8_0         |            |
 | prompt_eng  | llama 3.2 1b   |          |                       |         | LM Studio   | Q8_0         |            |
 | rag        | llama 3.2 1b   |          | CPU:i5-10 RAM:16GB    |         | LM Studio   | Q8_0         |            |
+| baseline   | Salamadra7b    | 0.0169   | CPU:i5-10 RAM:16GB    | 60      | LM Studio   | IQ4_NL       |            |
+| prompting  | Salamadra7b    |          |                       |         | LM Studio   | IQ4_NL       |            |
+| rag        | Salamadra7b    | 0.0674   | CPU:i5-10 RAM:16GB    | 60      | LM Studio   | IQ4_NL       |            |
+| baseline   | llama 3.2 1b   | 0.0888   | CPU:i5-10 RAM:16GB    | 120     | LM Studio   | Q8_0         |            |
+| prompting  | llama 3.2 1b   |          |                       |         | LM Studio   | Q8_0         |            |
+| rag        | llama 3.2 1b   |          | CPU:i5-10 RAM:16GB    |         | LM Studio   | Q8_0         |            |
+| baseline   | llama3.2:1b    | 0.022361941930435735 | CPU:i5-10 RAM:16GB    | 120     | Ollama      | Q8_0         |            |
+| grammar_cd | llama3.2:1b    | 0.3340273764350468 | CPU:i5-10 RAM:16GB    | 120     | Ollama      | Q8_0         |            |
+| grammar_cd_english | llama3.2:1b    | 0.0      | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-04-29 |
 | grammar_cd | llama3.2:1b    | 0.5076920854750769 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-09 10:32:23 |
 
 ## Generation Parameters
