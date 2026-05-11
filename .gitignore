@@ -1,7 +1,5 @@
 gensie
 data/vocab/RxTerms202604.zip
-data/vocab/drug+review+dataset+druglib+com.zip
-data/vocab/legal_case_reports_fulltext
 data/vocab/glove.6B.50d.txt
 src/gensie/rag_test.py
 src/gensie/rag_glove.py
