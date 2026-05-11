@@ -1,5 +1,5 @@
 [project]
-name = "gensie2026-jsonautas"
+name = "gensie"
 version = "0.1.0"
 description = "Participation in GenSIE 2026."
 license = "Apache 2.0"
