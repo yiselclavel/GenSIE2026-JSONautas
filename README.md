@@ -68,7 +68,7 @@ For execute own .env files you can use with uv:
  uv run --env-file .env gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model Qwen/Qwen3-14B
  ```
 
-Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experiments with differents scripts for Ollama and LM Studio using .env and .venv.
+Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experiments with differents scripts for Ollama and LM Studio using .env and .venv. 
 
 ### Measures
 
