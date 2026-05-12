@@ -19,7 +19,7 @@ git clone https://github.com/gia-uh/gensie.git # Clone the gensie repository ins
 cd gensie
 pip install -e .  # Install the gensie repo as lib.
 cd ../
-uv sync --group dev
+uv sync --group dev  # 76 packages
 ```
 
 Or you can use Docker: Use the provided `Dockerfile` and `docker-compose.yml`.
@@ -67,7 +67,7 @@ uv run gensie eval --data data/starter/ --url http://localhost:8000 --pipeline b
 For execute own .env files you can use with uv:
 
  ```bash
- uv run --env-file .env gensie eval --data data/starter/ --url http://localhost:8000 --pipeline qwen_advanced --model Qwen/Qwen3-14B
+ uv run --env-file .env gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model Qwen/Qwen3-14B
  ```
 
 ### Measures
