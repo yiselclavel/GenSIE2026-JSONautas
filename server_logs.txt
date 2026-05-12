@@ -1,4 +1,0 @@
-Traceback (most recent call last):
-  File "/media/yisel/Datos/Experiments/IberLEF2026/GenSIE2026-YiDiArCaDe/.venv/bin/gensie", line 4, in <module>
-    from gensie.cli import app
-ModuleNotFoundError: No module named 'gensie.cli'
