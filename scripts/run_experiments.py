@@ -4,6 +4,7 @@ import time
 import socket
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlparse
 from dotenv import set_key
 
 # Path to the .env file in the project root
@@ -25,6 +26,34 @@ def update_env(key: str, value: str):
     print(f"[*] Updating {key} = {value} in .env")
     set_key(str(ENV_PATH), key, value, quote_mode="never")
 
+def check_llm_service(base_url: str):
+    """Checks if the LLM service (Ollama, LM Studio, etc.) is running."""
+    if not base_url:
+        return True
+        
+    try:
+        parsed_url = urlparse(base_url)
+        host = parsed_url.hostname or 'localhost'
+        port = parsed_url.port
+        
+        if not port:
+            return True
+            
+        with socket.create_connection((host, port), timeout=2):
+            return True
+    except (ConnectionRefusedError, socket.timeout, OSError):
+        print(f"\n[!] ERROR CRITICO: No se pudo conectar al servicio LLM en {base_url}")
+        if "11434" in str(port):
+            print("    Parece que estas intentando usar Ollama, pero el servicio no esta corriendo.")
+            print("    -> Por favor, abre una nueva terminal y ejecuta: ollama serve")
+            print("    -> O inicia la aplicacion de escritorio de Ollama.")
+        elif "1234" in str(port) or "1234" in base_url:
+            print("    Parece que estas intentando usar LM Studio, pero el servidor no esta corriendo.")
+            print("    -> Por favor, abre LM Studio, ve a la pestana 'Local Server' y presiona 'Start Server'.")
+        else:
+            print(f"    -> Por favor, asegurate de que el servidor en {base_url} este encendido y aceptando peticiones.")
+        return False
+
 def run_experiment(pipeline: str, model: str, base_url: str = None, api_key: str = None, data_dir: str = "data/starter"):
     """
     Executes a complete test:
@@ -36,6 +65,11 @@ def run_experiment(pipeline: str, model: str, base_url: str = None, api_key: str
     print(f"\n{'='*60}")
     print(f"Starting Test: Pipeline='{pipeline}', Model='{model}'")
     print(f"{'='*60}")
+    
+    if base_url and not check_llm_service(base_url):
+        print("[!] Abortando experimento debido a la falta de conexion con el LLM.")
+        import sys
+        sys.exit(1)
     
     # 1. Update the .env configuration file
     # By using set_key, we ensure the file on disk changes.
@@ -85,7 +119,8 @@ def run_experiment(pipeline: str, model: str, base_url: str = None, api_key: str
             "--url", "http://localhost:8000",
             "--pipeline", pipeline,
             "--model", model,
-            "--output", report_file
+            "--output", report_file,
+            "--limit", "3"
         ]
         
         subprocess.run(eval_cmd, check=True)
