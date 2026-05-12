@@ -36,8 +36,23 @@ fi
 # Validar si el servicio de ollama está corriendo
 if ! curl -s http://localhost:11434/api/tags &> /dev/null; then
     echo "[!] El servicio de Ollama no parece estar corriendo."
-    echo "Por favor asegúrate de ejecutar 'ollama serve' en otra terminal o como demonio."
-    exit 1
+    echo "[*] Intentando iniciar 'ollama serve' en segundo plano..."
+    nohup ollama serve > /dev/null 2>&1 &
+    
+    # Esperar hasta 10 segundos a que levante
+    for i in {1..10}; do
+        if curl -s http://localhost:11434/api/tags &> /dev/null; then
+            echo "[✓] Servicio de Ollama iniciado correctamente en segundo plano."
+            break
+        fi
+        sleep 1
+    done
+
+    # Si después del bucle sigue sin responder, fallamos
+    if ! curl -s http://localhost:11434/api/tags &> /dev/null; then
+        echo "[X] No se pudo iniciar el servicio automáticamente. Por favor ejecuta 'ollama serve' manualmente."
+        exit 1
+    fi
 fi
 
 echo "[✓] Todas las dependencias validadas."
