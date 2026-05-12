@@ -8,6 +8,11 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "lingo-ai>=1.3",
     "python-dotenv>=1.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "httpx>=0.24.0",
+    "typer>=0.21.1",
+    "rich>=14.3.1",
 ]
 
 [project.scripts]
@@ -17,9 +22,7 @@ gensie = "gensie.cli:app"
 dev = [
     "beaver-db>=1.3.0",
     "pytest>=9.0.2",
-    "rich>=14.3.1",
     "streamlit>=1.53.1",
-    "typer>=0.21.1",
 ]
 
 
