@@ -34,6 +34,13 @@ Create a `.env` file from the example:
 cp .env
 ```
 
+### Serving your Agent
+
+Start the FastAPI server:
+```bash
+uv run gensie serve --port 8000
+```
+
 ### Local LLM Setup
 
 If you want to run models locally (Ollama or LM Studio), we provide a setup script that automates the installation and configuration:
@@ -46,13 +53,6 @@ This script will:
 - Check if **Ollama** or **LM Studio** are installed (and offer to install them).
 - Allow you to download optimized models: **Llama 3.2 (1B/3B/8B)**, **Salamandra 7b**, or **Qwen 3 14b**.
 - Automatically update your `.env` with the correct `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and `LLM_MODEL`.
-
-### Serving your Agent
-
-Start the FastAPI server:
-```bash
-uv run gensie serve --port 8000
-```
 
 ### Running Benchmarks
 
@@ -67,6 +67,8 @@ For execute own .env files you can use with uv:
  ```bash
  uv run --env-file .env gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model Qwen/Qwen3-14B
  ```
+
+Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experiments with differents scripts for Ollama and LM Studio using .env and .venv.
 
 ### Measures
 
