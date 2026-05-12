@@ -1,9 +1,19 @@
+import logging
 import os
 import json
-from typing import Any, Dict
+from typing import List, Tuple, Dict, Any, Optional
+from sklearn.metrics.pairwise import cosine_similarity
+from gensie.baseline import OfficialParticipant
 from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
-from gensie.task import Task                     
+from gensie.task import Task  
+from datetime import datetime                   
+
+
+# Configurar logging
+logging.basicConfig(level=logging.INFO,
+                    format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
 
 class GloVeEmbeddings:
@@ -164,52 +174,10 @@ class RAGAgent(GenSIEAgent):
     def __init__(self):
         self.client = OpenAI(
             base_url=os.getenv("OPENAI_BASE_URL"),
-            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
-            
+            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),            
         )
 
-    def run(self, task: Task, model: str) -> Dict[str, Any]:
-        """
-        Executes the extraction using OpenAI's response_format for strict schema compliance.
-        """
-        system_prompt = f"""<|system|>
-            You are an expert information extraction system. Your task is to analyze the provided context and extract structured information in JSON format.
-
-            CRITICAL RULES:
-            1. ONLY use information explicitly present in the context
-            2. If information is not available, use null instead of making assumptions
-            3. Respond ONLY with valid JSON, no additional text or explanations
-            </|system|>
-
-            <|user|>
-            CONTEXT TO ANALYZE:
-            {context[:4000]}  # Limit context to avoid token limits
-
-            QUERY/EXTRACTION TASK:
-            {query}
-
-            REQUIRED JSON SCHEMA:
-            {schema_str if schema_str else 'Extract relevant information in JSON native file'}
-
-            Remember: Respond ONLY with the JSON object, nothing else.
-            </|user|>
-
-            <|assistant|>
-            ```json
-            """
-
-        # system_prompt = ""        
-        with open('src/gensie/system_prompt_rag.md', 'r', encoding='utf-8') as file:
-            system_prompt = file.read()
-            print(system_prompt)        
-        prompt = task.get_input_prompt()
-        glove_file = 'data/vocab/glove.6B.50d.txt'
-        if not os.path.exists(glove_file):
-            logger.warning(f"No se encontró {glove_file}")
-            download_glove_embeddings()
-        self.glove = GloVeEmbeddings(glove_file)
-        self.document_store = DocumentStore(self.glove)
-
+    
 
     def add_knowledge_base(self, documents: List[Dict[str, Any]]):
         """Añade documentos a la base de conocimiento"""
@@ -258,12 +226,58 @@ class RAGAgent(GenSIEAgent):
 
         context = "\n---\n".join(context_parts)
 
+
+    def run(self, task: Task, model: str) -> Dict[str, Any]:
+        """
+        Executes the extraction using OpenAI's response_format for strict schema compliance.
+        """
+        print("rag agent iniciado..."),
+        
+        system_prompt = f"""<|system|>
+            You are an expert information extraction system. Your task is to analyze the provided context and extract structured information in JSON format.
+
+            CRITICAL RULES:
+            1. ONLY use information explicitly present in the context
+            2. If information is not available, use null instead of making assumptions
+            3. Respond ONLY with valid JSON, no additional text or explanations
+            </|system|>
+
+            <|user|>
+            CONTEXT TO ANALYZE:
+            {context[:4000]}  # Limit context to avoid token limits
+
+            QUERY/EXTRACTION TASK:
+            {query}
+
+            REQUIRED JSON SCHEMA:
+            {schema_str if schema_str else 'Extract relevant information in JSON native file'}
+
+            Remember: Respond ONLY with the JSON object, nothing else.
+            </|user|>
+
+            <|assistant|>
+            ```json
+            """
+
+        # system_prompt = ""        
+        with open('src/gensie/system_prompt_rag.md', 'r', encoding='utf-8') as file:
+            system_prompt = file.read()
+            print(system_prompt)        
+        prompt = task.get_input_prompt()
+        glove_file = 'data/vocab/glove.6B.50d.txt'
+        if not os.path.exists(glove_file):
+            logger.warning(f"No se encontró {glove_file}")
+            download_glove_embeddings()
+        self.glove = GloVeEmbeddings(glove_file)
+        self.document_store = DocumentStore(self.glove)
+        
         #############################################################
         # Seleccionar prompt
         # prompt = self.prompts.extraction_prompt(context, question)
-        
+    
         # Call OpenAI with the task's JSON schema
         response = self.client.chat.completions.create(
+            timeout=120.0,
             model=model,
             messages=[
                 {"role": "system", "content": system_prompt},
@@ -293,13 +307,6 @@ class RAGAgent(GenSIEAgent):
         except (json.JSONDecodeError, AttributeError, IndexError) as e:
             # Fallback for unexpected API errors
             return {"error": f"Failed to parse model response: {str(e)}"}
-
-
-
-# Configurar logging
-logging.basicConfig(level=logging.INFO,
-                    format='%(asctime)s - %(levelname)s - %(message)s')
-logger = logging.getLogger(__name__)
 
 
 

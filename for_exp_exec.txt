@@ -1,4 +1,4 @@
-# examples for local experiment execution in the bash console: copy and paste to another bash console
+# examples for local experiment execution in the bash console: copy and paste to another bash console (linux)
 
 # model for local test: llama 3.2-1b
 gensie eval \
@@ -23,11 +23,11 @@ gensie eval \
     --output results/report_rag_llama3.2_1b.json 
 
 gensie eval \
-    --data data/simple/ \
-    --url http://localhost:8000 \
+    --data data/starter/ \
+    --url http://127.0.0.1:1234 \
     --pipeline rag \
     --model llama-3.1b-instruct \
-    --output results-/report_prompt_rag_llama3.2_1b.json
+    --output results/report_prompt_rag_llama3.2_1b.json
 
 
 ### test benchmarking models for gensie
@@ -52,3 +52,4 @@ gensie eval \
   --pipeline rag \
   --model llama-3.3b-instruct \
   --output results/report_rag_llama3.1_8b.json
+  
