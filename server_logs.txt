@@ -1,13 +1,4 @@
-   Building gensie @ file:///D:/Experiments/IberLEF%20GenSIE%202026/GenSIE2026-YiDiArCaDe
-      Built gensie @ file:///D:/Experiments/IberLEF%20GenSIE%202026/GenSIE2026-YiDiArCaDe
-Uninstalled 17 packages in 2.02s
-warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
-         If the cache and target directories are on different filesystems, hardlinking may not be supported.
-         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
-Installed 17 packages in 4.73s
 Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "d:\Experiments\IberLEF GenSIE 2026\GenSIE2026-YiDiArCaDe\.venv\Scripts\gensie.exe\__main__.py", line 4, in <module>
+  File "/media/yisel/Datos/Experiments/IberLEF2026/GenSIE2026-YiDiArCaDe/.venv/bin/gensie", line 4, in <module>
     from gensie.cli import app
 ModuleNotFoundError: No module named 'gensie.cli'
