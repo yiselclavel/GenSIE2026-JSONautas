@@ -60,6 +60,11 @@ Evaluate your agent against the 40 starter instances:
 
 ```bash
 uv run gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model meta-llama-3.1-8b-instruct
+
+# or, inside gensie venv:
+
+gensie eval --data data/starter/ --url http://localhost:8000 --pipeline baseline --model meta-llama-3.1-8b-instruct
+
 ```
 
 For execute own .env files you can use with uv:
