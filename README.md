@@ -16,9 +16,7 @@ It's recommend using [**uv**](https://github.com/astral-sh/uv) for fast dependen
 
 ```bash
 git clone https://github.com/gia-uh/gensie.git # Clone the gensie repository inside this repository.
-cd gensie
-pip install -e .  # Install the gensie repo as lib.
-cd ../
+pip install -e gensie  # Install the gensie repo as lib.
 uv sync --group dev  # 76 packages
 ```
 
