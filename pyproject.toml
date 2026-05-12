@@ -13,6 +13,9 @@ dependencies = [
     "httpx>=0.24.0",
     "typer>=0.21.1",
     "rich>=14.3.1",
+    "openai>=1.0.0",
+    "outlines>=0.1.0",
+    "pydantic>=2.0.0",
 ]
 
 [project.scripts]
