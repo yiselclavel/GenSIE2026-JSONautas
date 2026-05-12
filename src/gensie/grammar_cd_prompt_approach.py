@@ -134,6 +134,11 @@ class GrammarCDPromptApproachAgent(GenSIEAgent):
             return extracted_data
 
         except (json.JSONDecodeError, AttributeError, IndexError, TypeError) as e:
+            print(f"ERROR PARSING MODEL RESPONSE: {e}")
+            print(f"RAW RESPONSE WAS: {repr(response)}")
             return {"error": f"Fallo al parsear la respuesta con outlines: {str(e)}"}
         except Exception as e:
+            import traceback
+            print(f"ERROR IN AGENT RUN: {e}")
+            traceback.print_exc()
             return {"error": f"Error de Inferencia (Outlines/OpenAI): {str(e)}"}
