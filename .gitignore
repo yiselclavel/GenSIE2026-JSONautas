@@ -218,3 +218,4 @@ __marimo__/
 test_eval.py
 scripts/lmstudio_adapter.py
 server_logs.txt
+docs/integracion_modelos_docker.md

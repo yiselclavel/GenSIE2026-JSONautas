@@ -24,7 +24,7 @@ gensie eval \
 
 gensie eval \
     --data data/starter/ \
-    --url http://127.0.0.1:1234 \
+    --url http://localhost:8000 \
     --pipeline rag \
     --model llama-3.1b-instruct \
     --output results/report_prompt_rag_llama3.2_1b.json
