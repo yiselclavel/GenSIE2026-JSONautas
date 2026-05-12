@@ -51,7 +51,8 @@ class GrammarCDPromptApproachAgent(GenSIEAgent):
 
     def _load_template(self) -> str:
         try:
-            with open('system_prompt_v2.md', 'r', encoding='utf-8') as file:
+            template_path = Path(__file__).parent / 'system_prompt_v2.md'
+            with open(template_path, 'r', encoding='utf-8') as file:
                 return file.read()
         except FileNotFoundError:
             return "Extrae la información de {context} usando el esquema {schema}. Devuelve solo JSON."

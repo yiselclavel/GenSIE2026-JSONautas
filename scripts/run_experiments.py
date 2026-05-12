@@ -135,7 +135,7 @@ if __name__ == "__main__":
         #     "data_dir": "data/simple"
         # },
         {
-            "pipeline": "grammar_cd",
+            "pipeline": "gramar_cd_prompt",
             "model": "llama3.2:1b",
             "base_url": "http://localhost:11434/v1",
             "api_key": "ollama",   
