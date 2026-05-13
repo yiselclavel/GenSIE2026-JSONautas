@@ -4,9 +4,6 @@ from gensie.agent import Participant
 from typing import Any, Dict
 import importlib
 import os
-from dotenv import load_dotenv
-
-load_dotenv(override=True)
 
 from logging import getLogger
 
@@ -29,21 +26,8 @@ def get_participant() -> Participant:
             module_name, class_name = participant_path.rsplit(".", 1)
             module = importlib.import_module(module_name)
             participant_class = getattr(module, class_name)
-            
-            # DEBUG
-            print(f"DEBUG: module={module}")
-            print(f"DEBUG: class_name={class_name}")
-            print(f"DEBUG: participant_class={participant_class}")
-            print(f"DEBUG: type(participant_class)={type(participant_class)}")
-
-            # Check if participant_class is actually a class/callable
-            if not callable(participant_class):
-                raise TypeError(f"The object '{class_name}' in module '{module_name}' is not callable. It is of type {type(participant_class)}")
-                
             participant = participant_class()
         except Exception as e:
-            import traceback
-            traceback.print_exc()
             raise RuntimeError(f"Failed to load participant {participant_path}: {e}")
     return participant
 
