@@ -61,12 +61,13 @@ echo ""
 # 2. Definición de Modelos Disponibles
 # Array de pares: "tag:nombre_display"
 MODELS=(
-    "llama3.1:8b:Llama 3.1 8b"
-    "llama3.2:3b:Llama 3.2 3b"
-    "salamandra:7b:Salamandra 7b"
-    "qwen3:14b:Qwen 3 14b"
-    "gemma2:2b:Gemma 2b (aprox. Gema 4b3)"
-    "phi4:Phi4"
+    "llama3.1:8b|Llama 3.1 8b"
+    "llama3.2:3b|Llama 3.2 3b"
+    "llama3.2:1b|Llama 3.2 1b"
+    "cas/salamandra-7b-instruct|Salamandra 7b Instruct"
+    "qwen2.5:14b|Qwen 2.5 14b"
+    "gemma2:2b|Gemma 2b"
+    "phi4|Phi4"
 )
 
 # Función para descargar un modelo por su tag
@@ -85,9 +86,9 @@ echo "Selecciona el modelo que deseas descargar:"
 
 idx=1
 for entry in "${MODELS[@]}"; do
-    # El tag es todo antes del segundo ':', el nombre es el resto
-    tag="$(echo "$entry" | cut -d: -f1,2)"
-    name="$(echo "$entry" | cut -d: -f3-)"
+    # Separamos el tag y el nombre usando '|'
+    tag="$(echo "$entry" | cut -d'|' -f1)"
+    name="$(echo "$entry" | cut -d'|' -f2)"
     echo "$idx) $name  ($tag)"
     idx=$((idx + 1))
 done
@@ -102,7 +103,7 @@ read -p "Ingresa el número del modelo: " model_choice
 if [ "$model_choice" == "$NUMERO_TODOS" ]; then
     echo "[*] Instalando TODOS los modelos..."
     for entry in "${MODELS[@]}"; do
-        tag="$(echo "$entry" | cut -d: -f1,2)"
+        tag="$(echo "$entry" | cut -d'|' -f1)"
         install_model "$tag"
     done
     echo "[✓] Todos los modelos han sido descargados."
@@ -110,7 +111,7 @@ elif [ "$model_choice" == "$NUMERO_NINGUNO" ]; then
     echo "[*] Saltando instalación de modelo local."
 elif [[ "$model_choice" =~ ^[0-9]+$ ]] && [ "$model_choice" -ge 1 ] && [ "$model_choice" -lt "$NUMERO_TODOS" ]; then
     entry="${MODELS[$((model_choice - 1))]}"
-    tag="$(echo "$entry" | cut -d: -f1,2)"
+    tag="$(echo "$entry" | cut -d'|' -f1)"
     install_model "$tag"
 else
     echo "[X] Opción inválida."; exit 1

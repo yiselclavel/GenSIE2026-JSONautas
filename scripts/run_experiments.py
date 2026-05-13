@@ -119,8 +119,7 @@ def run_experiment(pipeline: str, model: str, base_url: str = None, api_key: str
             "--url", "http://localhost:8000",
             "--pipeline", pipeline,
             "--model", model,
-            "--output", report_file,
-            "--limit", "3"
+            "--output", report_file
         ]
         
         subprocess.run(eval_cmd, check=True)
