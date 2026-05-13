@@ -1,8 +1,0 @@
-error: Failed to parse: `pyproject.toml`
-  Caused by: TOML parse error at line 7, column 19
-  |
-7 | requires-python = "=3.13"
-  |                   ^^^^^^^
-Failed to parse version: no such comparison operator "=", must be one of ~= == != <= >= < > ===:
-=3.13
-^^^^^

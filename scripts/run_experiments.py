@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 from dotenv import set_key
 
 # Path to the .env file in the project root
-ENV_PATH = Path(__file__).parent.parent / ".env"
+ENV_PATH = '.env'
 
 def wait_for_port(port: int, host: str = 'localhost', timeout: int = 30):
     """Waits for a port to become available (server has started)."""
@@ -161,6 +161,7 @@ if __name__ == "__main__":
     # Define here the test configurations you wish to run
     # You can modify base_url and api_key depending on whether you use ollama, lmstudio, etc.
     experiments = [
+        # You can add more model or pipeline combinations here...
         # {
         #     "pipeline": "grammar_cd_english",
         #     "model": "llama3.2:1b",
@@ -168,44 +169,44 @@ if __name__ == "__main__":
         #     "api_key": "ollama",   
         #     "data_dir": "data/simple"
         # },
-        {
-            "pipeline": "gramar_cd_prompt",
-            "model": "llama3.2:1b",
-            "base_url": "http://localhost:11434/v1",
-            "api_key": "ollama",   
-            "data_dir": "data/starter"
-        },
+        # {
+        #     "pipeline": "gramar_cd",
+        #     "model": "llama3.2:1b",
+        #     "base_url": "http://localhost:11434/v1",
+        #     "api_key": "ollama",   
+        #     "data_dir": "data/starter"
+        # },
+        # {
+        #     "pipeline": "gramar_cd_prompt",
+        #     "model": "llama3.2:1b",
+        #     "base_url": "http://localhost:11434/v1",
+        #     "api_key": "ollama",   
+        #     "data_dir": "data/starter"
+        # }, 
         # {
         #     "pipeline": "baseline",
         #     "model": "llama3.2:1b",
         #     "base_url": "http://localhost:11434/v1",
         #     "api_key": "ollama",
         #     "data_dir": "data/simple"
-        # }
-        # You can add more model or pipeline combinations here...
+        # }        
         # {
         #     "pipeline": "baseline",
         #     "model": "llama-3.2-1b-instruct",
         #     "base_url": "http://localhost:8000",
-        #     "api_key": "lmstudio",   
         #     "data_dir": "data/starter/"
-        #     # output results/report_bs_llama3.2_1b.json
         # },
         # {
         #     "pipeline": "prompt_eng",
         #     "model": "llama-3.2-1b-instruct",
         #     "base_url": "http://localhost:8000",
-        #     "api_key": "lmstudio",   
         #     "data_dir": "data/simple/"
-        #     # output results/report_prompt_llama3.2_1b.json
         # },    
         # {
         #     "pipeline": "rag",
         #     "model": "llama-3.2-1b-instruct",
-        #     "base_url": "http://localhost:8000",
-        #     "api_key": "lmstudio",   
-        #     "data_dir": "data/simple/"
-        #     # output results/report_rag_llama3.2_1b.json
+        #     "base_url": "http://127.0.0.1:1234", # ubuntu 22.04
+        #     "data_dir": "data/simple/"            
         # },
     ]
 	
@@ -215,7 +216,7 @@ if __name__ == "__main__":
             pipeline=experiment["pipeline"],
             model=experiment["model"],
             base_url=experiment.get("base_url"),
-            api_key=experiment.get("api_key"),
+            api_key="sk-dummy",
             data_dir=experiment.get("data_dir", "data/starter")
         )
     print("All experiments have finished.")

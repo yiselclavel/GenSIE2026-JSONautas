@@ -1,5 +1,6 @@
-# examples for local experiment execution in the bash console: copy and paste to another bash console
+# examples for local experiment execution in the bash console: copy and paste to another bash console (linux)
 
+# model for local test: llama 3.2-1b
 gensie eval \
     --data data/starter/ \
     --url http://localhost:8000 \
@@ -10,14 +11,7 @@ gensie eval \
 gensie eval \
     --data data/starter/ \
     --url http://localhost:8000 \
-    --pipeline rag \
-    --model llama-3.2-1b-instruct \
-    --output results/report_rag_llama3.2_1b.json 
-
-gensie eval \
-    --data data/starter/ \
-    --url http://localhost:8000 \
-    --pipeline prompt \
+    --pipeline prompt_eng \
     --model llama-3.2-1b-instruct \
     --output results/report_prompt_llama3.2_1b.json 
 
@@ -26,14 +20,28 @@ gensie eval \
     --url http://localhost:8000 \
     --pipeline rag \
     --model llama-3.2-1b-instruct \
-    --output results/report_prompt_rag_llama3.2_1b.json 
+    --output results/report_rag_llama3.2_1b.json 
 
----
+gensie eval \
+    --data data/simple/ \
+    --url http://localhost:8000 \
+    --pipeline rag \
+    --model llama-3.2-1b-instruct 
+
+gensie eval \
+    --data data/starter/ \
+    --url http://localhost:8000 \
+    --pipeline rag \
+    --model llama-3.1b-instruct \
+    --output results/report_prompt_rag_llama3.2_1b.json
+
+
+### test benchmarking models for gensie
 	
 gensie eval \
   --data data/starter/ \
   --url http://localhost:8000 \
-  --pipeline prompt \
+  --pipeline prompt_eng \
   --model lmstudio-community/meta-llama-3.1-8b-instruct \
   --output results/report_prompt_llama3.1_8b.json
   
@@ -41,5 +49,13 @@ gensie eval \
   --data data/starter/ \
   --url http://localhost:8000 \
   --pipeline rag \
-  --model lmstudio-community/meta-llama-3.1-8b-instruct \
+  --model llama-3.3b-instruct \
   --output results/report_rag_llama3.1_8b.json
+
+gensie eval \
+  --data data/starter/ \
+  --url http://localhost:8000 \
+  --pipeline rag \
+  --model llama-3.3b-instruct \
+  --output results/report_rag_llama3.1_8b.json
+  
