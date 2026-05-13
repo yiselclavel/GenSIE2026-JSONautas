@@ -1,20 +1,26 @@
-import logging
-import os
-import json
-from typing import List, Tuple, Dict, Any, Optional
-from sklearn.metrics.pairwise import cosine_similarity
-from gensie.baseline import OfficialParticipant
-from openai import OpenAI
+from datetime import datetime
+from dotenv import load_dotenv
+from gensie.task import Task
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
-from gensie.task import Task  
-from datetime import datetime                   
+from openai import OpenAI
+from gensie.baseline import OfficialParticipant
+from sklearn.metrics.pairwise import cosine_similarity
+from scipy import spatial
+import numpy as np
+from typing import List, Tuple, Dict, Any, Optional
+import json
+import os
+import logging
+import sys
+print("🚀 rag_agent.py se está ejecutando", flush=True)
+print(f"   Python: {sys.executable}", flush=True)
+print(f"   Args: {sys.argv}", flush=True)
 
 
 # Configurar logging
-logging.basicConfig(level=logging.INFO,
-                    format='%(asctime)s - %(levelname)s - %(message)s')
-logger = logging.getLogger(__name__)
-
+load_dotenv(override=True)
+logger = logging.getLogger("gensie")
+logger.setLevel(logging.DEBUG)
 
 class GloVeEmbeddings:
     """Carga y maneja embeddings GloVe"""
@@ -48,7 +54,7 @@ class GloVeEmbeddings:
         return self.embeddings_dict.get(word.lower())
 
     def sentence_embedding(self, sentence: str) -> np.ndarray:
-        """Genera embedding promedio para una oración con limpieza mejorada"""
+        """Genera embedding promedio para una oración"""
         import re
 
         # Limpiar y tokenizar
@@ -156,140 +162,148 @@ class DocumentStore:
                     'metadata': self.metadata[idx],
                     'index': int(idx)
                 })
-
         return results
+
+    def get_context_for_prompt(self, query: str, top_k: int = 5) -> str:
+        """
+        Obtiene el contexto formateado para incluir en el prompt del LLM.
+
+        Args:
+            query: La consulta del usuario
+            top_k: Número de documentos a recuperar
+
+        Returns:
+            String con el contexto formateado
+        """
+        relevant_docs = self.search(query, top_k=top_k)
+
+        if not relevant_docs:
+            logger.warning("No se encontraron documentos relevantes")
+            return "No relevant documents found in the knowledge base."
+
+        context_parts = []
+        for i, doc in enumerate(relevant_docs, 1):
+            source = doc['metadata'].get('source', 'unknown')
+            similarity = doc['similarity_score']
+            context_parts.append(
+                f"[Document {i}] [Source: {source}] [Relevance: {similarity:.2f}]\n"
+                f"{doc['content']}\n"
+            )
+        return "\n---\n".join(context_parts)
 
 
 def download_glove_embeddings():
     """Carga embeddings GloVe"""
     import zipfile
     logger.info("Descomprimiendo...")
-    with zipfile.ZipFile("data/vocab/glove.6B.50d.zip", 'r') as zip_ref:    # url = "https://nlp.stanford.edu/data/glove.6B.zip"
+    # url = "https://nlp.stanford.edu/data/glove.6B.zip"
+    with zipfile.ZipFile("data/vocab/glove.6B.50d.zip", 'r') as zip_ref:
         zip_ref.extractall("data/vocab/")
         logger.info("¡Descarga completada!")
-    
+
 
 class RAGAgent(GenSIEAgent):
-    
+
     def __init__(self):
         self.client = OpenAI(
-            base_url=os.getenv("OPENAI_BASE_URL"),
-            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),            
+            base_url=os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:1234/v1"),
+            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
+            timeout=120.0
         )
+        # Inicializar GloVe y DocumentStore UNA SOLA VEZ
+        glove_file = 'data/vocab/glove.6B.50d.txt'
+        if not os.path.exists(glove_file):
+            logger.warning(f"No se encontró {glove_file}")
+            download_glove_embeddings()
 
-    
+        self.glove = GloVeEmbeddings(glove_file)
+        self.document_store = DocumentStore(self.glove)
+
+        # Cargar system prompt desde archivo
+        #self.system_prompt = ""
+        prompt_path = 'src/gensie/system_prompt_rag.md'
+        if os.path.exists(prompt_path):
+            with open(prompt_path, 'r', encoding='utf-8') as file:
+                self.system_prompt = file.read()
+        print(self.system_prompt)
+        logger.info(self.system_prompt)
+        logger.info("RAGAgent inicializado correctamente")
+
 
     def add_knowledge_base(self, documents: List[Dict[str, Any]]):
         """Añade documentos a la base de conocimiento"""
         self.document_store.add_documents(documents)
 
 
-    def query(
+    def build_prompt_with_context(
         self,
-        question: str,
-        query_type: str = "extraction",
-        #custom_schema: Optional[Dict] = None,
+        user_prompt: str,
         top_k: int = 5
-    ) -> Dict[str, Any]:
+    ) -> str:
         """
-        Realiza una consulta RAG completa con extracción JSON
+        Construye el prompt final inyectando el contexto recuperado con GloVe.
 
         Args:
-            question: Pregunta o consulta
-            query_type: Tipo de consulta ('extraction', 'entities')
-            custom_schema: Schema JSON personalizado para extracción
+            user_prompt: La pregunta o tarea del usuario
             top_k: Número de documentos a recuperar
 
         Returns:
-            Dict con respuesta estructurada
+            Prompt completo con contexto para el LLM
         """
-        # Recuperar documentos relevantes
-        relevant_docs = self.document_store.search(question, top_k=top_k)
+        # 1. Recuperar contexto relevante usando GloVe
+        context = self.document_store.get_context_for_prompt(
+            query=user_prompt,
+            top_k=top_k
+        )
 
-        if not relevant_docs:
-            logger.warning("No se encontraron documentos relevantes")
-            return {
-                'question': question,
-                'response': {'error': 'No relevant documents found'},
-                'context_used': [],
-                'query_type': query_type
-            }
+        # 2. Construir el prompt completo
+        full_prompt = f"""CONTEXT INFORMATION:
+{context}
 
-        # Construir contexto
-        context_parts = []
-        for doc in relevant_docs:
-            source = doc['metadata'].get('source', 'unknown')
-            similarity = doc['similarity_score']
-            context_parts.append(
-                f"[Source: {source}, Relevance: {similarity:.2f}]\n{doc['content']}\n"
-            )
+USER QUERY:
+{user_prompt}
 
-        context = "\n---\n".join(context_parts)
+INSTRUCTIONS:
+- Use ONLY the context provided above to answer the query
+- If the context doesn't contain the answer, state that clearly
+- Extract all relevant information in the specified JSON format
+"""
+        return full_prompt
 
 
     def run(self, task: Task, model: str) -> Dict[str, Any]:
         """
         Executes the extraction using OpenAI's response_format for strict schema compliance.
         """
-        print("rag agent iniciado..."),
+        logger.info("RAG Agent iniciado...")
         
-        system_prompt = f"""<|system|>
-            You are an expert information extraction system. Your task is to analyze the provided context and extract structured information in JSON format.
-
-            CRITICAL RULES:
-            1. ONLY use information explicitly present in the context
-            2. If information is not available, use null instead of making assumptions
-            3. Respond ONLY with valid JSON, no additional text or explanations
-            </|system|>
-
-            <|user|>
-            CONTEXT TO ANALYZE:
-            {context[:4000]}  # Limit context to avoid token limits
-
-            QUERY/EXTRACTION TASK:
-            {query}
-
-            REQUIRED JSON SCHEMA:
-            {schema_str if schema_str else 'Extract relevant information in JSON native file'}
-
-            Remember: Respond ONLY with the JSON object, nothing else.
-            </|user|>
-
-            <|assistant|>
-            ```json
-            """
-
-        # system_prompt = ""        
-        with open('src/gensie/system_prompt_rag.md', 'r', encoding='utf-8') as file:
-            system_prompt = file.read()
-            print(system_prompt)        
+        # system_prompt = ""
+        # with open('src/gensie/system_prompt_rag.md', 'r', encoding='utf-8') as file:
+        #     system_prompt = file.read()
         prompt = task.get_input_prompt()
-        glove_file = 'data/vocab/glove.6B.50d.txt'
-        if not os.path.exists(glove_file):
-            logger.warning(f"No se encontró {glove_file}")
-            download_glove_embeddings()
-        self.glove = GloVeEmbeddings(glove_file)
-        self.document_store = DocumentStore(self.glove)
-        
-        #############################################################
-        # Seleccionar prompt
-        # prompt = self.prompts.extraction_prompt(context, question)
-    
+        # Construir prompt con contexto de GloVe
+        enhanced_prompt = self.build_prompt_with_context(
+            user_prompt=prompt,
+            top_k=5
+        )
+        logger.info(prompt)
+        logger.info(enhanced_prompt)
         # Call OpenAI with the task's JSON schema
         response = self.client.chat.completions.create(
-            timeout=120.0,
             model=model,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": prompt},
+            messages=[                
+                      
+                #{"role": "system", "content": "You are a precise data extraction agent."},
+                {"role": "system", "content": self.system_prompt},
+                {"role": "user", "content": enhanced_prompt},
             ],
             temperature=0.0,  # Para respuesta deterministas
-            top_p=1.0, # Con temperature=0, top_p se ignora
+            top_p=1.0,  # Con temperature=0, top_p se ignora
             frequency_penalty=0.0,
             presence_penalty=0.0,
-            repeat_penalty = 1.0,
+            repeat_penalty=1.0,
             seed=42,
-            reasoning_effort="medium",  # Optional parameter for RAG agents 
+            reasoning_effort="medium",  # Optional parameter for RAG agents
             response_format={
                 "type": "json_schema",
                 "json_schema": {
@@ -307,7 +321,6 @@ class RAGAgent(GenSIEAgent):
         except (json.JSONDecodeError, AttributeError, IndexError) as e:
             # Fallback for unexpected API errors
             return {"error": f"Failed to parse model response: {str(e)}"}
-
 
 
 def app():

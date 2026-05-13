@@ -23,6 +23,12 @@ gensie eval \
     --output results/report_rag_llama3.2_1b.json 
 
 gensie eval \
+    --data data/simple/ \
+    --url http://localhost:8000 \
+    --pipeline rag \
+    --model llama-3.2-1b-instruct 
+
+gensie eval \
     --data data/starter/ \
     --url http://localhost:8000 \
     --pipeline rag \
