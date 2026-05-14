@@ -3,7 +3,6 @@ from dotenv import load_dotenv
 from gensie.task import Task
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from openai import OpenAI
-#from gensie.baseline import OfficialParticipant
 from sklearn.metrics.pairwise import cosine_similarity
 from scipy import spatial
 import numpy as np
@@ -12,15 +11,16 @@ import json
 import os
 import logging
 import sys
-print("🚀 rag_agent.py se está ejecutando", flush=True)
-print(f"   Python: {sys.executable}", flush=True)
-print(f"   Args: {sys.argv}", flush=True)
+print(" rag_agent.py se está ejecutando", flush=True)
+print(f"  Python: {sys.executable}", flush=True)
+print(f"  Args: {sys.argv}", flush=True)
 
 
 # Configurar logging
 load_dotenv(override=True)
 logger = logging.getLogger("gensie")
-logger.setLevel(logging.DEBUG)
+#logger.setLevel(logging.DEBUG)
+
 
 class GloVeEmbeddings:
     """Carga y maneja embeddings GloVe"""
@@ -192,14 +192,14 @@ class DocumentStore:
         return "\n---\n".join(context_parts)
 
 
-def download_glove_embeddings():
+def load_glove_embeddings():
     """Carga embeddings GloVe"""
     import zipfile
     logger.info("Descomprimiendo...")
     # url = "https://nlp.stanford.edu/data/glove.6B.zip"
     with zipfile.ZipFile("data/vocab/glove.6B.50d.zip", 'r') as zip_ref:
         zip_ref.extractall("data/vocab/")
-        logger.info("¡Descarga completada!")
+        logger.info("¡Descompresión completada!")
 
 
 class RAGAgent(GenSIEAgent):
@@ -214,7 +214,7 @@ class RAGAgent(GenSIEAgent):
         glove_file = 'data/vocab/glove.6B.50d.txt'
         if not os.path.exists(glove_file):
             logger.warning(f"No se encontró {glove_file}")
-            download_glove_embeddings()
+            load_glove_embeddings()
 
         self.glove = GloVeEmbeddings(glove_file)
         self.document_store = DocumentStore(self.glove)
@@ -227,16 +227,15 @@ class RAGAgent(GenSIEAgent):
                 self.system_prompt = file.read()
         print(self.system_prompt)
         logger.info(self.system_prompt)
+        
         # ── Generation hyper-parameters ──────────────────────────────────────
-        self.temperature = float(os.getenv("GENERATION_TEMPERATURE", "0.0"))
-        self.max_tokens = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
+        self.temperature = float(os.getenv("TEMPERATURE", "0.0"))
+        #self.max_tokens = int(os.getenv("MAX_TOKENS", "4096"))
         self.top_p = float(os.getenv("TOP_P", "1.0"))
         self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))
         self.presence_penalty = float(os.getenv("PRESENCE_PENALTY", "0.0"))
-        self.repeat_penalty = float(os.getenv("REPEAT_PENALTY", "1.0"))
         self.seed = int(os.getenv("SEED", "42"))
-        self.reasoning_effort = os.getenv("REASONING_EFFORT", "")
-
+        
         logger.info("RAGAgent inicializado correctamente")
 
 
@@ -272,11 +271,6 @@ class RAGAgent(GenSIEAgent):
 
 USER QUERY:
 {user_prompt}
-
-INSTRUCTIONS:
-- Use ONLY the context provided above to answer the query
-- If the context doesn't contain the answer, state that clearly
-- Extract all relevant information in the specified JSON format
 """
         return full_prompt
 
@@ -298,11 +292,13 @@ INSTRUCTIONS:
         )
         logger.info(prompt)
         logger.info(enhanced_prompt)
+        
         # Construir los parámetros de generación
         completion_params = {
             "model": model,
             "messages": [
-                {"role": "system", "content": self.system_prompt},
+                #{"role": "system", "content": "You are a precise data extraction agent."}, # baseline prompt
+                {"role": "system", "content": self.system_prompt}, # prompt con context en español
                 {"role": "user", "content": enhanced_prompt},
             ],
             "temperature": self.temperature,
@@ -317,15 +313,8 @@ INSTRUCTIONS:
                     "schema": task.target_schema,
                     "strict": True,
                 },
-            },
-            "extra_body": {
-                "repeat_penalty": self.repeat_penalty
             }
         }
-
-        # Solo añadir reasoning_effort si el usuario lo configuró y no está vacío
-        if self.reasoning_effort and self.reasoning_effort.lower() not in ["", "none", "null"]:
-            completion_params["reasoning_effort"] = self.reasoning_effort
 
         # Call OpenAI with the task's JSON schema
         response = self.client.chat.completions.create(**completion_params)
@@ -339,16 +328,3 @@ INSTRUCTIONS:
             return {"error": f"Failed to parse model response: {str(e)}"}
 
 
-# def app():
-#     '''Main entry point for testing the RAGAgent.'''
-#     participant = OfficialParticipant()
-#     info = participant.get_info()
-#     print(f"Team: {info.team_name}")
-#     print(f"Institution: {info.institution}")
-#     print("Pipelines:")
-#     for pipeline in info.pipelines:
-#         print(f"  - {pipeline.name}: {pipeline.description}")
-
-
-# if __name__ == "__main__":
-#     app()
