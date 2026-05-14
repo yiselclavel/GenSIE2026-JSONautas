@@ -227,6 +227,16 @@ class RAGAgent(GenSIEAgent):
                 self.system_prompt = file.read()
         print(self.system_prompt)
         logger.info(self.system_prompt)
+        # ── Generation hyper-parameters ──────────────────────────────────────
+        self.temperature = float(os.getenv("GENERATION_TEMPERATURE", "0.0"))
+        self.max_tokens = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
+        self.top_p = float(os.getenv("TOP_P", "1.0"))
+        self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))
+        self.presence_penalty = float(os.getenv("PRESENCE_PENALTY", "0.0"))
+        self.repeat_penalty = float(os.getenv("REPEAT_PENALTY", "1.0"))
+        self.seed = int(os.getenv("SEED", "42"))
+        self.reasoning_effort = os.getenv("REASONING_EFFORT", "")
+
         logger.info("RAGAgent inicializado correctamente")
 
 
@@ -288,23 +298,19 @@ INSTRUCTIONS:
         )
         logger.info(prompt)
         logger.info(enhanced_prompt)
-        # Call OpenAI with the task's JSON schema
-        response = self.client.chat.completions.create(
-            model=model,
-            messages=[                
-                      
-                #{"role": "system", "content": "You are a precise data extraction agent."},
+        # Construir los parámetros de generación
+        completion_params = {
+            "model": model,
+            "messages": [
                 {"role": "system", "content": self.system_prompt},
                 {"role": "user", "content": enhanced_prompt},
             ],
-            temperature=0.0,  # Para respuesta deterministas
-            top_p=1.0,  # Con temperature=0, top_p se ignora
-            frequency_penalty=0.0,
-            presence_penalty=0.0,
-            #repeat_penalty=1.0,
-            seed=42,
-            reasoning_effort="medium",  # Optional parameter for RAG agents
-            response_format={
+            "temperature": self.temperature,
+            "top_p": self.top_p,
+            "frequency_penalty": self.frequency_penalty,
+            "presence_penalty": self.presence_penalty,
+            "seed": self.seed,
+            "response_format": {
                 "type": "json_schema",
                 "json_schema": {
                     "name": "extraction",
@@ -312,7 +318,17 @@ INSTRUCTIONS:
                     "strict": True,
                 },
             },
-        )
+            "extra_body": {
+                "repeat_penalty": self.repeat_penalty
+            }
+        }
+
+        # Solo añadir reasoning_effort si el usuario lo configuró y no está vacío
+        if self.reasoning_effort and self.reasoning_effort.lower() not in ["", "none", "null"]:
+            completion_params["reasoning_effort"] = self.reasoning_effort
+
+        # Call OpenAI with the task's JSON schema
+        response = self.client.chat.completions.create(**completion_params)
 
         # Parse the structured JSON response
         try:
