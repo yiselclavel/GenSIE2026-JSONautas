@@ -16,7 +16,7 @@ It's recommend using [**uv**](https://github.com/astral-sh/uv) for fast dependen
 
 ```bash
 git clone https://github.com/yiselclavel/GenSIE2026-JSONautas.git # Clone this repository.
-pip install -e gensie  # Install the gensie repo as lib.
+pip install -e .  # Install the repo as lib.
 uv sync --group dev  # 76 packages
 ```
 
