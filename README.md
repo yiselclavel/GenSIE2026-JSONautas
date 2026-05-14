@@ -90,6 +90,7 @@ Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experim
 | grammar_cd | llama3.2:1b    | 0.3340273764350468 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         |            | 0.1     |
 | grammar_cd_english | llama3.2:1b    | 0.0      | CPU:i5-10 RAM:16GB      | 120     | Ollama     | Q8_0         | 2026-04-29 | 0.1     |
 | grammar_cd | llama3.2:1b    | 0.5076920854750769 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-09 10:32:23 | 0.2   |
+| rag        | llama3.2:1b    | 0.0      | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 18:10:51 |
 
 ## Generation Parameters
 

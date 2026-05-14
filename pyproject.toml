@@ -16,6 +16,7 @@ dependencies = [
     "openai>=1.0.0",
     "outlines>=0.1.0",
     "pydantic>=2.0.0",
+    "scikit-learn>=1.8.0",
 ]
 
 [project.scripts]

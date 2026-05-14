@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from gensie.task import Task
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from openai import OpenAI
-from gensie.baseline import OfficialParticipant
+#from gensie.baseline import OfficialParticipant
 from sklearn.metrics.pairwise import cosine_similarity
 from scipy import spatial
 import numpy as np
@@ -301,7 +301,7 @@ INSTRUCTIONS:
             top_p=1.0,  # Con temperature=0, top_p se ignora
             frequency_penalty=0.0,
             presence_penalty=0.0,
-            repeat_penalty=1.0,
+            #repeat_penalty=1.0,
             seed=42,
             reasoning_effort="medium",  # Optional parameter for RAG agents
             response_format={
@@ -323,16 +323,16 @@ INSTRUCTIONS:
             return {"error": f"Failed to parse model response: {str(e)}"}
 
 
-def app():
-    '''Main entry point for testing the RAGAgent.'''
-    participant = OfficialParticipant()
-    info = participant.get_info()
-    print(f"Team: {info.team_name}")
-    print(f"Institution: {info.institution}")
-    print("Pipelines:")
-    for pipeline in info.pipelines:
-        print(f"  - {pipeline.name}: {pipeline.description}")
+# def app():
+#     '''Main entry point for testing the RAGAgent.'''
+#     participant = OfficialParticipant()
+#     info = participant.get_info()
+#     print(f"Team: {info.team_name}")
+#     print(f"Institution: {info.institution}")
+#     print("Pipelines:")
+#     for pipeline in info.pipelines:
+#         print(f"  - {pipeline.name}: {pipeline.description}")
 
 
-if __name__ == "__main__":
-    app()
+# if __name__ == "__main__":
+#     app()

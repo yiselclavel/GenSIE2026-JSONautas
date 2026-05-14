@@ -45,6 +45,11 @@ class GrammarCDPromptApproachAgent(GenSIEAgent):
         self.model_name = os.getenv("MODEL", "meta-llama/Llama-3.2-1B-Instruct")
         self.temperature = float(os.getenv("GENERATION_TEMPERATURE", "0.0"))
         self.max_tokens = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
+        self.top_p = float(os.getenv("TOP_P", "1.0"))
+        self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))
+        self.presence_penalty = float(os.getenv("PRESENCE_PENALTY", "0.0"))
+        self.repeat_penalty = float(os.getenv("REPEAT_PENALTY", "1.0"))
+        self.seed = int(os.getenv("SEED", "42"))
 
         self.model = outlines.from_openai(self.openai_client, self.model_name)
         self.prompt_template = self._load_template()
@@ -115,6 +120,13 @@ class GrammarCDPromptApproachAgent(GenSIEAgent):
             generation_params = {
                 "temperature": self.temperature,
                 "max_tokens": self.max_tokens,
+                "top_p": self.top_p,
+                "frequency_penalty": self.frequency_penalty,
+                "presence_penalty": self.presence_penalty,
+                "seed": self.seed,
+                "extra_body": {
+                    "repeat_penalty": self.repeat_penalty
+                }
             }
             response = self.model.generate(messages, output_type, **generation_params)
 

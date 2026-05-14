@@ -55,6 +55,15 @@ class GrammarCDApproachAgent(GenSIEAgent):
         # Guardamos el nombre del modelo para usarlo en cada llamada
         # (en la API nueva de outlines el modelo se especifica por llamada, no al construir)
         self.model_name = os.getenv("MODEL", "meta-llama/Llama-3.2-1B-Instruct")
+        
+        # ── Generation hyper-parameters ──────────────────────────────────────
+        self.temperature = float(os.getenv("GENERATION_TEMPERATURE", "0.1"))
+        self.max_tokens = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
+        self.top_p = float(os.getenv("TOP_P", "1.0"))
+        self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))
+        self.presence_penalty = float(os.getenv("PRESENCE_PENALTY", "0.0"))
+        self.repeat_penalty = float(os.getenv("REPEAT_PENALTY", "1.0"))
+        self.seed = int(os.getenv("SEED", "42"))
 
         # Construimos el modelo de outlines usando la API actual (>= 0.1)
         # outlines.from_openai() recibe el cliente openai y el nombre del modelo
@@ -118,7 +127,20 @@ class GrammarCDApproachAgent(GenSIEAgent):
             #   - model.generate(prompt, output_type) genera la respuesta restringida
             schema_str = json.dumps(schema_with_cot)
             output_type = outlines.json_schema(schema_str)
-            response = self.model.generate(full_prompt, output_type)
+            
+            generation_params = {
+                "temperature": self.temperature,
+                "max_tokens": self.max_tokens,
+                "top_p": self.top_p,
+                "frequency_penalty": self.frequency_penalty,
+                "presence_penalty": self.presence_penalty,
+                "seed": self.seed,
+                "extra_body": {
+                    "repeat_penalty": self.repeat_penalty
+                }
+            }
+            
+            response = self.model.generate(full_prompt, output_type, **generation_params)
 
             # 4. Parseamos la respuesta
             if isinstance(response, str):

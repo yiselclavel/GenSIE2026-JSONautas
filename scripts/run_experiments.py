@@ -183,6 +183,13 @@ if __name__ == "__main__":
         #     "api_key": "ollama",   
         #     "data_dir": "data/starter"
         # }, 
+         {
+            "pipeline": "rag",
+            "model": "llama3.2:1b",
+            "base_url": "http://localhost:11434/v1",
+            "api_key": "ollama",   
+            "data_dir": "data/starter"
+        }, 
         # {
         #     "pipeline": "baseline",
         #     "model": "llama3.2:1b",
