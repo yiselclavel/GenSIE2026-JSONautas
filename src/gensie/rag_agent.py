@@ -19,7 +19,7 @@ print(f"  Args: {sys.argv}", flush=True)
 # Configurar logging
 load_dotenv(override=True)
 logger = logging.getLogger("gensie")
-#logger.setLevel(logging.DEBUG)
+#logger.setLevel(logging.INFO)
 
 
 class GloVeEmbeddings:
@@ -225,9 +225,8 @@ class RAGAgent(GenSIEAgent):
         if os.path.exists(prompt_path):
             with open(prompt_path, 'r', encoding='utf-8') as file:
                 self.system_prompt = file.read()
-        print(self.system_prompt)
-        logger.info(self.system_prompt)
-        
+        #print('print----    '+self.system_prompt)
+                
         # ── Generation hyper-parameters ──────────────────────────────────────
         self.temperature = float(os.getenv("TEMPERATURE", "0.0"))
         #self.max_tokens = int(os.getenv("MAX_TOKENS", "4096"))
@@ -280,10 +279,7 @@ USER QUERY:
         Executes the extraction using OpenAI's response_format for strict schema compliance.
         """
         logger.info("RAG Agent iniciado...")
-        
-        # system_prompt = ""
-        # with open('src/gensie/system_prompt_rag.md', 'r', encoding='utf-8') as file:
-        #     system_prompt = file.read()
+
         prompt = task.get_input_prompt()
         # Construir prompt con contexto de GloVe
         enhanced_prompt = self.build_prompt_with_context(
