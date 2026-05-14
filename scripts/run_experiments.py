@@ -183,13 +183,13 @@ if __name__ == "__main__":
         #     "api_key": "ollama",   
         #     "data_dir": "data/starter"
         # }, 
-         {
-            "pipeline": "rag",
-            "model": "llama3.2:1b",
-            "base_url": "http://localhost:11434/v1",
-            "api_key": "ollama",   
-            "data_dir": "data/starter"
-        }, 
+        #  {
+        #     "pipeline": "rag",
+        #     "model": "llama3.2:1b",
+        #     "base_url": "http://localhost:11434/v1",
+        #     "api_key": "ollama",   
+        #     "data_dir": "data/starter"
+        # }, 
         # {
         #     "pipeline": "baseline",
         #     "model": "llama3.2:1b",
@@ -207,14 +207,20 @@ if __name__ == "__main__":
         #     "pipeline": "prompt_eng",
         #     "model": "llama-3.2-1b-instruct",
         #     "base_url": "http://localhost:8000",
-        #     "data_dir": "data/simple/"
+        #     "data_dir": "data/starter/"
         # },    
-        # {
-        #     "pipeline": "rag",
-        #     "model": "llama-3.2-1b-instruct",
-        #     "base_url": "http://127.0.0.1:1234", # ubuntu 22.04
-        #     "data_dir": "data/simple/"            
-        # },
+        {
+            "pipeline": "rag",
+            "model": "llama-3.2-1b-instruct",
+            "base_url": "http://127.0.0.1:1234", # ubuntu 22.04
+            "data_dir": "data/starter/"            
+        },
+                {
+            "pipeline": "rag",
+            "model": "llama-3.2-3b-instruct",
+            "base_url": "http://127.0.0.1:1234", # ubuntu 22.04
+            "data_dir": "data/starter/"            
+        },
     ]
 	
     print("Starting experiment suite...")
