@@ -19,7 +19,7 @@ print(f"  Args: {sys.argv}", flush=True)
 # Configurar logging
 load_dotenv(override=True)
 logger = logging.getLogger("gensie")
-#logger.setLevel(logging.INFO)
+# logger.setLevel(logging.INFO)
 
 
 class GloVeEmbeddings:
@@ -91,7 +91,7 @@ class GloVeEmbeddings:
 
 
 class DocumentStore:
-    """Almacena y recupera documentos para RAG con metadatos mejorados"""
+    """Almacena y recupera documentos para RAG con metadatos"""
 
     def __init__(self, glove_model: GloVeEmbeddings):
         self.glove = glove_model
@@ -131,7 +131,7 @@ class DocumentStore:
 
     def search(self, query: str, top_k: int = 5, threshold: float = 0.1) -> List[Dict[str, Any]]:
         """
-        Busca documentos más similares a la query
+        Busca oraciones más similares a la query
 
         Args:
             query: Texto de consulta
@@ -170,7 +170,7 @@ class DocumentStore:
 
         Args:
             query: La consulta del usuario
-            top_k: Número de documentos a recuperar
+            top_k: Número de oraciones a recuperar
 
         Returns:
             String con el contexto formateado
@@ -178,8 +178,8 @@ class DocumentStore:
         relevant_docs = self.search(query, top_k=top_k)
 
         if not relevant_docs:
-            logger.warning("No se encontraron documentos relevantes")
-            return "No relevant documents found in the knowledge base."
+            logger.warning("No se encontraron oraciones relevantes")
+            return "No relevant sentences found in the knowledge base."
 
         context_parts = []
         for i, doc in enumerate(relevant_docs, 1):
@@ -220,21 +220,21 @@ class RAGAgent(GenSIEAgent):
         self.document_store = DocumentStore(self.glove)
 
         # Cargar system prompt desde archivo
-        #self.system_prompt = ""
+        # self.system_prompt = ""
         prompt_path = 'src/gensie/system_prompt_rag.md'
         if os.path.exists(prompt_path):
             with open(prompt_path, 'r', encoding='utf-8') as file:
                 self.system_prompt = file.read()
-        #print('print----    '+self.system_prompt)
-                
+        # print('print----    '+self.system_prompt)
+
         # ── Generation hyper-parameters ──────────────────────────────────────
         self.temperature = float(os.getenv("TEMPERATURE", "0.0"))
-        #self.max_tokens = int(os.getenv("MAX_TOKENS", "4096"))
+        # self.max_tokens = int(os.getenv("MAX_TOKENS", "4096"))
         self.top_p = float(os.getenv("TOP_P", "1.0"))
         self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))
         self.presence_penalty = float(os.getenv("PRESENCE_PENALTY", "0.0"))
         self.seed = int(os.getenv("SEED", "42"))
-        
+
         logger.info("RAGAgent inicializado correctamente")
 
 
@@ -253,7 +253,7 @@ class RAGAgent(GenSIEAgent):
 
         Args:
             user_prompt: La pregunta o tarea del usuario
-            top_k: Número de documentos a recuperar
+            top_k: Número de oraciones a recuperar
 
         Returns:
             Prompt completo con contexto para el LLM
@@ -263,7 +263,6 @@ class RAGAgent(GenSIEAgent):
             query=user_prompt,
             top_k=top_k
         )
-
         # 2. Construir el prompt completo
         full_prompt = f"""CONTEXT INFORMATION:
 {context}
@@ -288,13 +287,26 @@ USER QUERY:
         )
         logger.info(prompt)
         logger.info(enhanced_prompt)
-        
+
+        # Serialización limpia del esquema JSON
+        schema_str = json.dumps(
+            task.target_schema, ensure_ascii=False, indent=2)
+        # Preparamos el mensaje del sistema reemplazando las etiquetas
+        full_system_prompt = self.system_prompt.replace(
+            "{instruction}", task.instruction
+        ).replace(
+            "{schema}", schema_str
+        ).replace(
+            "{context}", task.input_text
+        )
+
         # Construir los parámetros de generación
         completion_params = {
             "model": model,
             "messages": [
-                #{"role": "system", "content": "You are a precise data extraction agent."}, # baseline prompt
-                {"role": "system", "content": self.system_prompt}, # prompt con context en español
+                # {"role": "system", "content": "You are a precise data extraction agent."}, # baseline prompt
+                # prompt con context en español
+                {"role": "system", "content": full_system_prompt},
                 {"role": "user", "content": enhanced_prompt},
             ],
             "temperature": self.temperature,
@@ -322,5 +334,3 @@ USER QUERY:
         except (json.JSONDecodeError, AttributeError, IndexError) as e:
             # Fallback for unexpected API errors
             return {"error": f"Failed to parse model response: {str(e)}"}
-
-
