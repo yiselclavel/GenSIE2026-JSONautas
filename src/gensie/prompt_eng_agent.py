@@ -11,6 +11,20 @@ from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
 
+import logging
+import sys
+from dotenv import load_dotenv
+
+print(" prompt_eng_agent.py se está ejecutando", flush=True)
+print(f"  Python: {sys.executable}", flush=True)
+print(f"  Args: {sys.argv}", flush=True)
+
+
+# Configurar logging
+load_dotenv(override=True)
+logger = logging.getLogger("gensie")
+#logger.setLevel(logging.INFO)
+
 class PromptEngAgent(GenSIEAgent):
     def __init__(self):
         """
@@ -28,14 +42,31 @@ class PromptEngAgent(GenSIEAgent):
         Carga la plantilla del sistema desde un archivo Markdown externo.
         """
         try:
-            with open('system_prompt_gcd.md', 'r', encoding='utf-8') as file:
+            with open('src/gensie/system_prompt_v3.md', 'r', encoding='utf-8') as file:
                 return file.read()
         except FileNotFoundError:
             # Fallback robusto si el archivo no existe
             return (
-                "Eres un experto en extracción de datos. "
-                "Extrae la información del texto ({context}) "
-                "siguiendo estrictamente este esquema JSON: {schema}."
+                "Eres un experto en extracción de información estructurada en español. "
+                "Tu única tarea es convertir el TEXTO proporcionado en un objeto JSON "
+                "que siga exactamente el ESQUEMA adjunto.\n\n"
+                "REGLAS CRÍTICAS DE EXTRACCIÓN:\n\n"
+                "Adherencia Total: Basa tu respuesta exclusivamente en el texto fuente. "
+                "No utilices bases de conocimiento externas ni inventes datos. "
+                "Las fechas, nombres y cantidades deben ser idénticas a las del texto.\n\n"
+                "Tratamiento de Nulos: Si la información para un campo NO se menciona "
+                "explícitamente o no se puede inferir directamente, DEBES retornar null "
+                "(sin comillas).\n\n"
+                "Validación de Enums: Los valores de campos tipo \"Enum\" deben coincidir "
+                "exactamente con el formato definido en el esquema.\n\n"
+                "Formato de Salida: Responde ÚNICAMENTE con el objeto JSON. Sin explicaciones, "
+                "sin markdown (no uses ```json), sin saludos ni texto adicional. "
+                "El primer carácter debe ser \"{\" y el último \"}\".\n\n"
+                "Serialización: Escapa comillas internas con \\ y no incluyas comas al final "
+                "del último elemento.\n\n"
+                "ESQUEMA:\n{schema}\n\n"
+                "TEXTO A PROCESAR:\n{context}\n\n"
+                "RECORDATORIO FINAL: Solo JSON. Si no está en el texto, el valor es null."
             )
 
     def run(self, task: Task, model: str) -> Dict[str, Any]:
@@ -52,7 +83,6 @@ class PromptEngAgent(GenSIEAgent):
         ).replace(
             "{context}", task.input_text
         )
-
         # Configuración de generación
         configuracion = {
             "temperature": 0.0,      # Maximiza la precisión y determinismo
