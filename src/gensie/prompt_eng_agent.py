@@ -2,12 +2,6 @@ import os
 import json
 from typing import Any, Dict
 from openai import OpenAI
-from gensie.agent import GenSIEAgent
-from gensie.task import Task
-import os
-import json
-from typing import Any, Dict
-from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
 
@@ -19,17 +13,16 @@ print(" prompt_eng_agent.py se está ejecutando", flush=True)
 print(f"  Python: {sys.executable}", flush=True)
 print(f"  Args: {sys.argv}", flush=True)
 
-
 # Configurar logging
 load_dotenv(override=True)
 logger = logging.getLogger("gensie")
-#logger.setLevel(logging.INFO)
+# logger.setLevel(logging.INFO)
 
 class PromptEngAgent(GenSIEAgent):
     def __init__(self):
         """
-        Inicializa el cliente de OpenAI y carga la plantilla de instrucciones.
-        Configurado para usar OPENAI_BASE_URL (útil para modelos locales).
+        Inicializa el cliente de OpenAI, carga la plantilla de instrucciones
+        y los hiperparámetros desde variables de entorno.
         """
         self.client = OpenAI(
             base_url=os.getenv("OPENAI_BASE_URL"),
@@ -37,12 +30,20 @@ class PromptEngAgent(GenSIEAgent):
         )
         self.prompt_template = self._load_template()
 
+        # ── Generation hyper-parameters ──────────────────────────────────────
+        self.temperature = float(os.getenv("TEMPERATURE", "0.0"))
+        # self.max_tokens = int(os.getenv("MAX_TOKENS", "4096"))   # se mantiene fijo por ahora
+        self.top_p = float(os.getenv("TOP_P", "1.0"))
+        self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))
+        self.presence_penalty = float(os.getenv("PRESENCE_PENALTY", "0.0"))
+        self.seed = int(os.getenv("SEED", "42"))
+
     def _load_template(self) -> str:
         """
         Carga la plantilla del sistema desde un archivo Markdown externo.
         """
         try:
-            with open('src/gensie/system_prompt_v3.md', 'r', encoding='utf-8') as file:
+            with open('src/gensie/system_prompt_gcd.md', 'r', encoding='utf-8') as file:
                 return file.read()
         except FileNotFoundError:
             # Fallback robusto si el archivo no existe
@@ -77,16 +78,19 @@ class PromptEngAgent(GenSIEAgent):
         schema_str = json.dumps(task.target_schema, ensure_ascii=False, indent=2)
         
         # Preparamos el mensaje del sistema reemplazando las etiquetas
-        # Se usa task.input_text para evitar la duplicación del esquema que tiene get_input_prompt()
         full_system_instructions = self.prompt_template.replace(
             "{schema}", schema_str
         ).replace(
             "{context}", task.input_text
         )
-        # Configuración de generación
+
+        # Configuración de generación usando los hiperparámetros cargados del entorno
         configuracion = {
-            "temperature": 0.0,      # Maximiza la precisión y determinismo
-            "top_p": 1.0,
+            "temperature": self.temperature,
+            "top_p": self.top_p,
+            "frequency_penalty": self.frequency_penalty,
+            "presence_penalty": self.presence_penalty,
+            "seed": self.seed,
             "max_tokens": 4096,      # Espacio suficiente para el JSON de salida
             "stop": ["```"],         # Corta la generación si intenta escribir markdown
         }
@@ -95,9 +99,7 @@ class PromptEngAgent(GenSIEAgent):
             response = self.client.chat.completions.create(
                 model=model,
                 messages=[
-                    # El sistema establece las reglas de negocio y provee el contexto
                     {"role": "system", "content": full_system_instructions},
-                    # El usuario envía la orden específica de la tarea
                     {"role": "user", "content": task.instruction}
                 ],
                 **configuracion,
@@ -126,5 +128,4 @@ class PromptEngAgent(GenSIEAgent):
         except json.JSONDecodeError:
             return {"error": "El modelo no devolvió un JSON válido."}
         except Exception as e:
-            # Captura errores de red, API o lógica interna
             return {"error": f"Error en la ejecución del agente: {str(e)}"}
