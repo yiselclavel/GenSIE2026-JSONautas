@@ -1,74 +1,45 @@
 # Técnica: Ingeniería de instrucciones (Prompt Engineering)
 
 ## Revisión SOTA
-El panorama de la Ingeniería de Instrucciones (Prompt Engineering) en 2026 se define por la transición de comandos intuitivos a sistemas de "programación de lenguaje natural" altamente estructurados.
+La extracción de información estructurada mediante Modelos de Lenguaje (LLMs) ha evolucionado hacia la reducción de la carga cognitiva y la eliminación de la ambigüedad instructiva. Las investigaciones actuales destacan los siguientes puntos clave:
 
-1. Metodologías de Base: Se han consolidado técnicas como el Role Prompting y el Few-shot, pero la innovación real reside en el Chain-of-Thought (CoT) aplicado a la extracción. En lugar de pedir el JSON directamente, se guía al modelo para que realice un razonamiento intermedio, lo que puede mejorar la precisión en tareas de extracción en modelos de parámetros reducidos (SLMs).
-2. Extracción con Restricciones: El estado del arte destaca el Constrained Decoding y frameworks como SPIRES. Estas técnicas aseguran que la salida del modelo no solo sea coherente, sino que se ajuste estrictamente a gramáticas o esquemas JSON Schema (OpenAPI 3.0), una necesidad crítica para la integración de datos en sistemas automáticos.
-3. Especialización en SLMs: Investigaciones como PromptTailor y S2LPP demuestran que los modelos pequeños (<14B) no deben tratarse como versiones reducidas de los LLMs. Requieren instrucciones más explícitas, descomposición de tareas y un manejo del contexto optimizado para evitar la saturación de su ventana de atención.
-4. Optimización y Automatización: El surgimiento del Automatic Prompt Engineering (APE) permite que algoritmos evolutivos o modelos de ML optimicen las instrucciones de forma autónoma, buscando el equilibrio ideal entre precisión (F1-score) y eficiencia de tokens.
+* **Two-Shot Anchoring:** Mondal et al. (2025) demuestran que proporcionar exactamente uno o dos ejemplos es el punto óptimo para guiar a los modelos hacia estructuras predefinidas. Añadir más ejemplos tiende a degradar la precisión y aumentar el costo sin beneficios marginales.
+* **Principio "Less is More":** Shaik (2025) argumenta que en la extracción de información científica y técnica, la brevedad en las instrucciones ("instrucción directa") supera a los prompts narrativos o excesivamente detallados.
+* **Aislamiento Semántico (SLOT/PROPEL):** El uso de estructuras jerárquicas y marcos como PROPEL (Mayilvaghanan et al., 2025) sugiere que los modelos pequeños (SLMs) responden mejor a directivas afirmativas y al aislamiento de datos mediante delimitadores claros.
+* **Agnosticismo Tecnológico:** Para que una técnica sea efectiva en entornos heterogéneos, no debe depender de tokens específicos de una arquitectura, sino de la estructura lógica del mensaje (JSON/XML).
+* **Impacto del Estilo de Formateo:** Elnashar et al. (2025) realizan una evaluación comparativa que demuestra cómo la elección del estilo de instrucción (JSON, YAML o XML) influye directamente en la precisión del modelo, sugiriendo que estructuras con delimitadores explícitos reducen los errores de sintaxis en la salida.
+
 
 ## Propuesta
-Una arquitectura de extracción de tres niveles diseñada para maximizar el rendimiento, centrada en la fidelidad al texto (grounding) y la eficiencia operativa.
+Se proponen dos marcos de trabajo finales con máxima prioridad, optimizados para ser agnósticos al modelo y garantizar resultados deterministas en tareas de extracción.
 
-Nivel 1: El Prompt como Contrato Formal
-- Utilizar una plantilla de Contrato Explícito. Ej:
+### 1. Marco XML (Zonas Semánticas)
+Este enfoque utiliza etiquetas estructurales para evitar la "confusión instrucción-datos". Su eficacia se apoya en las comparaciones de estilos de Elnashar et al. (2025), siendo la opción más robusta para modelos con ventanas de contexto medianas.
 
+* **Estructura:**
+    * `<context>`: Define el rol y escenario profesional.
+    * `<data>`: Aísla el esquema objetivo y el texto fuente.
+    * `<task>`: Declara la acción de transformación sin ambigüedad.
+    * `<constraints>`: Establece barreras contra alucinaciones (regla de nulidad).
+    * `<output_format>`: Define la forma física final (JSON puro).
 
-### ROL_SISTEMA
-[cite_start]Actúa como un Agente de Extracción de Información de Alta Fidelidad especializado en el entorno GenSIE 2026[cite: 6, 32]. [cite_start]Tu prioridad absoluta es el "Grounding" (anclaje textual): solo extraes información que esté explícitamente presente o sea lógicamente inferible del texto proporcionado[cite: 61, 75].
+### 2. system_prompt_gcd (Extracción de Alta Fidelidad)
+Optimizado para modelos de baja latencia (SLMs de 1B a 8B). Prioriza la brevedad y la coherencia estructural.
 
-### REGLAS_DE_CONTRATO
-<reglas>
-1. [cite_start]OBLIGACIÓN_NULL: Si un campo solicitado en el ESQUEMA no existe en el CONTEXTO, debes retornar `null`[cite: 63, 76].
-2. PROHIBICIÓN_PARAMÉTRICA: Ignora tus conocimientos previos. [cite_start]Si el texto omite un dato (ej. una fecha famosa), usa `null` aunque tú conozcas la respuesta[cite: 62, 148].
-3. [cite_start]INTEGRIDAD_ESTRUCTURAL: El formato de salida debe ser estrictamente JSON, cumpliendo con el esquema OpenAPI 3.0 proporcionado[cite: 70, 74].
-4. [cite_start]ENUM_STRICT: Para campos con valores permitidos (enum), selecciona únicamente la opción que mejor represente la inferencia semántica del texto[cite: 71, 145].
-5. [cite_start]IDIOMA: Realiza la extracción manteniendo la terminología técnica del CONTEXTO en español[cite: 68].
-</reglas>
-
-### DATOS_DE_ENTRADA
-<instruccion>
-[cite_start]{instruction} [cite: 69]
-</instruccion>
-
-<esquema_target>
-[cite_start]{schema} [cite: 70]
-</esquema_target>
-
-<contexto_fuente>
-=== INICIO DEL TEXTO ===
-[cite_start]{context} [cite: 67, 68]
-=== FIN DEL TEXTO ===
-</contexto_fuente>
-
-### PROCESO_DE_VERIFICACIÓN (Paso a Paso)
-<pasos_internos>
-1. [cite_start]Analiza el esquema y mapea cada campo contra el contexto[cite: 53].
-2. [cite_start]Identifica si la información es Extractiva (copia fiel) o Inferencial (requiere razonamiento semántico)[cite: 58].
-3. [cite_start]Filtra cualquier dato que no provenga del texto[cite: 61].
-4. [cite_start]Valida que el objeto JSON final no contenga texto adicional ni explicaciones[cite: 73].
-</pasos_internos>
-
-### RESULTADO_JSON
-
-- Esta técnica define roles, objetivos y, fundamentalmente, Reglas Obligatorias que actúan como "guardrails". Se enfatiza el uso de valores null para evitar alucinaciones cuando la información no existe en el texto, obligando al modelo a priorizar la evidencia textual sobre su conocimiento previo.
-
-Nivel 2: Ingeniería en Tiempo de Inferencia (Inference-time)
-- CoT Estructurado: Implementar un proceso de dos pasos donde el modelo primero analiza cada campo del esquema frente al texto y luego genera el JSON.
-- Bucle de Autocorrección: Si la validación del esquema JSON falla o se detectan inconsistencias, el sistema realiza hasta 3 intentos de corrección inyectando el error específico en el nuevo prompt.
-- Decodificación Guiada: Aplicar restricciones gramaticales para asegurar que la estructura JSON sea siempre válida, minimizando el desperdicio de tokens por errores sintácticos.
-
-Nivel 3: Optimización Específica para SLMs
-- Descomposición Dinámica: Dividir esquemas complejos en sub-tareas manejables por modelos pequeños.
-- Gestión Eficiente de Tokens: Eliminar redundancias en las instrucciones y priorizar el uso de few-shot dinámico solo cuando la complejidad del campo lo requiera.
+* **Componentes Críticos:**
+    * **Determinismo:** Prohibición de saludos o explicaciones.
+    * **Tratamiento de Nulos:** Uso obligatorio de `null` literal para datos ausentes.
+    * **Fidelidad Textual:** Extracción idéntica sin parafraseo.
+    * **Implementación:** Se recomienda el uso de un agente orquestador (Python) para limpiar la salida de bloques markdown (```json).
 
 
 ## Referencias
+Mondal, M., Dolamic, L., Cudré-Mauroux, P., & Audiffren, J. (2025). *Two Shots Are Enough: Reliable Constrained Generation with LLMs*. University of Fribourg.
 
-- Piad-Morffis, A., et al. (2026). GenSIE: General-purpose Schema-guided Information Extraction. Task Proposal for IberLEF 2026.
-- Xu, Y., et al. (2025). PromptTailor: Multi-turn Intent-Aligned Prompt Synthesis for Lightweight LLMs. EMNLP 2025.
-- Dinh, T. A., et al. (2025). ZeroSemble: Robust and Efficient Zero-Shot Document Information Extraction. XLLM 2025.
-- Debnath, T., et al. (2025). A Comprehensive Survey of Prompt Engineering Techniques in LLMs. TechRxiv.
-- Chen, X., et al. (2025). S2LPP: Small-to-Large Prompt Prediction across LLMs. arXiv:2505.20097.
-- NuMind (2025). NuExtract-1.5. Modelos especializados en extracción estructurada.
+Mayilvaghanan, K., Nathan, V., & Kumar, A. (2025). *PROPEL: Prompt Optimization with Expert Priors for Small and Medium-sized LLMs*. Observe.AI.
+
+Shaik, S. (2025). *When it comes to scientific information extraction and LLMs, less is more*. DePaul University.
+
+Wang, D. Y.-B., Shen, Z., Mishra, S. S., Xu, Z., Teng, Y., & Ding, H. (2025). *SLOT: Structuring the Output of Large Language Models*. Amazon Web Services.
+
+Elnashar, A., White, J., & Schmidt, D. C. (2025). *Prompt engineering for structured data: a comparative evaluation of styles and LLM performance*. Vanderbilt University.
