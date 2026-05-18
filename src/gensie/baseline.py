@@ -3,13 +3,14 @@ import json
 from typing import Any, Dict
 from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
-from gensie.rag_domain_agent import RAGDomainAgent
 from gensie.task import Task
-from gensie.qwen_advanced_agent import QwenAdvancedAgent
-from gensie.llama_advanced_agent import LlamaAdvancedAgent
+# from gensie.qwen_advanced_agent import QwenAdvancedAgent
+# from gensie.llama_advanced_agent import LlamaAdvancedAgent
 from gensie.grammar_cd_approach import GrammarCDApproachAgent
 from gensie.grammar_cd_prompt_approach import GrammarCDPromptApproachAgent
+from gensie.grammar_cd_spanish_agent import GrammarCDSpanishApproachAgent
 from gensie.rag_glove_agent import RAGAgent
+from gensie.rag_domain_agent import RAGDomainAgent
 from gensie.prompt_eng_agent import PromptEngAgent
 from dotenv import load_dotenv
 from logging import getLogger
@@ -84,9 +85,8 @@ class OfficialParticipant(Participant):
             "rag_domain": RAGDomainAgent(),
             "prompt_eng" : PromptEngAgent(),
             #"grammar_cd": GrammarCDApproachAgent(),
-            "gramar_cd_prompt": GrammarCDPromptApproachAgent(),
-            #"qwen_advanced": QwenAdvancedAgent(),
-            #"llama_advanced": LlamaAdvancedAgent(),            
+            #"gramar_cd_prompt": GrammarCDPromptApproachAgent(),
+            "grammar_cd": GrammarCDSpanishApproachAgent(), 
         }
 
     def get_info(self) -> ParticipantInfo:
@@ -100,7 +100,7 @@ class OfficialParticipant(Participant):
                 # ),       
                 # Add descriptions for your other pipelines here:
                 PipelineInfo(name="prompt_eng", description="Standard prompt-based extraction."),
-                PipelineInfo(name="rag", description="RAG-based extraction.t"), 
+                PipelineInfo(name="rag_domain", description="RAG-based extraction by domain."), 
                 PipelineInfo(name="grammar_cd", description="Extraction based on Grammar-Constrained Decoding."),
             ]                
         )

@@ -1,6 +1,6 @@
 from gensie.grammar_cd_english_approach import GrammarCDEnglishApproachAgent
 from gensie.grammar_cd_english_no_cot_approach import GrammarCDEnglishNoCoTApproachAgent
-from gensie.grammar_cd_spanish_approach import GrammarCDSpanishApproachAgent
+from gensie.grammar_cd_spanish_agent import GrammarCDSpanishApproachAgent
 from gensie.grammar_cd_spanish_no_cot_approach import GrammarCDSpanishNoCoTApproachAgent
 import os
 from pathlib import Path
