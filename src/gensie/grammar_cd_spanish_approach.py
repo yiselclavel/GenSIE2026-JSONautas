@@ -132,10 +132,7 @@ class GrammarCDSpanishApproachAgent(GenSIEAgent):
                 "top_p": self.top_p,
                 "frequency_penalty": self.frequency_penalty,
                 "presence_penalty": self.presence_penalty,
-                "seed": self.seed,
-                "extra_body": {
-                    "repeat_penalty": self.repeat_penalty
-                }
+                "seed": self.seed,                
             }
             response = self.model.generate(messages, output_type, **generation_params)
 

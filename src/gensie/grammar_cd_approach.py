@@ -135,9 +135,8 @@ class GrammarCDApproachAgent(GenSIEAgent):
                 "frequency_penalty": self.frequency_penalty,
                 "presence_penalty": self.presence_penalty,
                 "seed": self.seed,
-                "extra_body": {
-                    "repeat_penalty": self.repeat_penalty
-                }
+                
+                
             }
             
             response = self.model.generate(full_prompt, output_type, **generation_params)
