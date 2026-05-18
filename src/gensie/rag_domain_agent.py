@@ -16,7 +16,7 @@ import sys
 import csv
 import xml.etree.ElementTree as ET
 from pathlib import Path
-print(" rag2_agent.py se está ejecutando", flush=True)
+print(" rag_domain_agent.py se está ejecutando", flush=True)
 
 
 # Configurar logging
@@ -96,6 +96,7 @@ class DomainVectorStore:
         except Exception as e:
             return f"Error reading TSV file {file_path.name}: {str(e)}"
 
+
     def _read_xml_file(self, file_path: Path, max_chars: int = 4000) -> str:
         """
         Lee archivo XML y extrae texto plano (elimina etiquetas)
@@ -128,6 +129,7 @@ class DomainVectorStore:
             return f"Error parsing XML file {file_path.name}: {str(e)}"
         except Exception as e:
             return f"Error reading XML file {file_path.name}: {str(e)}"
+
 
     def _read_json_file(self, file_path: Path, max_chars: int = 4000) -> str:
         """
@@ -173,6 +175,7 @@ class DomainVectorStore:
         except Exception as e:
             return f"Error reading JSON file {file_path.name}: {str(e)}"
 
+
     def _read_document(self, file_path: Path) -> Optional[str]:
         """
         Lee documento según su extensión
@@ -190,6 +193,7 @@ class DomainVectorStore:
         else:
             # Silencioso para extensiones no soportadas
             return None
+
 
     def _load_all_documents(self):
         """
@@ -274,6 +278,7 @@ class DomainVectorStore:
             else:
                 print(f"⚠️ Dominio '{domain}': No se encontraron documentos")
 
+
     def reload_documents(self):
         """Recarga todos los documentos (útil si se añaden nuevos archivos)"""
         self.stores = {
@@ -281,6 +286,7 @@ class DomainVectorStore:
             'legal': {'documents': [], 'embeddings': [], 'metadata': []}
         }
         self._load_all_documents()
+
 
     def search(self, query: str, domain: str, top_k: int = 5, threshold: float = 0.25) -> List[Dict[str, Any]]:
         """
@@ -311,7 +317,7 @@ class DomainVectorStore:
         # Normalizar vectores
         query_norm = query_embedding / np.linalg.norm(query_embedding)
 
-        # Calcular similitudes con todos los documentos del dominio
+        # Calcular similitud coseno con todos los documentos del dominio
         similarities = []
         for doc_emb in store['embeddings']:
             doc_norm = doc_emb / np.linalg.norm(doc_emb)
@@ -330,8 +336,8 @@ class DomainVectorStore:
                     'metadata': store['metadata'][idx],
                     'index': idx
                 })
-
         return results
+
 
     def format_context(self, query: str, domain: str, top_k: int = 3) -> str:
         """
@@ -354,12 +360,13 @@ class DomainVectorStore:
 [Documento {i}] Fuente: {source} ({doc_type}) | Relevancia: {score:.3f}
 {content}
 """)
-
         return "\n---\n".join(context_parts)
+
 
     def get_available_domains(self) -> List[str]:
         """Devuelve los dominios que tienen documentos cargados"""
         return [d for d in self.stores if self.stores[d]['documents']]
+
 
     def get_domain_stats(self) -> Dict[str, int]:
         """Devuelve estadísticas de documentos por dominio"""
@@ -403,7 +410,8 @@ class RAGDomainAgent(GenSIEAgent):
         self.presence_penalty = float(os.getenv("PRESENCE_PENALTY", "0.0"))
         self.seed = int(os.getenv("SEED", "42"))
 
-        logger.info("RAGAgent inicializado correctamente")
+        logger.info("RAGDomainAgent inicializado correctamente")
+
 
     def _load_system_prompt(self) -> str:
         """Carga el system prompt desde archivo o usa default"""
@@ -411,13 +419,8 @@ class RAGDomainAgent(GenSIEAgent):
         if prompt_path.exists():
             with open(prompt_path, 'r', encoding='utf-8') as f:
                 return f.read()
+        return ""
 
-        return """
-        Eres un asistente experto en extracción de información estructurada.
-        Debes responder ESTRICTAMENTE en formato JSON según el esquema proporcionado.
-        Usa SOLO la información del contexto proporcionado.
-        Si un campo no está en el contexto, retorna null.
-        """
 
     def _extract_domain_from_task(self, task: Task) -> str:
         """
@@ -429,24 +432,25 @@ class RAGDomainAgent(GenSIEAgent):
             if isinstance(task.metadata, dict):
                 domain = task.metadata.get('domain', '').lower()
                 if domain in ['medical', 'legal']:
+                    print("dict")
                     return domain
             elif hasattr(task.metadata, 'get'):
                 domain = task.metadata.get('domain', '').lower()
                 if domain in ['medical', 'legal']:
+                    print("get")
                     return domain
         
-        # 4. Intentar en el input prompt (búsqueda heurística)
+        # 2. Intentar en el input prompt (búsqueda heurística)
         prompt = task.get_input_prompt().lower()
         if 'medical' in prompt or 'medicina' in prompt or 'paciente' in prompt or 'doctor' in prompt:
             return 'medical'
         if 'legal' in prompt or 'ley' in prompt or 'derecho' in prompt or 'abogado' in prompt:
             return 'legal'
-        if 'cultural' in prompt or 'película' in prompt or 'cine' in prompt or 'actor' in prompt:
-            return 'cultural'
-
-        # 5. Fallback
-        print("⚠️ Dominio no especificado, usando 'medical' por defecto")
-        return 'medical'
+        # if 'cultural' in prompt or 'película' in prompt or 'cine' in prompt or 'actor' in prompt:
+        #     return 'cultural'
+        # 3. Fallback
+        print("⚠️ Dominio no especificado, usando 'general' por defecto")
+        return 'general'
     
 
     def build_prompt(self, user_prompt: str, domain: str) -> str:
@@ -457,63 +461,45 @@ class RAGDomainAgent(GenSIEAgent):
         context = self.vector_store.format_context(
             query=user_prompt,
             domain=domain,
-            top_k=3
+            top_k=5
         )
-
         # 2. Construir prompt
         if "No se encontraron documentos" not in context:
+            print("Contexto añadido...")
             full_prompt = f"""
 ## DOMINIO: {domain.upper()}
-## CONTEXTO (USA SOLO ESTA INFORMACIÓN)
+## CONTEXTO
 {context}
-
 ## TAREA
 {user_prompt}
-
-## INSTRUCCIONES
-- Extrae SOLO la información que aparece EXPLÍCITAMENTE en el contexto del dominio {domain}
-- Si un campo no está presente en el contexto, retorna null
-- No uses conocimiento externo fuera del dominio {domain}
-- Responde ÚNICAMENTE con el JSON, sin texto adicional
 """
         else:
             # Fallback: sin contexto, solo el prompt original
+            print("Sin contexto.")
             full_prompt = f"""
 ## DOMINIO: {domain.upper()}
 ## TAREA
 {user_prompt}
-
-## INSTRUCCIONES
-- No hay documentos disponibles para el dominio {domain}
-- Si no puedes extraer información confiable, retorna null en todos los campos
-- Responde ÚNICAMENTE con el JSON, sin texto adicional
 """
-
         return full_prompt
+
 
     def run(self, task: Task, model: str) -> Dict[str, Any]:
         """
         Ejecuta la extracción con RAG filtrado por dominio
         """
         print("RAG Domain Agent iniciado...")
-        # Extraer dominio del task
-        domain = self._extract_domain_from_task(task)
-
-        prompt = task.get_input_prompt()
-        # Construir prompt con contexto de GloVe
-        enhanced_prompt = self.build_prompt_with_context(
-            user_prompt=prompt,
-            top_k=5
-        )
-        logger.info(prompt)
-        logger.info(enhanced_prompt)
-
-        user_prompt = task.get_input_prompt()
-        enhanced_prompt = self.build_prompt(user_prompt, domain)
-
         task_id = getattr(task, 'id', 'unknown')
         print(f"🔍 [{domain.upper()}] Procesando tarea: {task_id}")
-# Serialización limpia del esquema JSON
+        
+        # Extraer dominio del task
+        domain = self._extract_domain_from_task(task)
+        user_prompt = task.get_input_prompt()
+        enhanced_prompt = self.build_prompt(user_prompt, domain)
+        print(user_prompt)
+        print(enhanced_prompt)
+
+        # Serialización limpia del esquema JSON
         schema_str = json.dumps(
             task.target_schema, ensure_ascii=False, indent=2)
         # Preparamos el mensaje del sistema reemplazando las etiquetas

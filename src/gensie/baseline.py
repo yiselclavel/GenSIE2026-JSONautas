@@ -6,7 +6,6 @@ from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
 # from gensie.qwen_advanced_agent import QwenAdvancedAgent
 # from gensie.llama_advanced_agent import LlamaAdvancedAgent
-from gensie.grammar_cd_approach import GrammarCDApproachAgent
 from gensie.grammar_cd_prompt_approach import GrammarCDPromptApproachAgent
 from gensie.grammar_cd_spanish_agent import GrammarCDSpanishApproachAgent
 from gensie.rag_glove_agent import RAGAgent

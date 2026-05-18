@@ -11,7 +11,7 @@ import json
 import os
 import logging
 import sys
-print(" rag_agent.py se está ejecutando", flush=True)
+# print(" rag_agent.py se está ejecutando", flush=True)
 # print(f"  Python: {sys.executable}", flush=True)
 # print(f"  Args: {sys.argv}", flush=True)
 
