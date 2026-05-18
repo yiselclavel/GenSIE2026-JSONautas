@@ -489,11 +489,12 @@ class RAGDomainAgent(GenSIEAgent):
         Ejecuta la extracción con RAG filtrado por dominio
         """
         print("RAG Domain Agent iniciado...")
+           
+        # Extraer dominio del task
+        domain = self._extract_domain_from_task(task)
         task_id = getattr(task, 'id', 'unknown')
         print(f"🔍 [{domain.upper()}] Procesando tarea: {task_id}")
         
-        # Extraer dominio del task
-        domain = self._extract_domain_from_task(task)
         user_prompt = task.get_input_prompt()
         enhanced_prompt = self.build_prompt(user_prompt, domain)
         print(user_prompt)

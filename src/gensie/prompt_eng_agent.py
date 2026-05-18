@@ -4,7 +4,6 @@ from typing import Any, Dict
 from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
 from gensie.task import Task
-
 import logging
 import sys
 from dotenv import load_dotenv
@@ -17,6 +16,7 @@ print(f"  Args: {sys.argv}", flush=True)
 load_dotenv(override=True)
 logger = logging.getLogger("gensie")
 # logger.setLevel(logging.INFO)
+
 
 class PromptEngAgent(GenSIEAgent):
     def __init__(self):
