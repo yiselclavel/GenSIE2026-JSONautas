@@ -3,12 +3,13 @@ import json
 from typing import Any, Dict
 from openai import OpenAI
 from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
+from gensie.rag_domain_agent import RAGDomainAgent
 from gensie.task import Task
 from gensie.qwen_advanced_agent import QwenAdvancedAgent
 from gensie.llama_advanced_agent import LlamaAdvancedAgent
 from gensie.grammar_cd_approach import GrammarCDApproachAgent
 from gensie.grammar_cd_prompt_approach import GrammarCDPromptApproachAgent
-from gensie.rag_agent import RAGAgent
+from gensie.rag_glove_agent import RAGAgent
 from gensie.prompt_eng_agent import PromptEngAgent
 from dotenv import load_dotenv
 from logging import getLogger
@@ -80,6 +81,7 @@ class OfficialParticipant(Participant):
         self.pipelines = {
             #"baseline": BasicAgent(),
             "rag": RAGAgent(),
+            "rag_domain": RAGDomainAgent(),
             "prompt_eng" : PromptEngAgent(),
             #"grammar_cd": GrammarCDApproachAgent(),
             "gramar_cd_prompt": GrammarCDPromptApproachAgent(),
