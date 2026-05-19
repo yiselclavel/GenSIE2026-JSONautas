@@ -428,7 +428,7 @@ class RAGDomainAgent(GenSIEAgent):
         Busca en: task.metadata.domain
         """
         # 1. Intentar en metadata (estructura del JSON de entrada)
-        if hasattr(task, 'metadata') and task.metadata:
+        if hasattr(task, 'metadata') and task.metadata:            
             if isinstance(task.metadata, dict):
                 domain = task.metadata.get('domain', '').lower()
                 if domain in ['medical', 'legal']:
@@ -440,14 +440,16 @@ class RAGDomainAgent(GenSIEAgent):
                     print("get")
                     return domain
         
-        # 2. Intentar en el input prompt (búsqueda heurística)
+        # 2. Intentar en task.id
         prompt = task.get_input_prompt().lower()
-        if 'medical' in prompt or 'medicina' in prompt or 'paciente' in prompt or 'doctor' in prompt:
+        if 'medical' in task.id:
             return 'medical'
-        if 'legal' in prompt or 'ley' in prompt or 'derecho' in prompt or 'abogado' in prompt:
+        if 'legal' in task.id:
             return 'legal'
-        # if 'cultural' in prompt or 'película' in prompt or 'cine' in prompt or 'actor' in prompt:
-        #     return 'cultural'
+        if 'cultural' in task.id:
+            return 'cultural'
+        if 'technical' in task.id:
+            return 'technical'
         # 3. Fallback
         print("⚠️ Dominio no especificado, usando 'general' por defecto")
         return 'general'
