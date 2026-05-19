@@ -32,7 +32,6 @@ class DomainVectorStore:
     """
     Vector store que detecta dominio por prefijo del nombre de la CARPETA (medical_* o legal_*)
     Busca recursivamente dentro de data/vocab/
-    Soporta archivos: .txt, .tsv, .xml, .json
     """
 
     def __init__(self, base_path: str = "data/vocab", model_name: str = "BAAI/bge-small-en-v1.5"):
@@ -223,13 +222,15 @@ class DomainVectorStore:
         if not results:
             return f"⚠️ No se encontraron documentos relevantes en la base de conocimiento del dominio '{domain}'."
 
+        MAX_CHARS_PER_DOC = 500 # Límite 500 caracteres por documento
+        
         context_parts = []
         for i, result in enumerate(results, 1):
             source = result['metadata'].get('source', 'unknown')
             doc_type = result['metadata'].get('type', 'unknown')
             score = result['score']
             # Limitar por contexto del modelo
-            content = result['content'][:2000]
+            content = result['content'][:1000]
 
             context_parts.append(f"""
 [Documento {i}] Fuente: {source} ({doc_type}) | Relevancia: {score:.3f}
@@ -253,7 +254,6 @@ class RAGDomainAgent(GenSIEAgent):
     """
     Agente RAG que filtra contexto por dominio (medical/legal)
     Detecta dominio por el nombre de la CARPETA (medical_* o legal_*)
-    Soporta documentos: .txt, .tsv, .xml, .json
     """
 
     def __init__(self):
@@ -296,22 +296,16 @@ class RAGDomainAgent(GenSIEAgent):
     def _extract_domain_from_task(self, task: Task) -> str:
         """
         Extrae el dominio del task
-        Busca en: task.metadata.domain
+        Busca en: task.metadata['domain']
         """
         # 1. Intentar en metadata (estructura del JSON de entrada)
         if hasattr(task, 'metadata') and task.metadata:
             domain = task.metadata['domain']
-            print("dominio...")
             return domain
             if isinstance(task.metadata, dict):
                 domain = task.metadata.get('domain', '').lower()
                 if domain in ['medical', 'legal']:
                     return domain
-            # elif hasattr(task.metadata, 'get'):
-            #     domain = task.metadata.get('domain', '').lower()
-            #     if domain in ['medical', 'legal']:
-            #         print("get")
-            #         return domain
 
         # 2. Intentar en task.id
         prompt = task.get_input_prompt().lower()
