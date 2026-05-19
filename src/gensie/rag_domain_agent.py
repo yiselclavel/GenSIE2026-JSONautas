@@ -61,140 +61,22 @@ class DomainVectorStore:
             return 'legal'
         return None
 
-    def _read_txt_file(self, file_path: Path) -> str:
-        """Lee archivo TXT"""
-        with open(file_path, 'r', encoding='utf-8') as f:
-            return f.read()
-
-    def _read_tsv_file(self, file_path: Path, max_rows: int = 50) -> str:
-        """
-        Lee archivo TSV (tab-separated values) y lo convierte a texto plano
-        """
-        content_lines = []
-        content_lines.append(f"TSV File: {file_path.name}")
-
+    def _read_file_as_plain_text(self, file_path: Path) -> str:
+        """Lee CUALQUIER archivo como texto plano """
         try:
             with open(file_path, 'r', encoding='utf-8') as f:
-                reader = csv.reader(f, delimiter='\t')
-                rows = list(reader)
-
-                if rows:
-                    # Mostrar headers si existen
-                    headers = rows[0]
-                    content_lines.append(f"Columns: {' | '.join(headers)}")
-                    content_lines.append("")
-
-                    # Mostrar primeras filas (limitado)
-                    for i, row in enumerate(rows[1:max_rows+1], 1):
-                        content_lines.append(f"Row {i}: {' | '.join(row)}")
-
-                    if len(rows) > max_rows + 1:
-                        content_lines.append(
-                            f"... y {len(rows) - max_rows - 1} filas más")
-
-                return "\n".join(content_lines)
+                return f.read()
+        except UnicodeDecodeError:
+            # Si falla UTF-8, intentar con latin-1
+            with open(file_path, 'r', encoding='latin-1') as f:
+                return f.read()
         except Exception as e:
-            return f"Error reading TSV file {file_path.name}: {str(e)}"
-
-
-    def _read_xml_file(self, file_path: Path, max_chars: int = 4000) -> str:
-        """
-        Lee archivo XML y extrae texto plano (elimina etiquetas)
-        """
-        content_lines = []
-        content_lines.append(f"XML File: {file_path.name}")
-
-        try:
-            tree = ET.parse(file_path)
-            root = tree.getroot()
-
-            # Extraer texto de todos los elementos
-            text_parts = []
-            for elem in root.iter():
-                if elem.text and elem.text.strip():
-                    text_parts.append(f"{elem.tag}: {elem.text.strip()}")
-                for attr, value in elem.attrib.items():
-                    text_parts.append(f"@{attr}: {value}")
-
-            full_text = "\n".join(text_parts)
-
-            # Limitar longitud
-            if len(full_text) > max_chars:
-                full_text = full_text[:max_chars] + "\n...[truncated]"
-
-            content_lines.append(full_text)
-            return "\n".join(content_lines)
-
-        except ET.ParseError as e:
-            return f"Error parsing XML file {file_path.name}: {str(e)}"
-        except Exception as e:
-            return f"Error reading XML file {file_path.name}: {str(e)}"
-
-
-    def _read_json_file(self, file_path: Path, max_chars: int = 4000) -> str:
-        """
-        Lee archivo JSON y lo convierte a texto plano legible
-        """
-        content_lines = []
-        content_lines.append(f"JSON File: {file_path.name}")
-
-        try:
-            with open(file_path, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-
-            # Función recursiva para aplanar JSON
-            def flatten_json(obj, prefix=""):
-                lines = []
-                if isinstance(obj, dict):
-                    for key, value in obj.items():
-                        new_prefix = f"{prefix}.{key}" if prefix else key
-                        lines.extend(flatten_json(value, new_prefix))
-                elif isinstance(obj, list):
-                    for i, item in enumerate(obj):
-                        new_prefix = f"{prefix}[{i}]" if prefix else f"[{i}]"
-                        lines.extend(flatten_json(item, new_prefix))
-                else:
-                    lines.append(f"{prefix}: {obj}")
-                return lines
-
-            flattened = flatten_json(data)
-            full_text = "\n".join(flattened[:100])  # Limitar a 100 líneas
-
-            if len(flattened) > 100:
-                full_text += f"\n... y {len(flattened) - 100} líneas más"
-
-            # Limitar por caracteres
-            if len(full_text) > max_chars:
-                full_text = full_text[:max_chars] + "\n...[truncated]"
-
-            content_lines.append(full_text)
-            return "\n".join(content_lines)
-
-        except json.JSONDecodeError as e:
-            return f"Error parsing JSON file {file_path.name}: {str(e)}"
-        except Exception as e:
-            return f"Error reading JSON file {file_path.name}: {str(e)}"
-
+            return f"Error reading file {file_path.name}: {str(e)}"
 
     def _read_document(self, file_path: Path) -> Optional[str]:
-        """
-        Lee documento según su extensión
-        """
-        ext = file_path.suffix.lower()
-
-        if ext == '.txt':
-            return self._read_txt_file(file_path)
-        elif ext == '.tsv':
-            return self._read_tsv_file(file_path)
-        elif ext == '.xml':
-            return self._read_xml_file(file_path)
-        elif ext == '.json':
-            return self._read_json_file(file_path)
-        else:
-            # Silencioso para extensiones no soportadas
-            return None
-
-
+        """Lee cualquier documento como texto plano sin importar la extensión"""
+        return self._read_file_as_plain_text(file_path)
+        
     def _load_all_documents(self):
         """
         Recorre data/vocab/ busca carpetas con prefijo medical_* o legal_*
@@ -225,11 +107,7 @@ class DomainVectorStore:
             for file_path in folder_path.rglob("*"):
                 if not file_path.is_file():
                     continue
-
-                # Verificar extensión soportada
-                if file_path.suffix.lower() not in ['.txt', '.tsv', '.xml', '.json']:
-                    continue
-
+                
                 # Leer contenido
                 content = self._read_document(file_path)
                 if content is None:
@@ -278,7 +156,6 @@ class DomainVectorStore:
             else:
                 print(f"⚠️ Dominio '{domain}': No se encontraron documentos")
 
-
     def reload_documents(self):
         """Recarga todos los documentos (útil si se añaden nuevos archivos)"""
         self.stores = {
@@ -286,7 +163,6 @@ class DomainVectorStore:
             'legal': {'documents': [], 'embeddings': [], 'metadata': []}
         }
         self._load_all_documents()
-
 
     def search(self, query: str, domain: str, top_k: int = 5, threshold: float = 0.25) -> List[Dict[str, Any]]:
         """
@@ -338,7 +214,6 @@ class DomainVectorStore:
                 })
         return results
 
-
     def format_context(self, query: str, domain: str, top_k: int = 3) -> str:
         """
         Formatea los resultados como contexto para el prompt
@@ -350,7 +225,7 @@ class DomainVectorStore:
 
         context_parts = []
         for i, result in enumerate(results, 1):
-            source = result['metadata'].get('source', 'desconocido')
+            source = result['metadata'].get('source', 'unknown')
             doc_type = result['metadata'].get('type', 'unknown')
             score = result['score']
             # Limitar por contexto del modelo
@@ -362,11 +237,9 @@ class DomainVectorStore:
 """)
         return "\n---\n".join(context_parts)
 
-
     def get_available_domains(self) -> List[str]:
         """Devuelve los dominios que tienen documentos cargados"""
         return [d for d in self.stores if self.stores[d]['documents']]
-
 
     def get_domain_stats(self) -> Dict[str, int]:
         """Devuelve estadísticas de documentos por dominio"""
@@ -412,7 +285,6 @@ class RAGDomainAgent(GenSIEAgent):
 
         logger.info("RAGDomainAgent inicializado correctamente")
 
-
     def _load_system_prompt(self) -> str:
         """Carga el system prompt desde archivo o usa default"""
         prompt_path = Path(__file__).parent / 'system_prompt_rag.md'
@@ -421,25 +293,26 @@ class RAGDomainAgent(GenSIEAgent):
                 return f.read()
         return ""
 
-
     def _extract_domain_from_task(self, task: Task) -> str:
         """
         Extrae el dominio del task
         Busca en: task.metadata.domain
         """
         # 1. Intentar en metadata (estructura del JSON de entrada)
-        if hasattr(task, 'metadata') and task.metadata:            
+        if hasattr(task, 'metadata') and task.metadata:
+            domain = task.metadata['domain']
+            print("dominio...")
+            return domain
             if isinstance(task.metadata, dict):
                 domain = task.metadata.get('domain', '').lower()
                 if domain in ['medical', 'legal']:
-                    print("dict")
                     return domain
-            elif hasattr(task.metadata, 'get'):
-                domain = task.metadata.get('domain', '').lower()
-                if domain in ['medical', 'legal']:
-                    print("get")
-                    return domain
-        
+            # elif hasattr(task.metadata, 'get'):
+            #     domain = task.metadata.get('domain', '').lower()
+            #     if domain in ['medical', 'legal']:
+            #         print("get")
+            #         return domain
+
         # 2. Intentar en task.id
         prompt = task.get_input_prompt().lower()
         if 'medical' in task.id:
@@ -453,7 +326,6 @@ class RAGDomainAgent(GenSIEAgent):
         # 3. Fallback
         print("⚠️ Dominio no especificado, usando 'general' por defecto")
         return 'general'
-    
 
     def build_prompt(self, user_prompt: str, domain: str) -> str:
         """
@@ -485,21 +357,20 @@ class RAGDomainAgent(GenSIEAgent):
 """
         return full_prompt
 
-
     def run(self, task: Task, model: str) -> Dict[str, Any]:
         """
         Ejecuta la extracción con RAG filtrado por dominio
         """
         print("RAG Domain Agent iniciado...")
-           
+
         # Extraer dominio del task
         domain = self._extract_domain_from_task(task)
         task_id = getattr(task, 'id', 'unknown')
         print(f"🔍 [{domain.upper()}] Procesando tarea: {task_id}")
-        
+
         user_prompt = task.get_input_prompt()
         enhanced_prompt = self.build_prompt(user_prompt, domain)
-        print(user_prompt)
+        # print(user_prompt)
         print(enhanced_prompt)
 
         # Serialización limpia del esquema JSON
