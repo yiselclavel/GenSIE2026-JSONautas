@@ -221,16 +221,14 @@ class DomainVectorStore:
 
         if not results:
             return f"⚠️ No se encontraron documentos relevantes en la base de conocimiento del dominio '{domain}'."
-
-        MAX_CHARS_PER_DOC = 500 # Límite 500 caracteres por documento
-        
+               
         context_parts = []
         for i, result in enumerate(results, 1):
             source = result['metadata'].get('source', 'unknown')
             doc_type = result['metadata'].get('type', 'unknown')
             score = result['score']
-            # Limitar por contexto del modelo
-            content = result['content'][:1000]
+            # Limitar caracteres por documento
+            content = result['content'][:500]
 
             context_parts.append(f"""
 [Documento {i}] Fuente: {source} ({doc_type}) | Relevancia: {score:.3f}
