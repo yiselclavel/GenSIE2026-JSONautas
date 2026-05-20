@@ -3,19 +3,17 @@ from typing import List, Dict, Any, Optional
 from fastembed import TextEmbedding
 from dotenv import load_dotenv
 from gensie.task import Task
-from gensie.agent import GenSIEAgent, Participant, ParticipantInfo, PipelineInfo
+from gensie.agent import GenSIEAgent
 from openai import OpenAI
 from sklearn.metrics.pairwise import cosine_similarity
-from scipy import spatial
+# from scipy import spatial
 import numpy as np
-from typing import List, Tuple, Dict, Any, Optional
 import json
+import xml.etree.ElementTree as ET
 import os
 import logging
-import sys
-import csv
-import xml.etree.ElementTree as ET
 from pathlib import Path
+import re
 print(" rag_domain_agent.py se está ejecutando", flush=True)
 
 
@@ -37,6 +35,8 @@ class DomainVectorStore:
     def __init__(self, base_path: str = "data/vocab", model_name: str = "BAAI/bge-small-en-v1.5"):
         self.base_path = Path(base_path)
         self.model = TextEmbedding(model_name=model_name)
+        self.processed_path = self.base_path / "_processed_txt"  # Carpeta para TXT procesados
+        self.processed_path.mkdir(exist_ok=True)
 
         # Diccionario de stores por dominio
         self.stores: Dict[str, Dict] = {
@@ -46,6 +46,26 @@ class DomainVectorStore:
 
         # Cargar todos los documentos organizados por carpeta
         self._load_all_documents()
+        
+    def _clean_text(self, text: str) -> str:
+        """Limpia el texto: elimina espacios redundantes, normaliza whitespace"""
+        if not text:
+            return ""        
+        # Eliminar espacios múltiples y saltos de línea excesivos
+        text = re.sub(r'\s+', ' ', text)        
+        # Eliminar espacios al inicio y final
+        text = text.strip()        
+        return text
+
+    def _is_empty_value(self, value: Any) -> bool:
+        """Verifica si un valor es nulo o vacío"""
+        if value is None:
+            return True
+        if isinstance(value, str) and not value.strip():
+            return True
+        if isinstance(value, (list, dict)) and not value:
+            return True
+        return False
 
     def _extract_domain_from_folder(self, folder_path: Path) -> Optional[str]:
         """
@@ -59,6 +79,141 @@ class DomainVectorStore:
         elif folder_name.startswith('legal_'):
             return 'legal'
         return None
+    
+    def _extract_text_from_json(self, data: Any, depth: int = 0, max_depth: int = 10) -> str:
+        """Extrae texto de JSON, eliminando nulls, vacíos y limpiando espacios"""
+        if depth > max_depth:
+            return ""
+        
+        if isinstance(data, dict):
+            text_parts = []
+            for key, value in data.items():
+                if self._is_empty_value(value):
+                    continue
+                extracted = self._extract_text_from_json(value, depth + 1, max_depth)
+                if extracted and extracted.strip():
+                    text_parts.append(extracted)
+            return " ".join(text_parts)
+        
+        elif isinstance(data, list):
+            text_parts = []
+            for item in data:
+                if self._is_empty_value(item):
+                    continue
+                extracted = self._extract_text_from_json(item, depth + 1, max_depth)
+                if extracted and extracted.strip():
+                    text_parts.append(extracted)
+            return " ".join(text_parts)
+        
+        else:
+            text = str(data).strip() if data else ""
+            return self._clean_text(text) if text else ""
+
+    def _extract_text_from_xml(self, element: ET.Element) -> str:
+        """Extrae texto de XML, eliminando etiquetas vacías y limpiando espacios"""
+        text_parts = []
+        
+        # Texto del elemento actual (si no está vacío)
+        if element.text and element.text.strip():
+            cleaned = self._clean_text(element.text)
+            if cleaned:
+                text_parts.append(cleaned)
+        
+        # Procesar hijos recursivamente (solo si tienen contenido)
+        for child in element:
+            child_text = self._extract_text_from_xml(child)
+            if child_text and child_text.strip():
+                text_parts.append(child_text)
+        
+        # Texto después del elemento
+        if element.tail and element.tail.strip():
+            cleaned = self._clean_text(element.tail)
+            if cleaned:
+                text_parts.append(cleaned)
+        
+        return " ".join(text_parts)
+
+    def _parse_json_to_txt(self, json_path: Path, txt_path: Path) -> Optional[str]:
+        """Parsea JSON, limpia contenido nulo/vacío y guarda como TXT"""
+        try:
+            with open(json_path, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            
+            extracted_text = self._extract_text_from_json(data)
+            
+            if not extracted_text or not extracted_text.strip():
+                print(f"⚠️ JSON vacío después de limpiar: {json_path.name}")
+                return None
+            
+            # Limpieza final
+            cleaned_text = self._clean_text(extracted_text)
+            
+            with open(txt_path, 'w', encoding='utf-8') as f:
+                f.write(cleaned_text)
+            
+            return cleaned_text
+            
+        except Exception as e:
+            print(f"❌ Error parseando JSON {json_path.name}: {e}")
+            return None
+
+    def _parse_xml_to_txt(self, xml_path: Path, txt_path: Path) -> Optional[str]:
+        """Parsea XML, elimina etiquetas vacías, limpia espacios y guarda como TXT"""
+        try:
+            tree = ET.parse(xml_path)
+            root = tree.getroot()
+            
+            extracted_text = self._extract_text_from_xml(root)
+            
+            if not extracted_text or not extracted_text.strip():
+                print(f"⚠️ XML vacío después de limpiar: {xml_path.name}")
+                return None
+            
+            # Limpieza final
+            cleaned_text = self._clean_text(extracted_text)
+            
+            with open(txt_path, 'w', encoding='utf-8') as f:
+                f.write(cleaned_text)
+            
+            return cleaned_text
+            
+        except Exception as e:
+            print(f"❌ Error parseando XML {xml_path.name}: {e}")
+            return None
+        
+    def _process_file_to_txt(self, file_path: Path) -> Optional[str]:
+        """Convierte cualquier archivo a TXT limpio (sin espacios redundantes, sin vacíos)"""
+        txt_filename = file_path.stem + ".txt"
+        txt_path = self.processed_path / txt_filename
+        
+        # Si ya existe el TXT procesado, leerlo directamente
+        if txt_path.exists():
+            with open(txt_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+                return content if content.strip() else None
+        
+        ext = file_path.suffix.lower()
+        content = None
+        
+        if ext == '.json':
+            content = self._parse_json_to_txt(file_path, txt_path)
+        elif ext == '.xml':
+            content = self._parse_xml_to_txt(file_path, txt_path)
+        elif ext == '.txt':
+            # TXT se limpia y guarda
+            with open(file_path, 'r', encoding='utf-8') as f:
+                raw_content = f.read()
+            if raw_content and raw_content.strip():
+                content = self._clean_text(raw_content)
+                if content:
+                    with open(txt_path, 'w', encoding='utf-8') as f:
+                        f.write(content)
+            else:
+                return None
+        else:
+            return None
+        
+        return content if content and content.strip() else None
 
     def _read_file_as_plain_text(self, file_path: Path) -> str:
         """Lee CUALQUIER archivo como texto plano """
@@ -72,14 +227,14 @@ class DomainVectorStore:
         except Exception as e:
             return f"Error reading file {file_path.name}: {str(e)}"
 
-    def _read_document(self, file_path: Path) -> Optional[str]:
-        """Lee cualquier documento como texto plano sin importar la extensión"""
-        return self._read_file_as_plain_text(file_path)
+    # def _read_document(self, file_path: Path) -> Optional[str]:
+    #     """Lee cualquier documento como texto plano sin importar la extensión"""
+    #     return self._read_file_as_plain_text(file_path)
         
     def _load_all_documents(self):
         """
         Recorre data/vocab/ busca carpetas con prefijo medical_* o legal_*
-        y carga todos los archivos .txt, .tsv, .xml, .json dentro de ellas
+        y carga todos los archivos dentro de ellas
         """
         if not self.base_path.exists():
             print(f"⚠️ Directorio base no encontrado: {self.base_path}")
@@ -107,10 +262,14 @@ class DomainVectorStore:
                 if not file_path.is_file():
                     continue
                 
-                # Leer contenido
-                content = self._read_document(file_path)
+                # Procesar archivo a TXT limpio
+                content = self._process_file_to_txt(file_path)
                 if content is None:
                     continue
+                # Leer contenido
+                # content = self._read_document(file_path)
+                # if content is None:
+                #     continue
 
                 # Obtener ruta relativa desde la carpeta base
                 rel_path = file_path.relative_to(folder_path)
@@ -118,7 +277,7 @@ class DomainVectorStore:
                 documents_by_domain[domain].append({
                     'content': content,
                     'metadata': {
-                        'source': str(folder_path.name / rel_path) if isinstance(rel_path, Path) else f"{folder_path.name}/{rel_path}",
+                        'source': str(rel_path),
                         'folder': folder_path.name,
                         'filename': file_path.name,
                         'domain': domain,
@@ -147,11 +306,11 @@ class DomainVectorStore:
 
             if docs:
                 print(f"✅ Dominio '{domain}': {len(docs)} documentos cargados")
-                for doc in docs[:3]:  # Mostrar primeros 3
-                    print(
-                        f"   📄 {doc['metadata']['source']} ({doc['metadata']['type']}, {doc['metadata']['size_chars']} chars)")
-                if len(docs) > 3:
-                    print(f"   ... y {len(docs) - 3} documentos más")
+                # for doc in docs[:3]:  # Mostrar primeros 3
+                #     print(
+                #         f"   📄 {doc['metadata']['source']} ({doc['metadata']['type']}, {doc['metadata']['size_chars']} chars)")
+                # if len(docs) > 3:
+                #     print(f"   ... y {len(docs) - 3} documentos más")
             else:
                 print(f"⚠️ Dominio '{domain}': No se encontraron documentos")
 
