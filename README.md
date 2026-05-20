@@ -90,39 +90,28 @@ Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experim
 | grammar_cd | llama3.2:1b    | 0.3340273764350468 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         |            | 0.1     |
 | grammar_cd_english | llama3.2:1b    | 0.0      | CPU:i5-10 RAM:16GB      | 120     | Ollama     | Q8_0         | 2026-04-29 | 0.1     |
 | grammar_cd | llama3.2:1b    | 0.5076920854750769 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-09 10:32:23 | 0.2   |
-| rag        | llama3.2:1b    | 0.4177550363875147 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 21:21:04 |
-| rag        | llama-3.2-1b-instruct | 0.5723063828482695 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-15 11:54:56 |
+| rag        | llama3.2:1b    | 0.4177550363875147 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 21:21:04 | 0.0 |
+| rag        | llama-3.2-1b-instruct | 0.5723063828482695 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-15 11:54:56 | 0.0 |
 | prompt_eng_gcd  | llama 3.2 1b   | 0.4229  | CPU:i5-10 RAM:16GB    | 60      | Ollama   | Q8_0         | 2026-05-15 14:31:56 | 0.0     |
-| rag_domain | llama-3.2-1b-instruct | 0.5358355913041172 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-19 19:52:52 |
-| rag_domain | llama-3.2-3b-instruct | 0.008895225759687634 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-19 23:12:50 |
+| rag_domain | llama-3.2-1b-instruct | 0.5358355913041172 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-19 19:52:52 | 0.0 |
+| rag_domain | llama-3.2-3b-instruct | 0.008895225759687634 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-19 23:12:50 | 0.0 |
 
-## Generation Parameters
+## Parameters
 
-The pipelines supports two optional generation parameters configurable via your `.env` file:
+The pipelines supports optional generation parameters configurable via your `.env` file:
 
 | Variable | Default | Description |
 |---|---|---|
-| `GENERATION_TEMPERATURE` | `0.1` | Controls creativity vs. determinism of the model output |
-| `GENERATION_MAX_TOKENS` | `2048` | Maximum tokens the model may generate per call |
+| `TEMPERATURE` | `0.0` | Controls creativity vs. determinism of the model output |
 
 > **What happens if you omit a variable?**
-> Both parameters have hardcoded fallback defaults in the agent's `__init__`:
+> The parameters have hardcoded fallback defaults in the agent's `__init__`:
 > ```python
-> self.temperature = float(os.getenv("GENERATION_TEMPERATURE", "0.1"))
-> self.max_tokens  = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
-> ```
-> If `GENERATION_TEMPERATURE` is not set → the agent uses `0.1`.  
-> If `GENERATION_MAX_TOKENS` is not set → the agent uses `2048`.  
-> If **both** are missing → both defaults apply. The pipeline **never crashes** due to missing generation parameters.
+> self.temperature = float(os.getenv("TEMPERATURE", "0.1"))
+> ...
 
-### Recommended values per model
-
-| Model | Provider | `GENERATION_TEMPERATURE` | `GENERATION_MAX_TOKENS` |
-|---|---|---|---|
-| Llama 3.2 1B | Ollama / LM Studio | `0.1` | `2048` |
-| Llama 3.2 3B | Ollama / LM Studio | `0.1` | `2048` |
-| Salamandra 7B | Ollama / LM Studio / vLLM | `0.1` | `2048` |
-| Qwen 3 14B | Ollama / HuggingFace / vLLM | `0.1` | `4096` |
+If `TEMPERATURE` is not set → the agent uses `0.0`.  
+The pipeline **never crashes** due to missing generation parameters.
 
 ### Temperature guide
 

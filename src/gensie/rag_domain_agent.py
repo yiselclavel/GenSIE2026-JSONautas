@@ -363,7 +363,7 @@ class RAGDomainAgent(GenSIEAgent):
         user_prompt = task.get_input_prompt()
         enhanced_prompt = self.build_prompt(user_prompt, domain)
         # print(user_prompt)
-        print(enhanced_prompt)
+        # print(enhanced_prompt)
 
         # Serialización limpia del esquema JSON
         schema_str = json.dumps(
