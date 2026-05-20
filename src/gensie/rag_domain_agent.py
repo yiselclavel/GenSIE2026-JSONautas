@@ -327,7 +327,7 @@ class RAGDomainAgent(GenSIEAgent):
         context = self.vector_store.format_context(
             query=user_prompt,
             domain=domain,
-            top_k=5
+            top_k=3
         )
         # 2. Construir prompt
         if "No se encontraron documentos" not in context:
