@@ -48,14 +48,27 @@ class DomainVectorStore:
         self._load_all_documents()
         
     def _clean_text(self, text: str) -> str:
-        """Limpia el texto: elimina espacios redundantes, normaliza whitespace"""
+        """
+        Limpia el texto: elimina espacios redundantes pero MANTIENE los saltos de línea.
+        Convierte múltiples espacios en uno solo, pero preserva la estructura de filas.
+        """
         if not text:
-            return ""        
-        # Eliminar espacios múltiples y saltos de línea excesivos
-        text = re.sub(r'\s+', ' ', text)        
-        # Eliminar espacios al inicio y final
-        text = text.strip()        
-        return text
+            return ""
+        
+        lines = text.split('\n')
+        cleaned_lines = []
+        
+        for line in lines:
+            # Eliminar espacios múltiples dentro de la línea
+            cleaned_line = re.sub(r'[ \t]+', ' ', line)
+            # Eliminar espacios al inicio y final de la línea
+            cleaned_line = cleaned_line.strip()
+            # Solo añadir líneas no vacías
+            if cleaned_line:
+                cleaned_lines.append(cleaned_line)
+        
+        # Unir con saltos de línea originales
+        return '\n'.join(cleaned_lines)        
 
     def _is_empty_value(self, value: Any) -> bool:
         """Verifica si un valor es nulo o vacío"""
@@ -109,29 +122,37 @@ class DomainVectorStore:
             text = str(data).strip() if data else ""
             return self._clean_text(text) if text else ""
 
-    def _extract_text_from_xml(self, element: ET.Element) -> str:
-        """Extrae texto de XML, eliminando etiquetas vacías y limpiando espacios"""
-        text_parts = []
+    def _read_xml_file(self, file_path: Path, max_chars: int = 4000) -> str:
+        """Lee archivo XML, tolerando errores de formato"""
+        content_lines = []
+        content_lines.append(f"XML File: {file_path.name}")
         
-        # Texto del elemento actual (si no está vacío)
-        if element.text and element.text.strip():
-            cleaned = self._clean_text(element.text)
-            if cleaned:
-                text_parts.append(cleaned)
-        
-        # Procesar hijos recursivamente (solo si tienen contenido)
-        for child in element:
-            child_text = self._extract_text_from_xml(child)
-            if child_text and child_text.strip():
-                text_parts.append(child_text)
-        
-        # Texto después del elemento
-        if element.tail and element.tail.strip():
-            cleaned = self._clean_text(element.tail)
-            if cleaned:
-                text_parts.append(cleaned)
-        
-        return " ".join(text_parts)
+        # Intentar primero con parser tolerante de lxml
+        try:
+            from lxml import etree
+            # Usar parser que recupera errores
+            parser = etree.XMLParser(recover=True)
+            tree = etree.parse(file_path, parser=parser)
+            root = tree.getroot()
+            
+            text_parts = []
+            for elem in root.iter():
+                if elem.text and elem.text.strip():
+                    text_parts.append(f"{elem.tag}: {elem.text.strip()}")
+                for attr, value in elem.attrib.items():
+                    text_parts.append(f"@{attr}: {value}")
+            
+            full_text = "\n".join(text_parts)
+            if len(full_text) > max_chars:
+                full_text = full_text[:max_chars] + "\n...[truncated]"
+            content_lines.append(full_text)
+            return "\n".join(content_lines)
+            
+        except ImportError:
+            # Si lxml no está instalado, continuar con método alternativo
+            pass
+        except Exception as e:
+            print(f"⚠️ Error con parser lxml para {file_path.name}: {e}")
 
     def _parse_json_to_txt(self, json_path: Path, txt_path: Path) -> Optional[str]:
         """Parsea JSON, limpia contenido nulo/vacío y guarda como TXT"""
@@ -226,11 +247,7 @@ class DomainVectorStore:
                 return f.read()
         except Exception as e:
             return f"Error reading file {file_path.name}: {str(e)}"
-
-    # def _read_document(self, file_path: Path) -> Optional[str]:
-    #     """Lee cualquier documento como texto plano sin importar la extensión"""
-    #     return self._read_file_as_plain_text(file_path)
-        
+      
     def _load_all_documents(self):
         """
         Recorre data/vocab/ busca carpetas con prefijo medical_* o legal_*
@@ -267,7 +284,7 @@ class DomainVectorStore:
                 if content is None:
                     continue
                 # Leer contenido
-                # content = self._read_document(file_path)
+                # content = self._read_file_as_plain_text(file_path)
                 # if content is None:
                 #     continue
 
