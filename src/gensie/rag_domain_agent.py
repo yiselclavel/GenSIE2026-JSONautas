@@ -92,9 +92,9 @@ class DomainVectorStore:
         elif folder_name.startswith('legal_'):
             return 'legal'
         return None
-    
+        
     def _extract_text_from_json(self, data: Any, depth: int = 0, max_depth: int = 10) -> str:
-        """Extrae texto de JSON, eliminando nulls, vacíos y limpiando espacios"""
+        """Extrae texto de JSON, eliminando nulls, vacíos y manteniendo estructura"""
         if depth > max_depth:
             return ""
         
@@ -106,7 +106,7 @@ class DomainVectorStore:
                 extracted = self._extract_text_from_json(value, depth + 1, max_depth)
                 if extracted and extracted.strip():
                     text_parts.append(extracted)
-            return " ".join(text_parts)
+            return "\n".join(text_parts)  # ← CAMBIADO: usar saltos de línea
         
         elif isinstance(data, list):
             text_parts = []
@@ -116,43 +116,41 @@ class DomainVectorStore:
                 extracted = self._extract_text_from_json(item, depth + 1, max_depth)
                 if extracted and extracted.strip():
                     text_parts.append(extracted)
-            return " ".join(text_parts)
+            return "\n".join(text_parts)  # ← CAMBIADO: usar saltos de línea
         
         else:
             text = str(data).strip() if data else ""
             return self._clean_text(text) if text else ""
 
     def _read_xml_file(self, file_path: Path, max_chars: int = 4000) -> str:
-        """Lee archivo XML, tolerando errores de formato"""
+        """Lee archivo XML como texto y extraer contenido entre etiquetas"""
         content_lines = []
         content_lines.append(f"XML File: {file_path.name}")
         
-        # Intentar primero con parser tolerante de lxml
         try:
-            from lxml import etree
-            # Usar parser que recupera errores
-            parser = etree.XMLParser(recover=True)
-            tree = etree.parse(file_path, parser=parser)
-            root = tree.getroot()
+            with open(file_path, 'r', encoding='utf-8') as f:
+                raw_content = f.read()
             
-            text_parts = []
-            for elem in root.iter():
-                if elem.text and elem.text.strip():
-                    text_parts.append(f"{elem.tag}: {elem.text.strip()}")
-                for attr, value in elem.attrib.items():
-                    text_parts.append(f"@{attr}: {value}")
+            # Extraer texto entre etiquetas (simple pero efectivo)
+            import re
+            # Eliminar declaraciones XML
+            raw_content = re.sub(r'<\?xml[^?]*\?>', '', raw_content)
+            # Reemplazar etiquetas mal formadas "tag "id=valor" → tag id="valor"
+            raw_content = re.sub(r'<(\w+)\s+"([^"]+)"', r'<\1 \2', raw_content)
+            # Extraer texto entre etiquetas
+            text_parts = re.findall(r'>([^<]+)<', raw_content)
+            # Limpiar y filtrar texto vacío
+            text_parts = [t.strip() for t in text_parts if t.strip()]
             
-            full_text = "\n".join(text_parts)
+            full_text = "\n".join(text_parts[:200])  # Limitar líneas
             if len(full_text) > max_chars:
                 full_text = full_text[:max_chars] + "\n...[truncated]"
+            
             content_lines.append(full_text)
             return "\n".join(content_lines)
             
-        except ImportError:
-            # Si lxml no está instalado, continuar con método alternativo
-            pass
         except Exception as e:
-            print(f"⚠️ Error con parser lxml para {file_path.name}: {e}")
+            return f"Error reading XML file {file_path.name}: {str(e)}"
 
     def _parse_json_to_txt(self, json_path: Path, txt_path: Path) -> Optional[str]:
         """Parsea JSON, limpia contenido nulo/vacío y guarda como TXT"""
