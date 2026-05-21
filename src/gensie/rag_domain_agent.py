@@ -35,7 +35,8 @@ class DomainVectorStore:
     def __init__(self, base_path: str = "data/vocab", model_name: str = "BAAI/bge-small-en-v1.5"):
         self.base_path = Path(base_path)
         self.model = TextEmbedding(model_name=model_name)
-        self.processed_path = self.base_path / "_processed_txt"  # Carpeta para TXT procesados
+        self.processed_path = self.base_path / \
+            "_processed_txt"  # Carpeta para TXT procesados
         self.processed_path.mkdir(exist_ok=True)
 
         # Diccionario de stores por dominio
@@ -46,7 +47,7 @@ class DomainVectorStore:
 
         # Cargar todos los documentos organizados por carpeta
         self._load_all_documents()
-        
+
     def _clean_text(self, text: str) -> str:
         """
         Limpia el texto: elimina espacios redundantes pero MANTIENE los saltos de línea.
@@ -54,10 +55,10 @@ class DomainVectorStore:
         """
         if not text:
             return ""
-        
+
         lines = text.split('\n')
         cleaned_lines = []
-        
+
         for line in lines:
             # Eliminar espacios múltiples dentro de la línea
             cleaned_line = re.sub(r'[ \t]+', ' ', line)
@@ -66,9 +67,9 @@ class DomainVectorStore:
             # Solo añadir líneas no vacías
             if cleaned_line:
                 cleaned_lines.append(cleaned_line)
-        
+
         # Unir con saltos de línea originales
-        return '\n'.join(cleaned_lines)        
+        return '\n'.join(cleaned_lines)
 
     def _is_empty_value(self, value: Any) -> bool:
         """Verifica si un valor es nulo o vacío"""
@@ -92,128 +93,199 @@ class DomainVectorStore:
         elif folder_name.startswith('legal_'):
             return 'legal'
         return None
-        
+
     def _extract_text_from_json(self, data: Any, depth: int = 0, max_depth: int = 10) -> str:
         """Extrae texto de JSON, eliminando nulls, vacíos y manteniendo estructura"""
         if depth > max_depth:
             return ""
-        
+
         if isinstance(data, dict):
             text_parts = []
             for key, value in data.items():
                 if self._is_empty_value(value):
                     continue
-                extracted = self._extract_text_from_json(value, depth + 1, max_depth)
+                extracted = self._extract_text_from_json(
+                    value, depth + 1, max_depth)
                 if extracted and extracted.strip():
                     text_parts.append(extracted)
             return "\n".join(text_parts)  # ← CAMBIADO: usar saltos de línea
-        
+
         elif isinstance(data, list):
             text_parts = []
             for item in data:
                 if self._is_empty_value(item):
                     continue
-                extracted = self._extract_text_from_json(item, depth + 1, max_depth)
+                extracted = self._extract_text_from_json(
+                    item, depth + 1, max_depth)
                 if extracted and extracted.strip():
                     text_parts.append(extracted)
             return "\n".join(text_parts)  # ← CAMBIADO: usar saltos de línea
-        
+
         else:
             text = str(data).strip() if data else ""
             return self._clean_text(text) if text else ""
 
-    def _read_xml_file(self, file_path: Path, max_chars: int = 4000) -> str:
-        """Lee archivo XML como texto y extraer contenido entre etiquetas"""
-        content_lines = []
-        content_lines.append(f"XML File: {file_path.name}")
-        
-        try:
-            with open(file_path, 'r', encoding='utf-8') as f:
-                raw_content = f.read()
-            
-            # Extraer texto entre etiquetas (simple pero efectivo)
-            import re
-            # Eliminar declaraciones XML
-            raw_content = re.sub(r'<\?xml[^?]*\?>', '', raw_content)
-            # Reemplazar etiquetas mal formadas "tag "id=valor" → tag id="valor"
-            raw_content = re.sub(r'<(\w+)\s+"([^"]+)"', r'<\1 \2', raw_content)
-            # Extraer texto entre etiquetas
-            text_parts = re.findall(r'>([^<]+)<', raw_content)
-            # Limpiar y filtrar texto vacío
-            text_parts = [t.strip() for t in text_parts if t.strip()]
-            
-            full_text = "\n".join(text_parts[:200])  # Limitar líneas
-            if len(full_text) > max_chars:
-                full_text = full_text[:max_chars] + "\n...[truncated]"
-            
-            content_lines.append(full_text)
-            return "\n".join(content_lines)
-            
-        except Exception as e:
-            return f"Error reading XML file {file_path.name}: {str(e)}"
+    def _extract_text_from_xml(self, element) -> str:
+        """Extrae TODO el texto de un elemento XML y sus hijos"""
+        text_parts = []
+
+        if element.text and element.text.strip():
+            text_parts.append(element.text.strip())
+
+        for child in element:
+            child_text = self._extract_all_text_from_element(child)
+            if child_text:
+                text_parts.append(child_text)
+
+        if element.tail and element.tail.strip():
+            text_parts.append(element.tail.strip())
+
+        return "\n".join(text_parts)
+    # def _read_xml_file(self, file_path: Path, max_chars: int = 4000) -> str:
+    #     """Lee archivo XML como texto y extraer contenido entre etiquetas"""
+    #     content_lines = []
+    #     content_lines.append(f"XML File: {file_path.name}")
+
+    #     try:
+    #         with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+    #             raw_content = f.read()
+    #     except UnicodeDecodeError:
+    #         # Si falla UTF-8, intentar con latin-1
+    #         with open(file_path, 'r', encoding='latin-1') as f:
+    #             raw_content = f.read()
+
+    #         # Extraer texto entre etiquetas (simple pero efectivo)
+    #         import re
+    #         # Eliminar declaraciones XML
+    #         raw_content = re.sub(r'<\?xml[^?]*\?>', '', raw_content)
+    #         # Reemplazar etiquetas mal formadas "tag "id=valor" → tag id="valor"
+    #         raw_content = re.sub(r'<(\w+)\s+"([^"]+)"', r'<\1 \2', raw_content)
+    #         # Extraer texto entre etiquetas
+    #         text_parts = re.findall(r'>([^<]+)<', raw_content)
+    #         # Limpiar y filtrar texto vacío
+    #         text_parts = [t.strip() for t in text_parts if t.strip()]
+
+    #         full_text = "\n".join(text_parts[:200])  # Limitar líneas
+    #         if len(full_text) > max_chars:
+    #             full_text = full_text[:max_chars] + "\n...[truncated]"
+
+    #         content_lines.append(full_text)
+    #         return "\n".join(content_lines)
+
+    #     except Exception as e:
+    #         return f"Error reading XML file {file_path.name}: {str(e)}"
 
     def _parse_json_to_txt(self, json_path: Path, txt_path: Path) -> Optional[str]:
         """Parsea JSON, limpia contenido nulo/vacío y guarda como TXT"""
         try:
             with open(json_path, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-            
+
             extracted_text = self._extract_text_from_json(data)
-            
+
             if not extracted_text or not extracted_text.strip():
                 print(f"⚠️ JSON vacío después de limpiar: {json_path.name}")
                 return None
-            
+
             # Limpieza final
             cleaned_text = self._clean_text(extracted_text)
-            
+
             with open(txt_path, 'w', encoding='utf-8') as f:
                 f.write(cleaned_text)
-            
+
             return cleaned_text
-            
+
         except Exception as e:
             print(f"❌ Error parseando JSON {json_path.name}: {e}")
             return None
 
     def _parse_xml_to_txt(self, xml_path: Path, txt_path: Path) -> Optional[str]:
-        """Parsea XML, elimina etiquetas vacías, limpia espacios y guarda como TXT"""
+        """Parsea XML, extrae todo el texto, elimina etiquetas y atributos mal formados"""
         try:
-            tree = ET.parse(xml_path)
-            root = tree.getroot()
+            # Intentar leer con diferentes codificaciones
+            raw_content = None
+            encodings = ['utf-8', 'latin-1', 'iso-8859-1', 'windows-1252', 'cp1252']
             
-            extracted_text = self._extract_text_from_xml(root)
+            for encoding in encodings:
+                try:
+                    with open(xml_path, 'r', encoding=encoding) as f:
+                        raw_content = f.read()
+                    print(f"✅ Archivo {xml_path.name} leído con codificación: {encoding}")
+                    break
+                except UnicodeDecodeError:
+                    continue
             
+            if raw_content is None:
+                # Último intento: ignorar errores
+                with open(xml_path, 'r', encoding='utf-8', errors='ignore') as f:
+                    raw_content = f.read()
+                print(f"⚠️ Archivo {xml_path.name} leído con utf-8 ignorando errores")
+
+            # PASO 1: Limpiar etiquetas mal formadas como <tag "id=c0">
+            # Convertir <tag "id=c0"> a <tag id="c0">
+            raw_content = re.sub(r'<(\w+)\s+"([^"]+)"', r'<\1 \2', raw_content)
+
+            # PASO 2: Limpiar etiquetas de cierre mal formadas como </tag "id=c0">
+            raw_content = re.sub(r'</(\w+)\s+"[^"]+"', r'</\1', raw_content)
+
+            # PASO 3: Eliminar etiquetas auto-cierre mal formadas <tag "id=c0"/
+            raw_content = re.sub(r'<(\w+)\s+"[^"]+"/', r'<\1', raw_content)
+
+            # PASO 4: Eliminar cualquier atributo que haya quedado suelto
+            # Ejemplo: eliminar "id=c0" que no está dentro de etiquetas
+            raw_content = re.sub(r'"id=c\d+"', '', raw_content)
+
+            # PASO 5: Eliminar declaraciones XML
+            raw_content = re.sub(r'<\?xml[^?]*\?>', '', raw_content)
+
+            # PASO 6: Eliminar TODAS las etiquetas XML, conservando el texto entre ellas
+            # Reemplazar etiquetas por espacio para no pegar palabras
+            extracted_text = re.sub(r'<[^>]+>', ' ', raw_content)
+
+            # PASO 7: Limpiar espacios múltiples (pero mantener saltos de línea)
+            lines = extracted_text.split('\n')
+            cleaned_lines = []
+            for line in lines:
+                # Eliminar espacios múltiples dentro de la línea
+                cleaned_line = re.sub(r'[ \t]+', ' ', line)
+                # Eliminar espacios al inicio y final
+                cleaned_line = cleaned_line.strip()
+                # Eliminar líneas que solo contienen números de id sueltos
+                if cleaned_line and not re.match(r'^"?id=c\d+"?$', cleaned_line):
+                    cleaned_lines.append(cleaned_line)
+
+            extracted_text = '\n'.join(cleaned_lines)
+
             if not extracted_text or not extracted_text.strip():
                 print(f"⚠️ XML vacío después de limpiar: {xml_path.name}")
                 return None
-            
+
             # Limpieza final
             cleaned_text = self._clean_text(extracted_text)
-            
+
             with open(txt_path, 'w', encoding='utf-8') as f:
                 f.write(cleaned_text)
-            
+
             return cleaned_text
-            
+
         except Exception as e:
             print(f"❌ Error parseando XML {xml_path.name}: {e}")
             return None
-        
+
     def _process_file_to_txt(self, file_path: Path) -> Optional[str]:
         """Convierte cualquier archivo a TXT limpio (sin espacios redundantes, sin vacíos)"""
         txt_filename = file_path.stem + ".txt"
         txt_path = self.processed_path / txt_filename
-        
+
         # Si ya existe el TXT procesado, leerlo directamente
         if txt_path.exists():
             with open(txt_path, 'r', encoding='utf-8') as f:
                 content = f.read()
                 return content if content.strip() else None
-        
+
         ext = file_path.suffix.lower()
         content = None
-        
+
         if ext == '.json':
             content = self._parse_json_to_txt(file_path, txt_path)
         elif ext == '.xml':
@@ -231,7 +303,7 @@ class DomainVectorStore:
                 return None
         else:
             return None
-        
+
         return content if content and content.strip() else None
 
     def _read_file_as_plain_text(self, file_path: Path) -> str:
@@ -245,7 +317,7 @@ class DomainVectorStore:
                 return f.read()
         except Exception as e:
             return f"Error reading file {file_path.name}: {str(e)}"
-      
+
     def _load_all_documents(self):
         """
         Recorre data/vocab/ busca carpetas con prefijo medical_* o legal_*
@@ -276,7 +348,7 @@ class DomainVectorStore:
             for file_path in folder_path.rglob("*"):
                 if not file_path.is_file():
                     continue
-                
+
                 # Procesar archivo a TXT limpio
                 content = self._process_file_to_txt(file_path)
                 if content is None:
@@ -395,7 +467,7 @@ class DomainVectorStore:
 
         if not results:
             return f"⚠️ No se encontraron documentos relevantes en la base de conocimiento del dominio '{domain}'."
-               
+
         context_parts = []
         for i, result in enumerate(results, 1):
             source = result['metadata'].get('source', 'unknown')
