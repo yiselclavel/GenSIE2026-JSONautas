@@ -218,3 +218,6 @@ scripts/lmstudio_adapter.py
 server_logs.txt
 docs/integracion_modelos_docker.md
 src/gensie/grammar_cd_approach.py
+data/vocab/cultural_heritage/
+data/vocab/cultural_literature/cultural_books_1.Best_Books_Ever.csv
+.gitignore
