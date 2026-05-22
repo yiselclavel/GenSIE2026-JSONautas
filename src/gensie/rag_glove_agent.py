@@ -229,7 +229,7 @@ class RAGAgent(GenSIEAgent):
 
         # ── Generation hyper-parameters ──────────────────────────────────────
         self.temperature = float(os.getenv("TEMPERATURE", "0.0"))
-        # self.max_tokens = int(os.getenv("MAX_TOKENS", "4096"))
+        # self.max_tokens = int(os.getenv("MAX_TOKENS", "8192"))
         self.top_p = float(os.getenv("TOP_P", "1.0"))
         self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))
         self.presence_penalty = float(os.getenv("PRESENCE_PENALTY", "0.0"))

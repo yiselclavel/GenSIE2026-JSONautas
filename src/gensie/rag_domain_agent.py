@@ -219,7 +219,7 @@ class RAGDomainAgent(GenSIEAgent):
         print(f"📚 Chunks cargados por dominio: {stats}")
         
         self.system_prompt = self._load_system_prompt()
-        
+        # self.max_tokens = int(os.getenv("MAX_TOKENS", "8192"))
         self.temperature = float(os.getenv("TEMPERATURE", "0.0"))
         self.top_p = float(os.getenv("TOP_P", "1.0"))
         self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))
