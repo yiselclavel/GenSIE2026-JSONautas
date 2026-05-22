@@ -220,4 +220,5 @@ docs/integracion_modelos_docker.md
 src/gensie/grammar_cd_approach.py
 data/vocab/cultural_heritage/
 data/vocab/cultural_literature/cultural_books_1.Best_Books_Ever.csv
-.gitignore
+data/vocab/cultural_literature/cultural_books_Best_Books_Ever_clean.csv
+
