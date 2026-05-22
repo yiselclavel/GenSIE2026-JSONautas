@@ -91,7 +91,7 @@ class PromptEngAgent(GenSIEAgent):
             "frequency_penalty": self.frequency_penalty,
             "presence_penalty": self.presence_penalty,
             "seed": self.seed,
-            "max_tokens": 4096,      # Espacio suficiente para el JSON de salida
+            "max_tokens": 8192,      # Espacio suficiente para el JSON de salida
             "stop": ["```"],         # Corta la generación si intenta escribir markdown
         }
 
