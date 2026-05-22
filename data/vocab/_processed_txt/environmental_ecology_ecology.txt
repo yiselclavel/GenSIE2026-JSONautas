@@ -1,0 +1,25 @@
+# DOCUMENTO: ecology.csv
+# DOMINIO: environmental
+# SUBDOMINIO: ecology
+# TOTAL_CHUNKS: 1
+# CHUNK_SIZE_TOKENS: 1000
+# OVERLAP_TOKENS: 100
+
+================================================================================
+
+## CHUNK 1 (tokens: 298)
+Degradation process;Example variables
+Desertification of rangelands;"Proportional cover of bare ground, soil density, soil compaction indices, remote sensing landcover indices"
+"Eutrophication of soils, freshwaterstreams or lakes";"Levels of dissolved or soil nitrogen, phosphorus, cations, oxygen, turbidity, bioassay"
+De-humidification of cloud forests;"Cloud cover, cloud altitude"
+Deforestation by acid rain;Rain water chemistry
+Homogenisation of microhabitats;"Diversity of micro-terrain features, spatial variance in inundation depth and duration"
+Changed water regime or hydroperiod;"Field-based monitoring of stream flow volume, or piezometric water table depth; remotesensing of spatial extent of surface water, frequency and depth of inundation"
+Salinisation of soils or wetlands;"Field monitoring of salinity of soils or groundwater, remote sensing of ground surface albido"
+"Sedimentation of streams, coral reefs";"Sediment accumulation rates, sediment load of streams, discharge, turbidity of water column, frequency and intensity of sediment plume spectral signatures"
+Structural simplification of benthic marine ecosystems (e.g. by bottom trawling);"Microrelief, abundance of benthic debris, trawling frequency and spatial pattern"
+Sea level rise;"Acoustic monitoring of sea level, extent of tidal inundation"
+Retreat of ice masses;Remote sensing of sea ice extent
+
+----------------------------------------
+

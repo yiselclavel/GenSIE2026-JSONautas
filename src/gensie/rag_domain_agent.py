@@ -10,9 +10,8 @@ import os
 import logging
 from pathlib import Path
 import re
-import tiktoken
 # Importar el procesador de texto externo
-from gensie.text_processor import process_file_to_text, clean_text
+# from gensie.text_processor import process_file_to_text, clean_text
 from gensie.process_files import TextChunker
 
 print(" rag_domain_agent.py se está ejecutando", flush=True)
@@ -24,7 +23,7 @@ logger = logging.getLogger("gensie")
 class DomainVectorStore:
     """
     Vector store que detecta dominio por prefijo del nombre de la CARPETA
-    Lee directamente los archivos procesados
+    Lee los archivos procesados
     """
     
     DOMAINS = {
@@ -248,8 +247,8 @@ class RAGDomainAgent(GenSIEAgent):
             if domain in task_id:
                 return domain
         
-        print("⚠️ Dominio no especificado, usando 'general' por defecto")
-        return 'general'
+        print("⚠️ Dominio no especificado.")
+        return ""
     
     def build_prompt(self, user_prompt: str, domain: str) -> str:
         context = self.vector_store.format_context(query=user_prompt, domain=domain, top_k=3)
@@ -281,6 +280,7 @@ class RAGDomainAgent(GenSIEAgent):
         
         user_prompt = task.get_input_prompt()
         enhanced_prompt = self.build_prompt(user_prompt, domain)
+        print(f"Prompt construido para dominio '{domain}':\n{enhanced_prompt[:500]}...\n")
         
         schema_str = json.dumps(task.target_schema, ensure_ascii=False, indent=2)
         
