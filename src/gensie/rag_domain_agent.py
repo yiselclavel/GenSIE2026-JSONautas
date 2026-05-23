@@ -244,8 +244,8 @@ class RAGDomainAgent(GenSIEAgent):
     def __init__(self):
         self.client = OpenAI(
             base_url=os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:1234/v1"),
-            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
-            timeout=120.0
+            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy")
+            # timeout=120.0
         )
         
         self.vector_store = DomainVectorStore(base_path="data/vocab")
