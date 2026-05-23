@@ -8,9 +8,9 @@ import logging
 import sys
 from dotenv import load_dotenv
 
-print(" prompt_eng_agent.py se está ejecutando", flush=True)
-print(f"  Python: {sys.executable}", flush=True)
-print(f"  Args: {sys.argv}", flush=True)
+# print(" prompt_eng_agent.py se está ejecutando", flush=True)
+# print(f"  Python: {sys.executable}", flush=True)
+# print(f"  Args: {sys.argv}", flush=True)
 
 # Configurar logging
 load_dotenv(override=True)

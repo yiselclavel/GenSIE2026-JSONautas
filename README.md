@@ -117,8 +117,8 @@ The pipeline **never crashes** due to missing generation parameters.
 
 | Value | Effect | Use case |
 |---|---|---|
-| `0.0` | Fully deterministic | Maximum reproducibility between runs |
-| `0.1` | Near-deterministic ✅ | **Recommended** — strict grounding, minimal hallucination |
+| `0.0` | Fully deterministic | Maximum reproducibility between runs **Recommended** |
+| `0.1` | Near-deterministic ✅ | Strict grounding, minimal hallucination |
 | `0.3–0.5` | Moderate variation | Exploratory experiments |
 | `0.7–1.0` | Creative / diverse | ❌ Not recommended — increases hallucination risk |
 
@@ -130,14 +130,14 @@ The pipeline **never crashes** due to missing generation parameters.
 OPENAI_BASE_URL=http://localhost:11434/v1
 OPENAI_API_KEY=ollama
 MODEL=qwen3:14b
-GENERATION_TEMPERATURE=0.1
-GENERATION_MAX_TOKENS=4096
+TEMPERATURE=0.1
+MAX_TOKENS=4096
 ```
 
 ### Pipelines
 
 * prompt_eng: Standard prompt-based extraction.
-* rag: RAG-based extraction.
+* rag_domain: RAG-based extraction.
 * grammar_cd: Extraction based on Grammar-Constrained Decoding.
 
 

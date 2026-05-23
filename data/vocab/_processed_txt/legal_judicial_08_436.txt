@@ -2,21 +2,26 @@
 # DOMINIO: legal
 # SUBDOMINIO: judicial
 # TOTAL_CHUNKS: 1
-# CHUNK_METHOD: sentences
-# CHUNK_SIZE_CHARS: ~4000
+# CHUNK_SIZE_TOKENS: 1000
+# OVERLAP_TOKENS: 100
 
 ================================================================================
 
-## CHUNK 1 (tokens: 427, method: sentences)
+## CHUNK 1 (tokens: 427)
 Australian Competition &amp; Consumer Commission v NuEra Wellness Centre Pty Ltd [2008] FCA 436 (20 March 2008)
 http://www.austlii.edu.au/au/cases/cth/FCA/2008/436.html
 sentencing
 refusing or failing to comply with a notice
 s 155 of trade practices act 1974 (cth)
 criminal law
-1 NuEra Wellness Centre Pty Ltd (the company) was charged under s 155(5)(a) of the Trade Practices Act 1974 (Cth) (the Act) of refusing or failing to comply with a notice issued to it under s 155(1) of the Act. The offence took place on 22 November 2006. The company entered a plea of guilty to the offence on 22 December 2007.
+1 NuEra Wellness Centre Pty Ltd (the company) was charged under s 155(5)(a) of the Trade Practices Act 1974 (Cth) (the Act) of refusing or failing to comply with a notice issued to it under s 155(1) of the Act.
+The offence took place on 22 November 2006.
+The company entered a plea of guilty to the offence on 22 December 2007.
 2 This offence is a reflection of the conduct of Micheal Rana, sole director of the company at the time of the offence, but under the influence of Paul Rana.
-3 The circumstances of Micheal Rana's wrongdoing are set out in the reasons for judgment in Australian Competition and Consumer Commission v Rana [2008] FCA 435. The wrongdoing is of a serious order and on this basis the appropriate penalty is a fine of $6000. I certify that the preceding three (3) numbered paragraphs are a true copy of the Reasons for Judgment herein of the Honourable Justice North. Associate:
+3 The circumstances of Micheal Rana's wrongdoing are set out in the reasons for judgment in Australian Competition and Consumer Commission v Rana [2008] FCA 435.
+The wrongdoing is of a serious order and on this basis the appropriate penalty is a fine of $6000.
+I certify that the preceding three (3) numbered paragraphs are a true copy of the Reasons for Judgment herein of the Honourable Justice North.
+Associate:
 Dated: 15 July 2008
 Counsel for the Prosecution: Ms R Orr
 Solicitor for the Prosecution: Commonwealth Director of Public Prosecutions
