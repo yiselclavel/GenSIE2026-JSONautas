@@ -90,11 +90,23 @@ Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experim
 | grammar_cd | llama3.2:1b    | 0.3340273764350468 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         |            | 0.1     |
 | grammar_cd_english | llama3.2:1b    | 0.0      | CPU:i5-10 RAM:16GB      | 120     | Ollama     | Q8_0         | 2026-04-29 | 0.1     |
 | grammar_cd | llama3.2:1b    | 0.5076920854750769 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-09 10:32:23 | 0.2   |
+| gramar_cd_prompt | llama3.2:3b    | 0.5193247966252033 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-12 19:13:04 | 0.0 |
+| gramar_cd_cot_english | llama3.2:3b    | 0.5052943275756736 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-12 19:07:33 | 0.0 |
+| gramar_cd_cot_spanish | llama3.2:3b    | 0.5293295634130697 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-12 19:09:29 | 0.0 |
+| gramar_cd_cot_english | llama3.2:1b    | 0.3498260540852979 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-12 19:48:18 | 0.0 |
+| gramar_cd_cot_spanish | llama3.2:1b    | 0.39077319553328577 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-12 19:49:58 | 0.0 |
+| gramar_cd_prompt | llama3.2:1b    | 0.40233070901095386 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-12 19:54:08 | 0.0 |
+| gramar_cd_cot_english | cas/salamandra-7b-instruct:latest | 0.4197145175416055 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-12 22:40:12 | 0.0 |
+| gramar_cd_cot_spanish | cas/salamandra-7b-instruct:latest | 0.4072458052126317 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-12 22:55:39 | 0.0 |
+| gramar_cd_prompt | cas/salamandra-7b-instruct:latest | 0.0732542805556554 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-12 23:07:33 | 0.0 |
+| gramar_cd_cot_english | qwen2.5:14b    | 0.6451892114918125 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 01:38:21 | 0.0 |
+| gramar_cd_cot_spanish | qwen2.5:14b    | 0.6460631909987539 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 01:44:04 | 0.0 |
+| gramar_cd_prompt | qwen2.5:14b    | 0.6172427061991608 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 01:51:22 | 0.0 |
 | rag        | llama3.2:1b    | 0.4177550363875147 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 21:21:04 | 0.0 |
 | rag        | llama-3.2-1b-instruct | 0.5723063828482695 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-15 11:54:56 | 0.0 |
 | prompt_eng_gcd  | llama 3.2 1b   | 0.4229  | CPU:i5-10 RAM:16GB    | 60      | Ollama   | Q8_0         | 2026-05-15 14:31:56 | 0.0     |
-| rag_domain | llama-3.2-1b-instruct | 0.5531535020203127 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-22 20:17:54 |
-| rag_domain | llama-3.2-3b-instruct | 0.5207682440249949 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-20 23:09:43 |
+| rag_domain | llama-3.2-1b-instruct | 0.5531535020203127 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-22 20:17:54 | 0.0 |
+| rag_domain | llama-3.2-3b-instruct | 0.5207682440249949 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-20 23:09:43 | 0.0 |
 
 ## Parameters
 
