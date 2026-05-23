@@ -11,7 +11,6 @@ import logging
 from pathlib import Path
 import re
 # Importar el procesador de texto externo
-# from gensie.text_processor import process_file_to_text, clean_text
 from gensie.process_files import TextChunker
 from gensie.eval import cosine_similarity
 
@@ -286,8 +285,8 @@ class RAGDomainAgent(GenSIEAgent):
         return ""
     
     def build_prompt(self, user_prompt: str, domain: str) -> str:
-        context = self.vector_store.format_context(query=user_prompt, domain=domain, top_k=5)
-        print (context)
+        context = self.vector_store.format_context(query=user_prompt, domain=domain, top_k=3)
+        # print (context)
         if "No se encontraron chunks relevantes" not in context:
             print("Contexto añadido...")
             full_prompt = f"""
