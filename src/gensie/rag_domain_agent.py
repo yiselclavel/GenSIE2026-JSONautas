@@ -13,6 +13,7 @@ import re
 # Importar el procesador de texto externo
 # from gensie.text_processor import process_file_to_text, clean_text
 from gensie.process_files import TextChunker
+from gensie.eval import cosine_similarity
 
 print(" rag_domain_agent.py se está ejecutando", flush=True)
 
@@ -42,8 +43,10 @@ class DomainVectorStore:
         self.model = TextEmbedding(model_name=model_name)
         self.processed_path = self.base_path / "_processed_txt"
         self.processed_path.mkdir(exist_ok=True)
-        
-        self.chunker = TextChunker(chunk_tokens=1000, overlap_tokens=100)
+        # SELECCIONAR método de chunking (puede ser "paragraphs", "sentences" o "tokens")                
+        # self.chunker = TextChunker(chunk_method="paragraphs")
+        self.chunker = TextChunker(chunk_method="sentences")        
+        # self.chunker = TextChunker(chunk_method="tokens")
         
         self.stores: Dict[str, Dict] = {}
         for domain in self.DOMAINS.keys():
@@ -132,7 +135,7 @@ class DomainVectorStore:
             print(f"❌ Error leyendo archivo procesado {txt_path.name}: {e}")
     
     def search(self, query: str, domain: str, top_k: int = 5, threshold: float = 0.25) -> List[Dict[str, Any]]:
-        """Busca los chunks más similares a la query dentro del dominio especificado"""
+        """Busca los chunks más similares a la query dentro del dominio especificado usando cosine_similarity de eval.py"""
         domain = domain.lower()
         
         if domain not in self.stores:
@@ -144,15 +147,17 @@ class DomainVectorStore:
         if not store['embeddings']:
             return []
         
+        # Generar embedding de la query
         query_embedding = list(self.model.embed([query]))[0]
-        query_norm = query_embedding / np.linalg.norm(query_embedding)
+        query_embedding_list = query_embedding.tolist()
         
+        # Calcular similitud usando cosine_similarity de eval.py
         similarities = []
         for chunk_emb in store['embeddings']:
-            chunk_norm = chunk_emb / np.linalg.norm(chunk_emb)
-            similarity = float(np.dot(query_norm, chunk_norm))
+            chunk_emb_list = chunk_emb.tolist()
+            similarity = cosine_similarity(query_embedding_list, chunk_emb_list)
             similarities.append(similarity)
-        
+            
         top_indices = np.argsort(similarities)[-top_k:][::-1]
         
         results = []
@@ -252,7 +257,7 @@ class RAGDomainAgent(GenSIEAgent):
     
     def build_prompt(self, user_prompt: str, domain: str) -> str:
         context = self.vector_store.format_context(query=user_prompt, domain=domain, top_k=3)
-        
+        print (context)
         if "No se encontraron chunks relevantes" not in context:
             print("Contexto añadido...")
             full_prompt = f"""

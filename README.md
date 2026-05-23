@@ -93,7 +93,7 @@ Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experim
 | rag        | llama3.2:1b    | 0.4177550363875147 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 21:21:04 | 0.0 |
 | rag        | llama-3.2-1b-instruct | 0.5723063828482695 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-15 11:54:56 | 0.0 |
 | prompt_eng_gcd  | llama 3.2 1b   | 0.4229  | CPU:i5-10 RAM:16GB    | 60      | Ollama   | Q8_0         | 2026-05-15 14:31:56 | 0.0     |
-| rag_domain | llama-3.2-1b-instruct | 0.48702252327187096 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-22 04:39:55 |
+| rag_domain | llama-3.2-1b-instruct | 0.5531535020203127 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-22 20:17:54 |
 | rag_domain | llama-3.2-3b-instruct | 0.5207682440249949 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-20 23:09:43 |
 
 ## Parameters
