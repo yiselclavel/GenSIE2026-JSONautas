@@ -80,9 +80,9 @@ class OfficialParticipant(Participant):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
             #"baseline": BasicAgent(),
-            "rag": RAGAgent(),
-            "rag_domain": RAGDomainAgent(),
             "prompt_eng" : PromptEngAgent(),
+            # "rag": RAGAgent(),
+            "rag_domain": RAGDomainAgent(),            
             #"grammar_cd": GrammarCDApproachAgent(),
             #"gramar_cd_prompt": GrammarCDPromptApproachAgent(),
             "grammar_cd": GrammarCDSpanishApproachAgent(), 

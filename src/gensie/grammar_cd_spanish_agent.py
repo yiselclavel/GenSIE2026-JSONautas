@@ -57,7 +57,7 @@ class GrammarCDSpanishApproachAgent(GenSIEAgent):
         self.model_name = os.getenv("MODEL", "meta-llama/Llama-3.2-1B-Instruct")
 
         # ── Generation hyper-parameters ──────────────────────────────────────
-        self.temperature = float(os.getenv("GENERATION_TEMPERATURE", "0.1"))
+        self.temperature = float(os.getenv("GENERATION_TEMPERATURE", "0.0"))
         self.max_tokens = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
         self.top_p = float(os.getenv("TOP_P", "1.0"))
         self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))

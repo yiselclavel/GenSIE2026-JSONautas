@@ -8,9 +8,9 @@ import logging
 import sys
 from dotenv import load_dotenv
 
-print(" prompt_eng_agent.py se está ejecutando", flush=True)
-print(f"  Python: {sys.executable}", flush=True)
-print(f"  Args: {sys.argv}", flush=True)
+# print(" prompt_eng_agent.py se está ejecutando", flush=True)
+# print(f"  Python: {sys.executable}", flush=True)
+# print(f"  Args: {sys.argv}", flush=True)
 
 # Configurar logging
 load_dotenv(override=True)
@@ -91,7 +91,7 @@ class PromptEngAgent(GenSIEAgent):
             "frequency_penalty": self.frequency_penalty,
             "presence_penalty": self.presence_penalty,
             "seed": self.seed,
-            "max_tokens": 4096,      # Espacio suficiente para el JSON de salida
+            "max_tokens": 8192,      # Espacio suficiente para el JSON de salida
             "stop": ["```"],         # Corta la generación si intenta escribir markdown
         }
 
