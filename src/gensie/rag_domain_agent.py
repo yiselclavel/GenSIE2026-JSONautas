@@ -1,3 +1,4 @@
+import time
 from gensie.agent import GenSIEAgent
 from typing import List, Dict, Any, Optional
 from fastembed import TextEmbedding
@@ -239,12 +240,12 @@ class RAGDomainAgent(GenSIEAgent):
     """
     
     VALID_DOMAINS = ['cultural', 'environmental', 'general', 'legal', 'lifestyle', 'medical', 'stem', 'technical']
-    
+        
     def __init__(self):
         self.client = OpenAI(
             base_url=os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:1234/v1"),
-            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy")
-            # timeout=120.0
+            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
+            timeout=300
         )
         
         self.vector_store = DomainVectorStore(base_path="data/vocab")
@@ -306,8 +307,9 @@ class RAGDomainAgent(GenSIEAgent):
         return full_prompt
     
     def run(self, task: Task, model: str) -> Dict[str, Any]:
+        self.start_time = time.time()
         print("RAG Domain Agent iniciado...")
-        
+                
         domain = self._extract_domain_from_task(task)
         task_id = getattr(task, 'id', 'unknown')
         print(f"🔍 [{domain.upper()}] Procesando tarea: {task_id}")
@@ -348,7 +350,8 @@ class RAGDomainAgent(GenSIEAgent):
         }
         
         response = self.client.chat.completions.create(**completion_params)
-        
+        end_time = time.time()
+        print(f"Tiempo RUN: {end_time - self.start_time:.2f} segundos")
         try:
             content = response.choices[0].message.content
             return json.loads(content)
