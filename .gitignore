@@ -218,3 +218,9 @@ scripts/lmstudio_adapter.py
 server_logs.txt
 docs/integracion_modelos_docker.md
 src/gensie/grammar_cd_approach.py
+
+data/vocab/
+
+src/gensie/__pycache__/*
+*.cpython-311.pyc
+.env

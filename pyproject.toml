@@ -17,6 +17,7 @@ dependencies = [
     "outlines>=0.1.0",
     "pydantic>=2.0.0",
     "scikit-learn>=1.8.0",
+    "fastembed>=0.4.1",
 ]
 
 [project.scripts]
