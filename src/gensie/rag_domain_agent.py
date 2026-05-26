@@ -397,7 +397,7 @@ class RAGDomainAgent(GenSIEAgent):
                 task.get_input_prompt(), domain, top_k=3, subdomain=subdomain
             )
             print("Glosario añadido.")
-        glossary = self._truncate_text(glossary, 1000)
+        glossary = self._truncate_text(glossary, 2000)
         print(glossary)  # Debug: mostrar el glosario generado
 
         user_prompt = task.instruction

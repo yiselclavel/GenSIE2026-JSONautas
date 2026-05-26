@@ -16,6 +16,23 @@ COPY pyproject.toml uv.lock README.md ./
 # To avoid building the project, we use uv pip install on the dependencies.
 RUN uv pip install --system -r pyproject.toml
 
+# Create cache directories for models
+RUN mkdir -p /root/.cache/fastembed /root/.cache/huggingface
+# Descargar y cachear el modelo bge-small-en-v1.5
+RUN python -c "
+import os
+import sys
+os.environ['FASTEMBED_CACHE'] = '/root/.cache/fastembed'
+try:
+    from fastembed import TextEmbedding
+    # Esto fuerza la descarga y caché del modelo
+    model = TextEmbedding(model_name='BAAI/bge-small-en-v1.5')    
+    print('✅ FastEmbed model descargado correctamente')
+except Exception as e:
+    print(f'❌ Error descargando FastEmbed model: {e}')
+    sys.exit(1)
+"
+
 # 3. Copy the actual source code into a subfolder
 COPY . /app/gensie-lib
 
@@ -29,6 +46,7 @@ EXPOSE 8000
 ENV PARTICIPANT_PATH="src.gensie.baseline.OfficialParticipant"
 ENV OPENAI_BASE_URL=""
 ENV OPENAI_API_KEY="sk-dummy"
+ENV FASTEMBED_CACHE=/root/.cache/fastembed
 
 # Run the server via the CLI
 ENTRYPOINT ["gensie"]
