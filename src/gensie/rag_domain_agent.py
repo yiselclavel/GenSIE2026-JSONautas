@@ -21,7 +21,7 @@ from fastembed import TextEmbedding
 from gensie.eval import Evaluator
 from gensie.process_files import TextChunker
 # import faiss
-# import re  
+# import re
 
 # print(" rag_domain_agent.py se está ejecutando", flush=True)
 
@@ -49,13 +49,12 @@ class FastEmbedEmbeddingsWrapper(FastEmbedEmbeddings):
         return embeddings[0].tolist()
 
 
-
 class DomainVectorStore:
     """
     Vector store que detecta dominio por prefijo del nombre de la CARPETA
     Lee los archivos procesados por process_files.py
     """
-    
+
     DOMAINS = {
         'cultural': ['literature', 'monuments', 'movie_reviews'],
         'environmental': ['ecology'],
@@ -66,19 +65,20 @@ class DomainVectorStore:
         'stem': ['astronomy_detailed'],
         'technical': ['software']
     }
-    
-    def __init__(self, base_path: str = "data/vocab", embedding_model=None, max_tokens: int = 1000):        
+
+    def __init__(self, base_path: str = "data/vocab", embedding_model=None, max_tokens: int = 500):
         self.base_path = Path(base_path)
         self.processed_path = self.base_path / "_processed_txt"
         self.embedding_model = embedding_model
         self.max_tokens = max_tokens
-        
+
         self.stores: Dict[str, Dict] = {}
         for domain in self.DOMAINS:
-            self.stores[domain] = {'documents': [], 'embeddings': [], 'metadata': []}
-        
+            self.stores[domain] = {'documents': [],
+                                   'embeddings': [], 'metadata': []}
+
         self._load_processed_documents()
-    
+
     def _truncate_to_tokens(self, text: str, max_tokens: int = 500) -> str:
         """Trunca texto a aproximadamente max_tokens (1 token ≈ 4 chars)"""
         max_chars = max_tokens * 4
@@ -89,49 +89,49 @@ class DomainVectorStore:
                 truncated = truncated[:last_space]
             return truncated + "..."
         return text
-    
+
     def _extract_domain_and_subdomain_from_folder(self, folder_path: Path) -> tuple:
         """Detecta dominio y subdominio basado en el nombre de la CARPETA"""
         folder_name = folder_path.name.lower()
-        
+
         for domain, subdomains in self.DOMAINS.items():
             for subdomain in subdomains:
                 expected_prefix = f"{domain}_{subdomain}"
                 if folder_name.startswith(expected_prefix):
                     return domain, subdomain
-        
+
         return None, None
-            
+
     def _load_processed_documents(self):
         """Lee documentos desde _processed_txt y carga el embedding"""
         if not self.processed_path.exists():
             print(f"⚠️ Carpeta no encontrada: {self.processed_path}")
             print("   Ejecuta process_files.py primero para procesar los documentos")
             return
-        
+
         txt_files = list(self.processed_path.glob("*.txt"))
         if not txt_files:
             print(f"⚠️ No hay archivos en {self.processed_path}")
             return
-        
+
         print(f"📁 Cargando {len(txt_files)} documentos procesados...")
-        
+
         for txt_path in txt_files:
             try:
                 with open(txt_path, 'r', encoding='utf-8') as f:
                     content = f.read()
-                
+
                 # Extraer dominio del nombre: {dominio}_{subdominio}_{nombre}.txt
                 parts = txt_path.stem.split('_', 2)
                 if len(parts) < 2:
                     continue
-                
+
                 domain = parts[0].lower()
                 subdomain = parts[1].lower() if len(parts) > 1 else 'unknown'
-                
+
                 if domain not in self.stores:
                     continue
-                
+
                 # Extraer el texto real (después de la cabecera)
                 lines = content.split('\n')
                 text_lines = []
@@ -142,7 +142,7 @@ class DomainVectorStore:
                     if in_header and line.startswith('# DOMINIO:'):
                         continue
                     if in_header and line.startswith('# SUBDOMINIO:'):
-                        continue                    
+                        continue
                     if in_header and line.startswith('# TOKEN_LIMIT:'):
                         continue
                     if in_header and line.startswith('=' * 80):
@@ -150,37 +150,40 @@ class DomainVectorStore:
                         continue
                     if not in_header:
                         text_lines.append(line)
-                
+
                 document_text = '\n'.join(text_lines).strip()
-                
+
                 if not document_text:
                     continue
-                
+
                 # Truncar a max_tokens
-                document_text = self._truncate_to_tokens(document_text, self.max_tokens)
-                
+                document_text = self._truncate_to_tokens(
+                    document_text, self.max_tokens)
+
                 self.stores[domain]['documents'].append(document_text)
                 self.stores[domain]['metadata'].append({
                     'source': txt_path.name,
                     'domain': domain,
                     'subdomain': subdomain
                 })
-                
+
                 # Generar embedding
                 try:
-                    embedding = list(self.embedding_model._model.embed([document_text]))[0]
+                    embedding = list(
+                        self.embedding_model._model.embed([document_text]))[0]
                     self.stores[domain]['embeddings'].append(embedding)
                 except Exception as e:
                     print(f"   ⚠️ Error embedding {txt_path.name}: {e}")
-                    
+
             except Exception as e:
                 print(f"❌ Error cargando {txt_path.name}: {e}")
-        
+
         # Mostrar estadísticas
         for domain in self.DOMAINS:
             if self.stores[domain]['documents']:
-                print(f"   ✅ {domain}: {len(self.stores[domain]['documents'])} documentos")
-    
+                print(
+                    f"   ✅ {domain}: {len(self.stores[domain]['documents'])} documentos")
+
     def _get_scope_indices(self, domain: str, subdomain: Optional[str] = None) -> List[int]:
         """Devuelve los índices del dominio o del subdominio solicitado."""
         if domain not in self.stores:
@@ -245,7 +248,7 @@ class DomainVectorStore:
                     }
                 )
         return results
-        
+
     def format_context(
         self,
         query: str,
@@ -255,23 +258,23 @@ class DomainVectorStore:
     ) -> str:
         """Formatea los documentos más relevantes como contexto."""
         results = self.search(query, domain, top_k, subdomain=subdomain)
-        
+
         if not results:
             return f"⚠️ Sin documentos relevantes para dominio '{domain}'"
-        
+
         context_parts = []
         for i, result in enumerate(results, 1):
             source = result['metadata'].get('source', 'unknown')
             subdomain = result['metadata'].get('subdomain', 'unknown')
             score = result['score']
             content = result['content']
-            
+
             context_parts.append(f"""
 [Documento {i}] Fuente: {source} | Subdominio: {subdomain} | Relevancia: {score:.3f}
 {content}
-""")        
+""")
         return "\n---\n".join(context_parts)
-    
+
     def get_domain_stats(self) -> Dict[str, int]:
         return {domain: len(self.stores[domain]['documents']) for domain in self.stores}
 
@@ -281,20 +284,20 @@ class RAGDomainAgent(GenSIEAgent):
     Agente RAG que filtra contexto por dominio
     Lee directamente los archivos ya procesados
     """
-        
+
     DOMAINS = ['cultural', 'environmental', 'general',
                'legal', 'lifestyle', 'medical', 'stem', 'technical']
 
-    def __init__(self):        
+    def __init__(self):
         self.client = OpenAI(
             base_url=os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:1234/v1"),
             api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
             timeout=300
         )
-        
+
         print("⏱️ Inicializando vectorstore (leyendo documentos procesados)...")
         # evaluator = Evaluator(model_name="BAAI/bge-small-en-v1.5")
-        # wrapped_embedding_model = FastEmbedEmbeddingsWrapper(evaluator.model)    
+        # wrapped_embedding_model = FastEmbedEmbeddingsWrapper(evaluator.model)
         self.vector_store = DomainVectorStore(
             base_path="data/vocab",
             embedding_model=self._create_embedding_model(),
@@ -353,7 +356,8 @@ class RAGDomainAgent(GenSIEAgent):
 
     def _extract_subdomain_from_task(self, task: Task, domain: str) -> Optional[str]:
         if hasattr(task, 'metadata') and isinstance(task.metadata, dict):
-            metadata_subdomain = str(task.metadata.get('subdomain', '')).strip().lower()
+            metadata_subdomain = str(task.metadata.get(
+                'subdomain', '')).strip().lower()
             if metadata_subdomain:
                 return metadata_subdomain
 
@@ -390,12 +394,12 @@ class RAGDomainAgent(GenSIEAgent):
         if self.vector_store is not None:
             subdomain = self._extract_subdomain_from_task(task, domain)
             glossary = self.vector_store.format_context(
-                task.get_input_prompt(), domain, top_k=1, subdomain=subdomain
+                task.get_input_prompt(), domain, top_k=3, subdomain=subdomain
             )
-            print("Glosario añadido.")  
+            print("Glosario añadido.")
         glossary = self._truncate_text(glossary, 1000)
         print(glossary)  # Debug: mostrar el glosario generado
-        
+
         user_prompt = task.instruction
 
         schema_key = getattr(task, 'id', 'unknown')
@@ -416,7 +420,7 @@ class RAGDomainAgent(GenSIEAgent):
         )
 
         return system_prompt, user_prompt
- 
+
     def run(self, task: Task, model: str) -> Dict[str, Any]:
         start_time = time.time()
 
@@ -424,7 +428,8 @@ class RAGDomainAgent(GenSIEAgent):
         task_id = getattr(task, 'id', 'unknown')
         print(f"🔍 [{domain.upper()}] {task_id}")
 
-        system_prompt, enhanced_prompt = self._build_request_messages(task, domain)
+        system_prompt, enhanced_prompt = self._build_request_messages(
+            task, domain)
 
         try:
             response = self.client.chat.completions.create(
@@ -454,7 +459,7 @@ class RAGDomainAgent(GenSIEAgent):
             print(f"⏱️ Completado en {elapsed:.2f}s")
 
             content = response.choices[0].message.content
-            return json.loads(content) 
+            return json.loads(content)
         except (json.JSONDecodeError, AttributeError, IndexError) as e:
             # Fallback for unexpected API errors
             return {"error": f"Failed to parse model response: {str(e)}"}

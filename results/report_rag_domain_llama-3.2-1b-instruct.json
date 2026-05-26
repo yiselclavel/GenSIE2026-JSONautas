@@ -23,9 +23,9 @@
     "data_source": "/media/yisel/Datos/Experiments/IberLEF2026/TEST/GenSIE2026-JSONautas/data/starter"
   },
   "metrics": {
-    "precision": 0.5911508054325594,
-    "recall": 0.48093624848750594,
-    "f1": 0.5303782927245393
+    "precision": 0.5950041107997134,
+    "recall": 0.48407114098959736,
+    "f1": 0.53383546389507
   },
   "tasks": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "task_id": "cultural_entities_001",
-      "tps": 0.22520669137758922,
+      "tps": 0.22677670045708193,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
@@ -135,7 +135,7 @@
     },
     {
       "task_id": "legal_legislation_003",
-      "tps": 1.992450184250087,
+      "tps": 2.9985340470408177,
       "gold_keys": 5,
       "system_keys": 4,
       "status": "PASS"
@@ -163,7 +163,7 @@
     },
     {
       "task_id": "medical_drug_003",
-      "tps": 2.916404012453015,
+      "tps": 2.9110130750745844,
       "gold_keys": 6,
       "system_keys": 6,
       "status": "PASS"
@@ -303,7 +303,7 @@
     },
     {
       "task_id": "technical_software_007",
-      "tps": 4.290059998939179,
+      "tps": 3.8426730373175673,
       "gold_keys": 9,
       "system_keys": 7,
       "status": "PASS"
