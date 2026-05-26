@@ -1,19 +1,19 @@
 # DOCUMENTO: 07_1800.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_METHOD: sentences
-# CHUNK_SIZE_CHARS: ~4000
+# SIN_CHUNKING: true
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 276, method: sentences)
 Di Stefano v Uniline Australia Ltd [2007] FCA 1800 (21 November 2007)
 http://www.austlii.edu.au/au/cases/cth/FCA/2007/1800.html
 consideration of interlocutory orders
 consideration of issues going to discovery
 practice and procedure
-1 For the reasons indicated in QUD236 of 2007 ( Uniline Australia Ltd v SBriggs Pty Ltd [2007] FCA 1799) , the Court makes the Orders reflected in the formal Orders of the Court in this proceeding. I certify that the preceding one (1) numbered paragraph is a true copy of the Reasons for Judgment herein of the Honourable Justice Greenwood. Associate:
+1 For the reasons indicated in QUD236 of 2007 ( Uniline Australia Ltd v SBriggs Pty Ltd [2007] FCA 1799) , the Court makes the Orders reflected in the formal Orders of the Court in this proceeding.
+I certify that the preceding one (1) numbered paragraph is a true copy of the Reasons for Judgment herein of the Honourable Justice Greenwood.
+Associate:
 Dated: 21 November 2007
 Counsel for the Applicant: Mr S Cooper
 Solicitor for the Applicant: DLA Phillips Fox
@@ -23,6 +23,3 @@ Date of Hearing: 19 November 2007
 Date of Judgment: 21 November 2007
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2007/1800.html
-
-----------------------------------------
-

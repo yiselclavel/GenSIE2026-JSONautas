@@ -484,7 +484,7 @@ def process_files_complete():
     processed_path.mkdir(exist_ok=True)
 
     print("="*60)
-    print("PROCESANDO ARCHIVOS usando text_processor)")
+    print("PROCESANDO ARCHIVOS usando text_processor")
     print("="*60)
     
     for folder_path in base_path.iterdir():

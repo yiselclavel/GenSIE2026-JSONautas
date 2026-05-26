@@ -1,5 +1,6 @@
 import pickle
 import time
+import threading
 import numpy as np
 import json
 import os
@@ -48,7 +49,7 @@ class FastEmbedEmbeddingsWrapper(FastEmbedEmbeddings):
 
 class DomainVectorStore:
     """
-    Vector store optimizado: UN SOLO índice FAISS con filtrado por metadata
+    Vector store optimizado: UN índice FAISS con filtrado por metadata
     """
 
     DOMAINS = {
@@ -266,20 +267,9 @@ class RAGDomainChunkingAgent(GenSIEAgent):
             timeout=120
         )
 
-        print("⏱️ Inicializando vectorstore...")
-        evaluator = Evaluator(model_name="BAAI/bge-small-en-v1.5")
-        if evaluator.model is None:
-            embedding_model: Embeddings = FastEmbedEmbeddings(
-                model_name="BAAI/bge-small-en-v1.5"
-            )
-        else:
-            embedding_model = FastEmbedEmbeddingsWrapper(evaluator.model)
-
-        self.vector_store = DomainVectorStore(
-            base_path="data/vocab",
-            embedding_model=embedding_model,
-            chunk_method='sentences'  # SELECCIONAR "paragraphs", "sentences" o "tokens"
-        )
+        self.vector_store: Optional[DomainVectorStore] = None
+        self._vector_store_init_error: Optional[str] = None
+        self._vector_store_lock = threading.Lock()
 
         self.system_prompt = self._load_system_prompt()
 
@@ -292,6 +282,33 @@ class RAGDomainChunkingAgent(GenSIEAgent):
 
         # Cache de prompts para evitar reconstrucción
         self._schema_cache = {}
+
+    def _create_embedding_model(self) -> Embeddings:
+        evaluator = Evaluator(model_name="BAAI/bge-small-en-v1.5")
+        if evaluator.model is None:
+            return FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
+        return FastEmbedEmbeddingsWrapper(evaluator.model)
+
+    def _ensure_vector_store(self) -> None:
+        if self.vector_store is not None:
+            return
+
+        with self._vector_store_lock:
+            if self.vector_store is not None:
+                return
+
+            try:
+                print("⏱️ Inicializando vectorstore...")
+                self.vector_store = DomainVectorStore(
+                    base_path="data/vocab",
+                    embedding_model=self._create_embedding_model(),
+                    chunk_method='sentences'  # SELECCIONAR "paragraphs", "sentences" o "tokens"
+                )
+                self._vector_store_init_error = None
+            except Exception as e:
+                self._vector_store_init_error = str(e)
+                logger.exception("Error inicializando vectorstore")
+                self.vector_store = None
 
     def _load_system_prompt(self) -> str:
         prompt_path = Path(__file__).parent / 'system_prompt_rag.md'
@@ -315,9 +332,17 @@ class RAGDomainChunkingAgent(GenSIEAgent):
 
     def build_prompt(self, user_prompt: str, domain: str) -> str:
         """Construcción rápida de prompt"""
-        # Obtener contexto del vectorstore
-        context = self.vector_store.format_context(
-            user_prompt, domain, top_k=2)
+        self._ensure_vector_store()
+
+        if self.vector_store is None:
+            context = (
+                f"⚠️ Vectorstore no disponible: "
+                f"{self._vector_store_init_error or 'error desconocido'}"
+            )
+        else:
+            # Obtener contexto del vectorstore
+            context = self.vector_store.format_context(
+                user_prompt, domain, top_k=2)
 
         # Prompt minimalista
         prompt = f"""## DOMINIO: {domain.upper()}
@@ -377,7 +402,6 @@ class RAGDomainChunkingAgent(GenSIEAgent):
                         "strict": True,
                     },
                 },
-                max_tokens=1000,  # Limitar tokens de salida
                 stream=False
             )
 
@@ -385,7 +409,7 @@ class RAGDomainChunkingAgent(GenSIEAgent):
             print(f"⏱️ Completado en {elapsed:.2f}s")
 
             content = response.choices[0].message.content
-            return json.loads(content) # type: ignore
+            return json.loads(content) 
 
         except Exception as e:
             logger.error(f"Error en run: {e}")

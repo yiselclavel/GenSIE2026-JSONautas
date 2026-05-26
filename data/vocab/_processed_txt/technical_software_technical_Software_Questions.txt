@@ -1,13 +1,11 @@
 # DOCUMENTO: technical_Software_Questions.csv
 # DOMINIO: technical
 # SUBDOMINIO: software
-# TOTAL_CHUNKS: 12
-# CHUNK_METHOD: sentences
-# CHUNK_SIZE_CHARS: ~4000
+# SIN_CHUNKING: true
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 683, method: sentences)
 Question Answer Category
 What is the difference between compilation and interpretation? Compilation translates source code into machine code creating an executable file. Interpretation translates and executes code line by line without an executable. General Programming
 Explain the concept of polymorphism. "Polymorphism allows objects of different classes to be treated as objects of a common superclass, enabling method overriding." General Programming
@@ -26,12 +24,7 @@ What is a linked list and how does it work? "A linked list is a series of nodes 
 Explain the concept of recursion. "Recursion is when a function calls itself to solve subproblems, with a base case to terminate recursion." Data Structures
 "What is Big O notation, and why is it important?" "Big O notation describes the upper bound of algorithm time complexity, important for comparing efficiency and growth rates." Data Structures
 How do you perform a binary search on a sorted array? "Binary search divides the search interval in half, repeatedly comparing the middle element to the target." Data Structures
-Discuss the advantages and disadvantages of different sorting algorithms. Sorting algorithms vary in time/space complexity and stability. Quick Sort and Merge Sort are fast but more complex; Insertion and Bubble Sort are simple but slower.
-
-----------------------------------------
-
-## CHUNK 2 (tokens: 714, method: sentences)
-Data Structures
+Discuss the advantages and disadvantages of different sorting algorithms. Sorting algorithms vary in time/space complexity and stability. Quick Sort and Merge Sort are fast but more complex; Insertion and Bubble Sort are simple but slower. Data Structures
 Explain how a hash table works. "A hash table uses a hash function to map keys to values in an array, allowing fast O(1) access." Data Structures
 What is dynamic programming? "Dynamic programming solves complex problems by dividing them into smaller subproblems, avoiding redundant calculations." Data Structures
 What is the difference between Java and JavaScript? "Java is a compiled, statically-typed language used for server-side, mobile, and desktop apps. JavaScript is an interpreted, dynamically-typed language for web development." Languages and Frameworks
@@ -50,12 +43,7 @@ What is a foreign key in a database? "A foreign key links two tables by referrin
 Describe the ACID properties in database transactions. "ACID: Atomicity (indivisible transactions), Consistency (consistent state transitions), Isolation (independent transactions), Durability (persisted changes)." Database and SQL
 How do you optimize a SQL query for better performance? "Optimize using indexes, efficient SQL, limiting data retrieval, analyzing query performance, and considering denormalization." Database and SQL
 What is normalization in database design? "Normalization organizes data into separate tables to reduce redundancy and improve integrity, following normalization forms." Database and SQL
-Explain the difference between INNER JOIN and LEFT JOIN in SQL. INNER JOIN returns matching rows from both tables; LEFT JOIN returns all rows from the left table and matching rows from the right.
-
-----------------------------------------
-
-## CHUNK 3 (tokens: 649, method: sentences)
-Database and SQL
+Explain the difference between INNER JOIN and LEFT JOIN in SQL. INNER JOIN returns matching rows from both tables; LEFT JOIN returns all rows from the left table and matching rows from the right. Database and SQL
 "What is a stored procedure, and when would you use one?" "Stored procedures are precompiled SQL statements for data manipulation and logic, used for repetitive tasks and improving performance." Database and SQL
 "What is database denormalization, and when is it appropriate?" "Denormalization introduces redundancy for performance, useful in read-heavy scenarios at the expense of storage and complexity." Database and SQL
 Discuss the advantages and disadvantages of using an ORM tool. ORM simplifies database interactions and is language-agnostic. It can introduce performance overhead and may limit database features. Database and SQL
@@ -73,12 +61,7 @@ How does a web browser render a web page? "Browsers parse HTML to create a DOM, 
 Explain the difference between black-box and white-box testing. Black-box tests functionality without internal code knowledge; white-box tests internal code logic and structure. Software Testing
 What is regression testing? "Regression testing ensures new code changes don't break existing features, maintaining functionality over updates." Software Testing
 Describe the purpose of code reviews. "Code reviews identify defects, improve quality, enforce standards, and facilitate knowledge sharing." Software Testing
-What is continuous integration (CI) and continuous delivery (CD)? CI involves frequent code integration and testing; CD extends CI by deploying changes to production automatically after testing.
-
-----------------------------------------
-
-## CHUNK 4 (tokens: 704, method: sentences)
-Software Testing
+What is continuous integration (CI) and continuous delivery (CD)? CI involves frequent code integration and testing; CD extends CI by deploying changes to production automatically after testing. Software Testing
 Explain the concept of code coverage in testing. "Code coverage measures the extent of code tested, assessing test thoroughness and identifying untested areas." Software Testing
 What is a test case and how do you write one? "A test case outlines test conditions, inputs, and expected results, structured with objective, steps, and documentation." Software Testing
 "What is load testing, and why is it necessary?" "Load testing evaluates system performance under expected load conditions, identifying bottlenecks and scalability issues." Software Testing
@@ -98,12 +81,7 @@ Describe the concept of microservices architecture. "Microservices architecture 
 "What is a load balancer, and why is it used in web applications?" "A load balancer distributes incoming traffic across servers, ensuring resource efficiency, fault tolerance, and high availability." System Design
 Explain the importance of caching in web applications. "Caching stores frequently accessed data for faster retrieval, reducing backend load, improving performance, and enhancing user experience." System Design
 What is a CDN (Content Delivery Network)? "A CDN is a network of servers for delivering content efficiently to users based on geographic proximity, reducing latency and load times." System Design
-Discuss the pros and cons of monolithic vs. microservices architecture.
-
-----------------------------------------
-
-## CHUNK 5 (tokens: 496, method: sentences)
-Monolithic is simple but less scalable; microservices offer scalability and flexibility but are complex to manage. System Design
+Discuss the pros and cons of monolithic vs. microservices architecture. Monolithic is simple but less scalable; microservices offer scalability and flexibility but are complex to manage. System Design
 What is a stateless vs. stateful service? "Stateless services don't retain client data between requests; stateful services maintain client state, useful for sessions and transactions." System Design
 Explain the concept of CAP theorem in distributed systems. "The CAP theorem states that in a distributed system, you cannot simultaneously guarantee Consistency, Availability, and Partition Tolerance at all times." System Design
 How do you ensure data consistency in a distributed database? "Ensure consistency using strong consistency models, two-phase commits, optimistic concurrency control, and conflict resolution strategies." System Design
@@ -116,12 +94,7 @@ Describe the process of password hashing and salting. "Hashing transforms passwo
 "What is OAuth, and how does it work?" "OAuth allows third-party app access to user data without exposing credentials, using access tokens for authorization." Security
 How do you protect against session fixation attacks? "Protect by regenerating session IDs post-authentication, using unpredictable IDs, and tying IDs to user authentication." Security
 Explain the principles of least privilege and defense in depth. Least privilege limits access rights; defense in depth layers security. Both minimize attack surfaces and provide redundancy. Security
-What is a DDoS (Distributed Denial of Service) attack? "A DDoS attack overwhelms a target with traffic, causing unavailability.
-
-----------------------------------------
-
-## CHUNK 6 (tokens: 696, method: sentences)
-Mitigate with DDoS protection, rate limiting, and traffic analysis." Security
+What is a DDoS (Distributed Denial of Service) attack? "A DDoS attack overwhelms a target with traffic, causing unavailability. Mitigate with DDoS protection, rate limiting, and traffic analysis." Security
 How can you secure sensitive data in a mobile app? "Secure data by encrypting at rest and in transit, using secure authentication, and following best practices." Security
 Discuss the importance of security in API design. "API security is vital to protect data and prevent unauthorized access, using authentication, validation, rate limiting, and encryption." Security
 "What is Docker, and how does it work?" "Docker is a containerization platform packaging applications with dependencies, ensuring consistent environments across systems." DevOps
@@ -140,12 +113,7 @@ What is a 'race condition' in software development? A race condition occurs when
 How would you optimize a website's load time? "Optimizations can include minimizing HTTP requests, using CDNs, compressing files, caching, etc." Front-end
 What is the difference between SQL and NoSQL databases? "SQL databases are structured, use SQL, and are better for complex queries. NoSQL databases are flexible, scale well, and are good for hierarchical data storage." Back-end
 Can you explain the concept of 'state' in React? State in React is an object that holds some information that may change over the lifecycle of the component. Front-end
-What is continuous integration in DevOps? Continuous integration is the practice of automating the integration of code changes into a software project.
-
-----------------------------------------
-
-## CHUNK 7 (tokens: 721, method: sentences)
-DevOps
+What is continuous integration in DevOps? Continuous integration is the practice of automating the integration of code changes into a software project. DevOps
 How do you implement a binary search algorithm? "Binary search involves repeatedly dividing in half the portion of the list that could contain the item, until you've narrowed the possibilities to just one." Full-stack
 Describe the MVC architecture. "MVC architecture stands for Model-View-Controller, separating the application into three interconnected components." Full-stack
 What are microservices and how do they differ from monolithic architectures? "Microservices are a software development techniquea variant of the service-oriented architecture architectural style that structures an application as a collection of loosely coupled services. In a monolithic architecture, all components are interconnected and interdependent." Back-end
@@ -163,12 +131,7 @@ What is lazy loading in web development? "Lazy loading is a design pattern that 
 Discuss the role of a load balancer in a distributed system. A load balancer distributes network or application traffic across multiple servers to enhance responsiveness and availability of applications. DevOps
 How does indexing improve database query performance? "Indexing speeds up data retrieval operations by effectively creating a smaller, faster version of the database table." Back-end
 Explain event delegation in JavaScript. Event delegation refers to the practice of using a single event listener to manage all events of a specific type for child elements. Front-end
-Explain the concept of 'closure' in JavaScript. A closure is a function that remembers its outer variables and can access them.
-
-----------------------------------------
-
-## CHUNK 8 (tokens: 675, method: sentences)
-Front-end
+Explain the concept of 'closure' in JavaScript. A closure is a function that remembers its outer variables and can access them. Front-end
 Describe the use of Docker in a DevOps environment. "Docker allows for packaging applications in containers, facilitating consistent deployment across different environments." DevOps
 What is a 'race condition' in software development? A race condition occurs when the system's behavior depends on the sequence or timing of other uncontrollable events. Back-end
 How would you optimize a website's load time? "Optimizations can include minimizing HTTP requests, using CDNs, compressing files, caching, etc." Front-end
@@ -185,12 +148,7 @@ What are the benefits of server-side rendering vs client-side rendering? "Server
 How do NoSQL databases handle data scaling compared to traditional SQL databases? NoSQL databases are generally more scalable and provide superior performance for large-scale applications due to their flexibility in handling unstructured data. Back-end
 Explain the use of hooks in React. Hooks are functions that let you 'hook into' React state and lifecycle features from function components. Front-end
 What is Infrastructure as Code (IaC) and its significance in DevOps? "IaC is the management of infrastructure (networks, virtual machines, load balancers, etc.) in a descriptive model, using code, which increases development and deployment speed." DevOps
-Describe the process of memoization in programming. Memoization is an optimization technique used to speed up programs by storing the results of expensive function calls.
-
-----------------------------------------
-
-## CHUNK 9 (tokens: 745, method: sentences)
-Full-stack
+Describe the process of memoization in programming. Memoization is an optimization technique used to speed up programs by storing the results of expensive function calls. Full-stack
 What are the advantages of using a microservices architecture? "Advantages include easier scalability, flexibility in choosing technology, better fault isolation, and improved continuous deployment." Back-end
 Explain the SOLID principles in software engineering. "SOLID stands for Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion principles, guiding towards more maintainable, understandable, and flexible software." Full-stack
 What is lazy loading in web development? "Lazy loading is a design pattern that delays loading of non-critical resources at page load time, reducing initial load time and page weight." Front-end
@@ -212,12 +170,7 @@ Design a scalable notification system for a social network. "Focus on system arc
 Explain the workings of the TCP protocol for a low-latency network. "Focus on the three-way handshake, congestion control (like TCP Fast Open, and CUBIC), and optimizing for reduced latency." Networking
 Design and implement a concurrent hash map. Implement with fine-grained locking or lock-free techniques to ensure thread safety and high concurrency. Data Structures
 Find the Kth largest element in a stream of numbers. "Utilize a min-heap to keep track of the K largest elements, ensuring efficient insertion and extraction." Algorithms
-Implement Google's PageRank algorithm.
-
-----------------------------------------
-
-## CHUNK 10 (tokens: 376, method: sentences)
-Use graph-based algorithms focusing on eigenvector calculation and iterative approaches. Algorithms
+Implement Google's PageRank algorithm. Use graph-based algorithms focusing on eigenvector calculation and iterative approaches. Algorithms
 Design an API rate limiter for a web service. "Use token bucket or leaky bucket algorithms, consider distributed storage for scalability." System Design
 Optimize database queries for a high-traffic website. "Focus on indexing, query optimization, using caching, database sharding, and efficient schema design." Database Systems
 Create a secure and scalable authentication system for a web application. "Implement OAuth for third-party integrations, use JWT for stateless authentication, and ensure protection against common security vulnerabilities." Security
@@ -228,12 +181,7 @@ Develop a machine learning model to predict stock prices. "Consider time series 
 Write a custom memory allocator for a C++ application. "Discuss memory pool allocation, handling fragmentation, and optimizing for allocation/deallocation speed." Low-level Systems
 Design a real-time multiplayer online game architecture. "Focus on handling high network traffic, efficient state synchronization, latency reduction, and scalability." System Design
 Implement a distributed file system. "Address challenges in data distribution, replication, fault tolerance, consistency, and performance." Distributed Systems
-Optimize a search algorithm for a large dataset in a distributed environment. Implement distributed searching algorithms like MapReduce for scalability and efficiency.
-
-----------------------------------------
-
-## CHUNK 11 (tokens: 468, method: sentences)
-Algorithms
+Optimize a search algorithm for a large dataset in a distributed environment. Implement distributed searching algorithms like MapReduce for scalability and efficiency. Algorithms
 Design a data pipeline for processing big data in real-time. "Utilize stream processing frameworks (like Apache Kafka, Spark Streaming), ensure fault tolerance, and manage backpressure." Data Engineering
 Build a high-frequency trading system and discuss its components. "Focus on low latency, high throughput, reliable data feeds, order execution systems, and concurrent algorithms." System Design
 Develop a deep learning model to analyze and interpret medical images. "Use convolutional neural networks, pay attention to dataset quality and preprocessing, and handle class imbalances." Machine Learning
@@ -247,12 +195,7 @@ Optimize network protocols for a satellite communication system. "Address latenc
 Develop an autonomous vehicle's path planning algorithm. "Implement algorithms considering real-time obstacle avoidance, dynamic path adjustments, and efficient routing." Algorithms
 Design a scalable and reliable messaging system for a large corporation. "Utilize message queues (like Kafka, RabbitMQ), ensure fault tolerance, and implement load balancing." System Design
 Implement a natural language processing algorithm to understand and answer user queries. "Use NLP techniques like tokenization, parsing, and deep learning models for understanding and generating responses." Machine Learning
-Create an efficient algorithm for real-time anomaly detection in network traffic. Implement statistical models or machine learning algorithms to detect unusual patterns indicative of anomalies.
-
-----------------------------------------
-
-## CHUNK 12 (tokens: 369, method: sentences)
-Algorithms
+Create an efficient algorithm for real-time anomaly detection in network traffic. Implement statistical models or machine learning algorithms to detect unusual patterns indicative of anomalies. Algorithms
 Design a system to manage and process Internet of Things (IoT) data. "Focus on handling large-scale data influx, real-time processing, data storage, and analytics." System Design
 Build a compiler for a new programming language. "Discuss lexical analysis, parsing, syntax tree generation, semantic analysis, and code generation." Low-level Systems
 Implement a robust text editor with features like auto-complete and syntax highlighting. "Consider efficient data structures for text storage (like gap buffers), and algorithms for syntax parsing." Algorithms
@@ -264,6 +207,3 @@ Create a real-time sports analytics system using sensor data. "Utilize streaming
 Implement a quantum algorithm for solving a well-known computational problem. "Discuss quantum computing principles, qubit manipulation, and specific algorithms like Grover's or Shor's algorithm." Algorithms
 Design a secure mobile payment system for developing countries. "Focus on security protocols, offline capabilities, user authentication, and low-resource optimizations." Security
 Build a scalable image processing pipeline for a photo-sharing app. "Implement distributed processing, efficient storage, and consider ML techniques for feature extraction." System Design
-
-----------------------------------------
-
