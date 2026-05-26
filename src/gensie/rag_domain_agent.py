@@ -11,17 +11,17 @@ import os
 import logging
 from pathlib import Path
 from gensie.eval import cosine_similarity
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.document_loaders import TextLoader
+# from langchain_text_splitters import RecursiveCharacterTextSplitter
+# from langchain_community.document_loaders import TextLoader
 from langchain_community.embeddings import FastEmbedEmbeddings
-from langchain_community.vectorstores import FAISS
-from langchain_core.documents import Document
+# from langchain_community.vectorstores import FAISS
+# from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from fastembed import TextEmbedding
 from gensie.eval import Evaluator
 from gensie.process_files import TextChunker
-import faiss
-import re  
+# import faiss
+# import re  
 
 # print(" rag_domain_agent.py se está ejecutando", flush=True)
 
@@ -181,40 +181,80 @@ class DomainVectorStore:
             if self.stores[domain]['documents']:
                 print(f"   ✅ {domain}: {len(self.stores[domain]['documents'])} documentos")
     
-    def search(self, query: str, domain: str, top_k: int = 3, threshold: float = 0.25) -> List[Dict[str, Any]]:
-        """Búsqueda usando cosine_similarity de eval.py"""
+    def _get_scope_indices(self, domain: str, subdomain: Optional[str] = None) -> List[int]:
+        """Devuelve los índices del dominio o del subdominio solicitado."""
+        if domain not in self.stores:
+            return []
+
+        metadata = self.stores[domain]['metadata']
+        if subdomain is None:
+            return list(range(len(metadata)))
+
+        scope_indices = [
+            idx for idx, item in enumerate(metadata)
+            if item.get('subdomain') == subdomain
+        ]
+
+        if scope_indices:
+            return scope_indices
+
+        return list(range(len(metadata)))
+
+    def search(
+        self,
+        query: str,
+        domain: str,
+        top_k: int = 3,
+        threshold: float = 0.25,
+        subdomain: Optional[str] = None,
+    ) -> List[Dict[str, Any]]:
+        """Búsqueda usando cosine_similarity de eval.py."""
         if domain not in self.stores or not self.stores[domain]['embeddings']:
             return []
-        
+
+        scope_indices = self._get_scope_indices(domain, subdomain)
+        if not scope_indices:
+            return []
+
         # Generar embedding de la query usando embed_query
         query_embedding_list = self.embedding_model.embed_query(query)
-        
+
         # Si embed_query devuelve lista, convertir a numpy si es necesario
         if isinstance(query_embedding_list, np.ndarray):
             query_embedding_list = query_embedding_list.tolist()
-        
+
         # Calcular similitud usando cosine_similarity de eval.py
         similarities = []
-        for doc_emb in self.stores[domain]['embeddings']:
+        for idx in scope_indices:
+            doc_emb = self.stores[domain]['embeddings'][idx]
             doc_emb_list = doc_emb.tolist() if hasattr(doc_emb, 'tolist') else doc_emb
             similarity = cosine_similarity(query_embedding_list, doc_emb_list)
             similarities.append(similarity)
-        
+
         top_indices = np.argsort(similarities)[-top_k:][::-1]
-        
+
         results = []
-        for idx in top_indices:
-            if similarities[idx] >= threshold:
-                results.append({
-                    'content': self.stores[domain]['documents'][idx],
-                    'score': similarities[idx],
-                    'metadata': self.stores[domain]['metadata'][idx]
-                })
+        for local_idx in top_indices:
+            idx = scope_indices[local_idx]
+            if similarities[local_idx] >= threshold:
+                results.append(
+                    {
+                        'content': self.stores[domain]['documents'][idx],
+                        'score': similarities[local_idx],
+                        'metadata': self.stores[domain]['metadata'][idx],
+                    }
+                )
         return results
         
-    def format_context(self, query: str, domain: str, top_k: int = 3) -> str:
-        """Formatea los documentos más relevantes como contexto"""
-        results = self.search(query, domain, top_k)
+    def format_context(
+        self,
+        query: str,
+        domain: str,
+        top_k: int = 3,
+        subdomain: Optional[str] = None,
+    ) -> str:
+        """Formatea los documentos más relevantes como contexto."""
+        results = self.search(query, domain, top_k, subdomain=subdomain)
         
         if not results:
             return f"⚠️ Sin documentos relevantes para dominio '{domain}'"
@@ -246,10 +286,11 @@ class RAGDomainAgent(GenSIEAgent):
                'legal', 'lifestyle', 'medical', 'stem', 'technical']
 
     def __init__(self):
+        self.max_tokens = int(os.getenv("MAX_TOKENS", "300"))
         self.client = OpenAI(
             base_url=os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:1234/v1"),
             api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
-            timeout=120
+            timeout=300
         )
         
         print("⏱️ Inicializando vectorstore (leyendo documentos procesados)...")
@@ -258,7 +299,7 @@ class RAGDomainAgent(GenSIEAgent):
         self.vector_store = DomainVectorStore(
             base_path="data/vocab",
             embedding_model=self._create_embedding_model(),
-            max_tokens=500
+            max_tokens=300
         )
         # self.vector_store: Optional[DomainVectorStore] = None
         # self._vector_store_init_error: Optional[str] = None
@@ -275,6 +316,7 @@ class RAGDomainAgent(GenSIEAgent):
         self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))
         self.presence_penalty = float(os.getenv("PRESENCE_PENALTY", "0.0"))
         self.seed = int(os.getenv("SEED", "42"))
+        self.max_tokens = int(os.getenv("MAX_TOKENS", "4096"))
 
         # Cache de prompts para evitar reconstrucción
         self._schema_cache = {}
@@ -310,12 +352,46 @@ class RAGDomainAgent(GenSIEAgent):
             return text
         return f"{text[:max_chars].rstrip()}\n[TRUNCADO]"
 
+    def _extract_subdomain_from_task(self, task: Task, domain: str) -> Optional[str]:
+        if hasattr(task, 'metadata') and isinstance(task.metadata, dict):
+            metadata_subdomain = str(task.metadata.get('subdomain', '')).strip().lower()
+            if metadata_subdomain:
+                return metadata_subdomain
+
+        task_id = str(getattr(task, 'id', '')).lower()
+        if self.vector_store is None:
+            return None
+
+        available_subdomains = [
+            item.get('subdomain')
+            for item in self.vector_store.stores.get(domain, {}).get('metadata', [])
+            if item.get('subdomain')
+        ]
+        unique_subdomains = []
+        for subdomain in available_subdomains:
+            if subdomain not in unique_subdomains:
+                unique_subdomains.append(subdomain)
+
+        for subdomain in unique_subdomains:
+            if subdomain in task_id:
+                return subdomain
+
+        task_tokens = [token for token in task_id.split('_') if token]
+        for token in task_tokens:
+            for subdomain in unique_subdomains:
+                if token in subdomain:
+                    return subdomain
+
+        return None
+
     def _build_request_messages(self, task: Task, domain: str):
         glossary = ""
+        subdomain = None
         if self.vector_store is not None:
+            subdomain = self._extract_subdomain_from_task(task, domain)
             glossary = self.vector_store.format_context(
-                task.get_input_prompt(), domain, top_k=1
-            )            
+                task.get_input_prompt(), domain, top_k=1, subdomain=subdomain
+            )
             print("Glosario añadido.")  
         glossary = self._truncate_text(glossary, 1200)
         
@@ -361,6 +437,7 @@ class RAGDomainAgent(GenSIEAgent):
                 frequency_penalty=self.frequency_penalty,
                 presence_penalty=self.presence_penalty,
                 seed=self.seed,
+                max_tokens=self.max_tokens,
                 response_format={
                     "type": "json_schema",
                     "json_schema": {
@@ -377,7 +454,11 @@ class RAGDomainAgent(GenSIEAgent):
 
             content = response.choices[0].message.content
             return json.loads(content) 
-
+        except (json.JSONDecodeError, AttributeError, IndexError) as e:
+            # Fallback for unexpected API errors
+            return {"error": f"Failed to parse model response: {str(e)}"}
         except Exception as e:
-            logger.error(f"Error en run: {e}")
+            elapsed = time.time() - start_time
+            print(f"⏱️ Error in {elapsed:.2f}s")
+            logger.error(f"Error in run: {e}")
             return {"error": str(e)}
