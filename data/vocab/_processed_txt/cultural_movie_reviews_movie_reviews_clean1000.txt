@@ -1,7 +1,6 @@
 # DOCUMENTO: movie_reviews_clean1000.csv
 # DOMINIO: cultural
 # SUBDOMINIO: movie_reviews
-# SIN_CHUNKING: true
 # TOKEN_LIMIT: 1000
 
 ================================================================================

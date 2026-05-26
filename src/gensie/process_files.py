@@ -523,8 +523,7 @@ def process_files_complete():
                 with open(txt_path, 'w', encoding='utf-8') as f:
                     f.write(f"# DOCUMENTO: {file_path.name}\n")
                     f.write(f"# DOMINIO: {domain}\n")
-                    f.write(f"# SUBDOMINIO: {subdomain}\n")
-                    f.write(f"# SIN_CHUNKING: true\n")
+                    f.write(f"# SUBDOMINIO: {subdomain}\n")                    
                     f.write(f"# TOKEN_LIMIT: 1000\n")
                     f.write("\n" + "="*80 + "\n\n")
                     f.write(content)

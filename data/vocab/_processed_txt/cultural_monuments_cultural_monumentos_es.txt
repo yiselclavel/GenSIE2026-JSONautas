@@ -1,7 +1,6 @@
 # DOCUMENTO: cultural_monumentos_es.txt
 # DOMINIO: cultural
 # SUBDOMINIO: monuments
-# SIN_CHUNKING: true
 # TOKEN_LIMIT: 1000
 
 ================================================================================

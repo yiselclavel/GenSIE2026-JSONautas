@@ -1,7 +1,6 @@
 # DOCUMENTO: technical_Software_Questions.csv
 # DOMINIO: technical
 # SUBDOMINIO: software
-# SIN_CHUNKING: true
 # TOKEN_LIMIT: 1000
 
 ================================================================================

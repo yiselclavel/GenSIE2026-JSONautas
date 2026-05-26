@@ -53,7 +53,7 @@ class FastEmbedEmbeddingsWrapper(FastEmbedEmbeddings):
 class DomainVectorStore:
     """
     Vector store que detecta dominio por prefijo del nombre de la CARPETA
-    Lee los archivos procesados
+    Lee los archivos procesados por process_files.py
     """
     
     DOMAINS = {
@@ -67,22 +67,28 @@ class DomainVectorStore:
         'technical': ['software']
     }
     
-    def __init__(self, base_path: str = "data/vocab", model_name: str = "BAAI/bge-small-en-v1.5"):
+    def __init__(self, base_path: str = "data/vocab", embedding_model=None, max_tokens: int = 1000):        
         self.base_path = Path(base_path)
-        self.model = TextEmbedding(model_name=model_name)
         self.processed_path = self.base_path / "_processed_txt"
-        # self.processed_path.mkdir(exist_ok=True)
-        # SELECCIONAR método de chunking (puede ser "paragraphs", "sentences" o "tokens")                
-        # self.chunker = TextChunker(chunk_method="paragraphs")
-        # self.chunker = TextChunker(chunk_method="sentences")        
-        self.chunker = TextChunker(chunk_method="tokens")
+        self.embedding_model = embedding_model
+        self.max_tokens = max_tokens
         
         self.stores: Dict[str, Dict] = {}
-        for domain in self.DOMAINS.keys():
-            self.stores[domain] = {'chunks': [], 'embeddings': [], 'metadata': []}
+        for domain in self.DOMAINS:
+            self.stores[domain] = {'documents': [], 'embeddings': [], 'metadata': []}
         
-        # Cargar directamente los archivos procesados
-        self._load_processed_files()
+        self._load_processed_documents()
+    
+    def _truncate_to_tokens(self, text: str, max_tokens: int = 500) -> str:
+        """Trunca texto a aproximadamente max_tokens (1 token ≈ 4 chars)"""
+        max_chars = max_tokens * 4
+        if len(text) > max_chars:
+            truncated = text[:max_chars]
+            last_space = truncated.rfind(' ')
+            if last_space > 0:
+                truncated = truncated[:last_space]
+            return truncated + "..."
+        return text
     
     def _extract_domain_and_subdomain_from_folder(self, folder_path: Path) -> tuple:
         """Detecta dominio y subdominio basado en el nombre de la CARPETA"""
@@ -95,171 +101,139 @@ class DomainVectorStore:
                     return domain, subdomain
         
         return None, None
-    
-    def _load_processed_files(self):
-        """Carga directamente los archivos TXT procesados"""
+            
+    def _load_processed_documents(self):
+        """Lee documentos desde _processed_txt y carga el embedding"""
         if not self.processed_path.exists():
-            print(f"⚠️ Carpeta de archivos procesados no encontrada: {self.processed_path}")
+            print(f"⚠️ Carpeta no encontrada: {self.processed_path}")
+            print("   Ejecuta process_files.py primero para procesar los documentos")
             return
         
         txt_files = list(self.processed_path.glob("*.txt"))
-        
         if not txt_files:
-            print(f"⚠️ No hay archivos procesados en {self.processed_path}")
+            print(f"⚠️ No hay archivos en {self.processed_path}")
             return
         
-        # print(f"📁 Cargando {len(txt_files)} archivos procesados desde {self.processed_path}")
+        print(f"📁 Cargando {len(txt_files)} documentos procesados...")
         
         for txt_path in txt_files:
-            # Extraer dominio del nombre del archivo (formato: {dominio}_{subdominio}_{nombre}.txt)
-            parts = txt_path.stem.split('_', 2)
-            if len(parts) >= 2:
+            try:
+                with open(txt_path, 'r', encoding='utf-8') as f:
+                    content = f.read()
+                
+                # Extraer dominio del nombre: {dominio}_{subdominio}_{nombre}.txt
+                parts = txt_path.stem.split('_', 2)
+                if len(parts) < 2:
+                    continue
+                
                 domain = parts[0].lower()
-                if domain in self.stores:
-                    self._load_chunks_from_file(txt_path, domain)
-    
-    def _load_chunks_from_file(self, txt_path: Path, domain: str):
-        """Lee chunks desde archivo TXT procesado y los añade a la store"""
-        try:
-            content = ""
-            with open(txt_path, 'r', encoding='utf-8') as f:
-                content = f.read()
-            # print(f"   📄 Leyendo: {txt_path.name} (tamaño: {len(content)} caracteres)")
-            # Extraer subdominio
-            subdomain = None
-            for line in content.split('\n')[:15]:
-                if line.startswith('# SUBDOMINIO: '):
-                    subdomain = line.split(': ')[1].strip().lower()
-                    break
-            
-            chunks = []
-                        
-            # Este patrón captura cualquier cosa entre ## CHUNK y el siguiente ---
-            pattern = r'## CHUNK \d+ [^\n]*\n(.*?)\n---'
-            matches = re.findall(pattern, content, re.DOTALL)
-            
-            for i, chunk_content in enumerate(matches):
-                chunk_content = chunk_content.strip()
-                if chunk_content:
-                    chunks.append({
-                        'content': chunk_content,
-                        'token_count': self.chunker.count_tokens(chunk_content),
-                        'chunk_index': i
-                    })
-            
-            # Si no encontró con el patrón, intentar dividir manualmente
-            if not chunks and '## CHUNK' in content:
-                parts = content.split('## CHUNK')
-                for part in parts[1:]:
-                    if '---' in part:
-                        chunk_text = part.split('---')[0].strip()
-                        # Eliminar la primera línea que contiene los metadatos
-                        lines = chunk_text.split('\n')
-                        if len(lines) > 1:
-                            chunk_content = '\n'.join(lines[1:]).strip()
-                        else:
-                            chunk_content = chunk_text
-                        
-                        if chunk_content:
-                            chunks.append({
-                                'content': chunk_content,
-                                'token_count': self.chunker.count_tokens(chunk_content),
-                                'chunk_index': len(chunks)
-                            })
-                            
-            # print(f"   📊 Encontrados {len(chunks)} chunks en {txt_path.name}")            
-            # Generar embeddings para cada chunk
-            for chunk in chunks:
-                self.stores[domain]['chunks'].append(chunk['content'])
+                subdomain = parts[1].lower() if len(parts) > 1 else 'unknown'
+                
+                if domain not in self.stores:
+                    continue
+                
+                # Extraer el texto real (después de la cabecera)
+                lines = content.split('\n')
+                text_lines = []
+                in_header = True
+                for line in lines:
+                    if in_header and line.startswith('# DOCUMENTO:'):
+                        continue
+                    if in_header and line.startswith('# DOMINIO:'):
+                        continue
+                    if in_header and line.startswith('# SUBDOMINIO:'):
+                        continue                    
+                    if in_header and line.startswith('# TOKEN_LIMIT:'):
+                        continue
+                    if in_header and line.startswith('=' * 80):
+                        in_header = False
+                        continue
+                    if not in_header:
+                        text_lines.append(line)
+                
+                document_text = '\n'.join(text_lines).strip()
+                
+                if not document_text:
+                    continue
+                
+                # Truncar a max_tokens
+                document_text = self._truncate_to_tokens(document_text, self.max_tokens)
+                
+                self.stores[domain]['documents'].append(document_text)
                 self.stores[domain]['metadata'].append({
                     'source': txt_path.name,
                     'domain': domain,
-                    'subdomain': subdomain,
-                    'chunk_index': chunk['chunk_index'],
-                    'token_count': chunk['token_count']
+                    'subdomain': subdomain
                 })
                 
+                # Generar embedding
                 try:
-                    embedding = list(self.model.embed([chunk['content']]))[0]
+                    embedding = list(self.embedding_model._model.embed([document_text]))[0]
                     self.stores[domain]['embeddings'].append(embedding)
                 except Exception as e:
-                    print(f"⚠️ Error generando embedding para {txt_path.name}: {e}")
-            
-            # print(f"   ✅ Cargado: {txt_path.name} → {len(chunks)} chunks, dominio: {domain}, subdominio: {subdomain}")
-            
-        except Exception as e:
-            print(f"❌ Error leyendo archivo procesado {txt_path.name}: {e}")
+                    print(f"   ⚠️ Error embedding {txt_path.name}: {e}")
+                    
+            except Exception as e:
+                print(f"❌ Error cargando {txt_path.name}: {e}")
+        
+        # Mostrar estadísticas
+        for domain in self.DOMAINS:
+            if self.stores[domain]['documents']:
+                print(f"   ✅ {domain}: {len(self.stores[domain]['documents'])} documentos")
     
-    def search(self, query: str, domain: str, top_k: int = 5, threshold: float = 0.25) -> List[Dict[str, Any]]:
-        """Busca los chunks más similares a la query dentro del dominio especificado usando cosine_similarity de eval.py"""
-        domain = domain.lower()
-        
-        if domain not in self.stores:
-            print(f"⚠️ Dominio desconocido: {domain}")
+    def search(self, query: str, domain: str, top_k: int = 3, threshold: float = 0.25) -> List[Dict[str, Any]]:
+        """Búsqueda usando cosine_similarity de eval.py"""
+        if domain not in self.stores or not self.stores[domain]['embeddings']:
             return []
         
-        store = self.stores[domain]
-        # print(f"   📊 Dominio '{domain}': {len(store['chunks'])} chunks, {len(store['embeddings'])} embeddings")
-        if not store['embeddings']:
-            print(f"⚠️ No hay embeddings para el dominio '{domain}'")
-            return []
+        # Generar embedding de la query usando embed_query
+        query_embedding_list = self.embedding_model.embed_query(query)
         
-        # Generar embedding de la query
-        query_embedding_gen = self.model.embed([query])
-        query_embedding = list(query_embedding_gen)[0]  # Obtener el primer (y único) embedding
-        query_embedding_list = query_embedding.tolist()  # Convertir numpy array a lista
-
-        # print(f"   🧠 Embedding de la query: {query_embedding_list[:5]}...")
+        # Si embed_query devuelve lista, convertir a numpy si es necesario
+        if isinstance(query_embedding_list, np.ndarray):
+            query_embedding_list = query_embedding_list.tolist()
+        
         # Calcular similitud usando cosine_similarity de eval.py
         similarities = []
-        for chunk_emb in store['embeddings']:
-            chunk_emb_list = chunk_emb.tolist()
-            similarity = cosine_similarity(query_embedding_list, chunk_emb_list)
+        for doc_emb in self.stores[domain]['embeddings']:
+            doc_emb_list = doc_emb.tolist() if hasattr(doc_emb, 'tolist') else doc_emb
+            similarity = cosine_similarity(query_embedding_list, doc_emb_list)
             similarities.append(similarity)
-        # print(f"   🔍 Similitudes calculadas: {similarities[:5]}...")
+        
         top_indices = np.argsort(similarities)[-top_k:][::-1]
         
         results = []
         for idx in top_indices:
             if similarities[idx] >= threshold:
                 results.append({
-                    'content': store['chunks'][idx],
+                    'content': self.stores[domain]['documents'][idx],
                     'score': similarities[idx],
-                    'metadata': store['metadata'][idx],
-                    'chunk_index': idx
+                    'metadata': self.stores[domain]['metadata'][idx]
                 })
-        
         return results
-    
+        
     def format_context(self, query: str, domain: str, top_k: int = 3) -> str:
-        """Formatea los chunks más relevantes como contexto"""
-        results = self.search(query, domain=domain, top_k=top_k)
+        """Formatea los documentos más relevantes como contexto"""
+        results = self.search(query, domain, top_k)
         
         if not results:
-            return f"⚠️ No se encontraron chunks relevantes para el dominio '{domain}'."
+            return f"⚠️ Sin documentos relevantes para dominio '{domain}'"
         
         context_parts = []
         for i, result in enumerate(results, 1):
             source = result['metadata'].get('source', 'unknown')
             subdomain = result['metadata'].get('subdomain', 'unknown')
             score = result['score']
-            chunk_idx = result['metadata'].get('chunk_index', 0)
-            token_count = result['metadata'].get('token_count', 0)
             content = result['content']
             
             context_parts.append(f"""
-[Chunk {i}] Fuente: {source} | Subdominio: {subdomain} | Chunk #{chunk_idx + 1} | Tokens: {token_count} | Relevancia: {score:.3f}
+[Documento {i}] Fuente: {source} | Subdominio: {subdomain} | Relevancia: {score:.3f}
 {content}
-""")
-        
+""")        
         return "\n---\n".join(context_parts)
     
     def get_domain_stats(self) -> Dict[str, int]:
-        """Devuelve estadísticas de chunks por dominio"""
-        return {
-            domain: len(self.stores[domain]['chunks'])
-            for domain in self.stores
-        }
+        return {domain: len(self.stores[domain]['documents']) for domain in self.stores}
 
 
 class RAGDomainAgent(GenSIEAgent):
@@ -277,14 +251,21 @@ class RAGDomainAgent(GenSIEAgent):
             api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
             timeout=120
         )
-
+        
+        print("⏱️ Inicializando vectorstore (leyendo documentos procesados)...")
+        # evaluator = Evaluator(model_name="BAAI/bge-small-en-v1.5")
+        # wrapped_embedding_model = FastEmbedEmbeddingsWrapper(evaluator.model)    
+        self.vector_store = DomainVectorStore(
+            base_path="data/vocab",
+            embedding_model=self._create_embedding_model(),
+            max_tokens=500
+        )
         # self.vector_store: Optional[DomainVectorStore] = None
         # self._vector_store_init_error: Optional[str] = None
-        self.vector_store = DirectVectorStore(
-        base_path="data/vocab",
-            embedding_model=wrapped_embedding_model,
-            max_tokens=1000
-        )
+        # self.vector_store = DomainVectorStore(
+        #     base_path="data/vocab",
+        #     model_name="BAAI/bge-small-en-v1.5"
+        # )
 
         self.system_prompt = self._load_system_prompt()
 
@@ -303,27 +284,6 @@ class RAGDomainAgent(GenSIEAgent):
         if evaluator.model is None:
             return FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
         return FastEmbedEmbeddingsWrapper(evaluator.model)
-
-    def _ensure_vector_store(self) -> None:
-        if self.vector_store is not None:
-            return
-
-        with self._vector_store_lock:
-            if self.vector_store is not None:
-                return
-
-            try:
-                print("⏱️ Inicializando vectorstore...")
-                self.vector_store = DomainVectorStore(
-                    base_path="data/vocab",
-                    embedding_model=self._create_embedding_model(),
-                    chunk_method='sentences'  # SELECCIONAR "paragraphs", "sentences" o "tokens"
-                )
-                self._vector_store_init_error = None
-            except Exception as e:
-                self._vector_store_init_error = str(e)
-                logger.exception("Error inicializando vectorstore")
-                self.vector_store = None
 
     def _load_system_prompt(self) -> str:
         prompt_path = Path(__file__).parent / 'system_prompt_rag.md'
@@ -345,30 +305,41 @@ class RAGDomainAgent(GenSIEAgent):
                 return domain
         return 'unknown'
 
-    def build_prompt(self, user_prompt: str, domain: str) -> str:
-        """Construcción rápida de prompt"""
-        self._ensure_vector_store()
+    def _truncate_text(self, text: str, max_chars: int) -> str:
+        if len(text) <= max_chars:
+            return text
+        return f"{text[:max_chars].rstrip()}\n[TRUNCADO]"
 
-        if self.vector_store is None:
-            context = (
-                f"⚠️ Vectorstore no disponible: "
-                f"{self._vector_store_init_error or 'error desconocido'}"
+    def _build_request_messages(self, task: Task, domain: str):
+        glossary = ""
+        if self.vector_store is not None:
+            glossary = self.vector_store.format_context(
+                task.get_input_prompt(), domain, top_k=1
+            )            
+            print("Glosario añadido.")  
+        glossary = self._truncate_text(glossary, 1200)
+        
+        user_prompt = task.instruction
+
+        schema_key = getattr(task, 'id', 'unknown')
+        if schema_key not in self._schema_cache:
+            self._schema_cache[schema_key] = json.dumps(
+                task.target_schema, ensure_ascii=False, indent=2
             )
-        else:
-            # Obtener contexto del vectorstore
-            context = self.vector_store.format_context(
-                user_prompt, domain, top_k=2)
+        schema_str = self._schema_cache[schema_key]
 
-        # Prompt minimalista
-        prompt = f"""## DOMINIO: {domain.upper()}
-## CONTEXTO
-{context}
+        system_prompt = self.system_prompt.replace(
+            "{instruction}", task.instruction
+        ).replace(
+            "{schema}", schema_str
+        ).replace(
+            "{context}", task.input_text
+        ).replace(
+            "{glossary}", glossary
+        )
 
-## TAREA
-{user_prompt}"""
-
-        return prompt
-
+        return system_prompt, user_prompt
+ 
     def run(self, task: Task, model: str) -> Dict[str, Any]:
         start_time = time.time()
 
@@ -376,26 +347,7 @@ class RAGDomainAgent(GenSIEAgent):
         task_id = getattr(task, 'id', 'unknown')
         print(f"🔍 [{domain.upper()}] {task_id}")
 
-        # Construir prompts
-        user_prompt = task.get_input_prompt()
-        enhanced_prompt = self.build_prompt(user_prompt, domain)
-
-        # Cachear schema JSON
-        schema_key = task_id
-        if schema_key not in self._schema_cache:
-            self._schema_cache[schema_key] = json.dumps(
-                task.target_schema, ensure_ascii=False, indent=2
-            )
-        schema_str = self._schema_cache[schema_key]
-
-        # System prompt con placeholders
-        system_prompt = self.system_prompt.replace(
-            "{instruction}", task.instruction
-        ).replace(
-            "{schema}", schema_str
-        ).replace(
-            "{context}", task.input_text
-        )
+        system_prompt, enhanced_prompt = self._build_request_messages(task, domain)
 
         try:
             response = self.client.chat.completions.create(

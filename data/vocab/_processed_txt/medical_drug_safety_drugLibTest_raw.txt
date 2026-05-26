@@ -1,7 +1,6 @@
 # DOCUMENTO: drugLibTest_raw.tsv
 # DOMINIO: medical
 # SUBDOMINIO: drug_safety
-# SIN_CHUNKING: true
 # TOKEN_LIMIT: 1000
 
 ================================================================================

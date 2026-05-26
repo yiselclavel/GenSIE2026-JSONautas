@@ -1,7 +1,6 @@
 # DOCUMENTO: 06_97.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# SIN_CHUNKING: true
 # TOKEN_LIMIT: 1000
 
 ================================================================================

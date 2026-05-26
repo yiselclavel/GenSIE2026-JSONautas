@@ -1,4 +1,4 @@
-import pickle
+# import pickle
 import time
 import threading
 import numpy as np
@@ -11,15 +11,15 @@ from openai import OpenAI
 from typing import List, Dict, Any, Optional
 from dotenv import load_dotenv
 from pathlib import Path
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.document_loaders import TextLoader
+# from langchain_text_splitters import RecursiveCharacterTextSplitter
+# from langchain_community.document_loaders import TextLoader
 from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from fastembed import TextEmbedding
 from gensie.eval import Evaluator
-from gensie.process_files import TextChunker
+# from gensie.process_files import TextChunker
 import faiss
 import re  
 
@@ -47,7 +47,7 @@ class FastEmbedEmbeddingsWrapper(FastEmbedEmbeddings):
         return embeddings[0].tolist()
 
 
-class DomainVectorStore:
+class FAISSVectorStore:
     """
     Vector store optimizado: UN índice FAISS con filtrado por metadata
     """
@@ -63,20 +63,80 @@ class DomainVectorStore:
         'technical': ['software']
     }
 
-    def __init__(self, base_path: str = "data/vocab", embedding_model: Optional[Embeddings] = None, model_name: str = "BAAI/bge-small-en-v1.5", chunk_method: str = "tokens"):
+    def __init__(self, base_path: str = "data/vocab", embedding_model: Optional[Embeddings] = None, model_name: str = "BAAI/bge-small-en-v1.5", chunk_method: str = "tokens", lazy: bool = False):
         self.base_path = Path(base_path)
-        self.processed_path = self.base_path / "_processed_txt"
+        self.processed_path = self._resolve_processed_path(chunk_method)
         self.chunks_cache_path = self.processed_path / \
             f"_chunks_cache_{chunk_method}.pkl"
         self.faiss_index_path = self.processed_path / \
             f"faiss_index_{chunk_method}"
         self.chunk_method = chunk_method  # 'tokens', 'sentences', 'paragraphs'
+        self.lazy = lazy
 
         self.vectorstore: Optional[FAISS] = None
         self.embedding_model: Optional[Embeddings] = embedding_model
+        self._fallback_documents: List[Document] = []
 
-        # Inicializar rápido
-        self._initialize_vectorstore(model_name)
+        self._load_fallback_documents()
+
+        if not lazy:
+            self._initialize_vectorstore(model_name)
+
+    def _resolve_processed_path(self, chunk_method: str) -> Path:
+        """Resuelve la ruta de archivos procesados usando el mejor candidato disponible."""
+        candidates = [
+            self.base_path / f"_processed_txt {chunk_method.upper()} 30",
+            self.base_path / "_processed_txt SENTENCES 30"            
+        ]
+
+        for candidate in candidates:
+            if candidate.exists() and any(candidate.glob("*.txt")):
+                return candidate
+
+        return self.base_path / f"_processed_txt {chunk_method.upper()} 30"
+
+    def _load_fallback_documents(self) -> List[Document]:
+        """Carga los documentos procesados una vez para búsquedas de respaldo."""
+        if self._fallback_documents:
+            return self._fallback_documents
+
+        if not self.processed_path.exists():
+            raise FileNotFoundError(f"Carpeta no encontrada: {self.processed_path}")
+
+        documents = []
+        txt_files = list(self.processed_path.glob("*.txt"))
+        for txt_path in txt_files:
+            try:
+                with open(txt_path, 'r', encoding='utf-8') as f:
+                    content = f.read()
+
+                parts = txt_path.stem.split('_', 2)
+                subdomain = parts[1].lower() if len(parts) > 1 else 'unknown'
+                domain = self._get_domain_for_subdomain(subdomain)
+
+                pattern = r'## CHUNK \d+ [^\n]*\n(.*?)\n---'
+                matches = re.findall(pattern, content, re.DOTALL)
+
+                for i, chunk_content in enumerate(matches):
+                    chunk_content = chunk_content.strip()
+                    if not chunk_content:
+                        continue
+
+                    documents.append(Document(
+                        page_content=chunk_content,
+                        metadata={
+                            'source': txt_path.name,
+                            'subdomain': subdomain,
+                            'domain': domain,
+                            'chunk_index': i,
+                            'chunk_method': self.chunk_method,
+                        },
+                    ))
+            except Exception as e:
+                logger.error(f"Error cargando fallback en {txt_path.name}: {e}")
+
+        self._fallback_documents = documents
+        return documents
 
     def _initialize_vectorstore(self, model_name: str):
         """Carga rápida desde caché o creación única"""
@@ -89,7 +149,6 @@ class DomainVectorStore:
             )
         assert self.embedding_model is not None
 
-        # Verificar si existe el índice para este método de chunking
         if self.faiss_index_path.exists() and (self.faiss_index_path / "index.faiss").exists():
             print(
                 f"📂 Cargando FAISS desde caché (método: {self.chunk_method})...")
@@ -109,81 +168,36 @@ class DomainVectorStore:
         """
         Lee los chunks ya creados por process_files.py (NO crea nuevos chunks)
         """
-        if not self.processed_path.exists():
-            raise FileNotFoundError(f"Carpeta no encontrada: {self.processed_path}")
-
+        documents = self._load_fallback_documents()
         print(f"📁 Leyendo chunks preprocesados (método original: {self.chunk_method})")
-
-        documents = []
-        txt_files = list(self.processed_path.glob("*.txt"))
-        print(f"📁 Cargando {len(txt_files)} archivos...")
-
-        for txt_path in txt_files:
-            try:
-                with open(txt_path, 'r', encoding='utf-8') as f:
-                    content = f.read()
-
-                # Extraer metadata del nombre: domain_subdomain_*.txt
-                parts = txt_path.stem.split('_', 2)
-                subdomain = parts[1].lower() if len(parts) > 1 else 'unknown'
-                domain = self._get_domain_for_subdomain(subdomain)
-
-                # LEER CHUNKS EXISTENTES (no crear nuevos)
-                pattern = r'## CHUNK \d+ [^\n]*\n(.*?)\n---'
-                matches = re.findall(pattern, content, re.DOTALL)
-
-                for i, chunk_content in enumerate(matches):
-                    chunk_content = chunk_content.strip()
-                    if not chunk_content:
-                        continue
-
-                    from langchain_core.documents import Document
-                    doc = Document(
-                        page_content=chunk_content,
-                        metadata={
-                            'source': txt_path.name,
-                            'subdomain': subdomain,
-                            'domain': domain,
-                            'chunk_index': i,
-                            'chunk_method': self.chunk_method
-                        }
-                    )
-                    documents.append(doc)
-
-                # Si no encontró chunks con el patrón, el archivo puede ser de otro método
-                if not matches:
-                    print(f"   ⚠️ {txt_path.name}: No se encontraron chunks (método {self.chunk_method} no coincide?)")
-
-            except Exception as e:
-                logger.error(f"Error en {txt_path.name}: {e}")
-
         print(f"📄 {len(documents)} chunks leídos desde archivos procesados")
-        
+
         if not documents:
             raise ValueError("No se encontraron chunks. Ejecuta process_files.py primero")
 
         assert self.embedding_model is not None
 
-        # Generar embeddings
         texts = [doc.page_content for doc in documents]
         embeddings_list = self.embedding_model.embed_documents(texts)
         embeddings_array = np.array(embeddings_list).astype('float32')
 
-        # Normalizar para cosine similarity
         faiss.normalize_L2(embeddings_array)
 
-        # Crear índice HNSW
         dimension = embeddings_array.shape[1]
         index = faiss.IndexHNSWFlat(dimension, 32)
         index.hnsw.efConstruction = 40
         index.hnsw.efSearch = 16
         index.add(embeddings_array)
 
-        # Crear vectorstore con el índice personalizado
-        self.vectorstore = FAISS.from_documents(documents, self.embedding_model)
+        unique_ids = [f"sentences-{i}" for i in range(len(documents))]
+        self.vectorstore = FAISS.from_embeddings(
+            text_embeddings=list(zip(texts, embeddings_list)),
+            embedding=self.embedding_model,
+            metadatas=[doc.metadata for doc in documents],
+            ids=unique_ids,
+        )
         self.vectorstore.index = index
 
-        # Guardar
         self.vectorstore.save_local(str(self.faiss_index_path))
         print(f"💾 FAISS guardado en disco (método: {self.chunk_method})")
 
@@ -194,25 +208,41 @@ class DomainVectorStore:
                 return domain
         return 'unknown'
 
+    def _fallback_search(self, query: str, domain: str, top_k: int = 3) -> List[str]:
+        """Búsqueda de respaldo basada en coincidencias de términos sobre los chunks cargados."""
+        query_tokens = [token for token in re.findall(r"[a-z0-9áéíóúüñ]+", query.lower()) if token]
+        if not query_tokens:
+            return []
+
+        scored = []
+        for doc in self._fallback_documents:
+            if domain and doc.metadata.get('domain') != domain:
+                continue
+
+            text = doc.page_content.lower()
+            score = sum(1 for token in query_tokens if token in text)
+            if score > 0:
+                scored.append((score, doc))
+
+        scored.sort(key=lambda item: (-item[0], item[1].metadata.get('chunk_index', 0)))
+        return [doc.page_content for _, doc in scored[:top_k]]
+
     def search(self, query: str, domain: str, top_k: int = 3) -> List[str]:
         """
-        Búsqueda ultra rápida con índice HNSW
+        Búsqueda ultra rápida con índice HNSW o respaldo léxico.
         """
-        if not self.vectorstore:
-            return []
+        if self.vectorstore is None:
+            return self._fallback_search(query, domain, top_k)
 
         try:
             assert self.embedding_model is not None
-            # Generar embedding de la query
             query_embedding = self.embedding_model.embed_query(query)
             query_array = np.array([query_embedding]).astype('float32')
             faiss.normalize_L2(query_array)
 
-            # Búsqueda en índice HNSW (ultra rápida)
             scores, indices = self.vectorstore.index.search(
                 query_array, top_k * 3)
 
-            # Filtrar resultados por dominio
             results = []
             for _, idx in zip(scores[0], indices[0]):
                 docstore_id = self.vectorstore.index_to_docstore_id.get(int(idx))
@@ -229,7 +259,7 @@ class DomainVectorStore:
 
         except Exception as e:
             logger.error(f"Error en búsqueda: {e}")
-            return []
+            return self._fallback_search(query, domain, top_k)
 
     def format_context(self, query: str, domain: str, top_k: int = 3) -> str:
         """Formatea contexto"""
@@ -238,7 +268,6 @@ class DomainVectorStore:
         if not chunks:
             return f"⚠️ Sin contexto para dominio '{domain}'"
 
-        # Truncar cada chunk
         truncated_chunks = []
         for i, chunk in enumerate(chunks, 1):
             truncated = self._truncate_text(chunk, max_tokens=500)
@@ -267,9 +296,10 @@ class RAGDomainChunkingAgent(GenSIEAgent):
             timeout=120
         )
 
-        self.vector_store: Optional[DomainVectorStore] = None
+        self.vector_store: Optional[FAISSVectorStore] = None
         self._vector_store_init_error: Optional[str] = None
         self._vector_store_lock = threading.Lock()
+        self._vector_store_init_thread: Optional[threading.Thread] = None
 
         self.system_prompt = self._load_system_prompt()
 
@@ -297,18 +327,40 @@ class RAGDomainChunkingAgent(GenSIEAgent):
             if self.vector_store is not None:
                 return
 
+            if self._vector_store_init_thread is not None and self._vector_store_init_thread.is_alive():
+                return
+
             try:
-                print("⏱️ Inicializando vectorstore...")
                 self.vector_store = DomainVectorStore(
                     base_path="data/vocab",
-                    embedding_model=self._create_embedding_model(),
-                    chunk_method='sentences'  # SELECCIONAR "paragraphs", "sentences" o "tokens"
+                    embedding_model=None,
+                    chunk_method='sentences',
+                    lazy=True,
                 )
-                self._vector_store_init_error = None
             except Exception as e:
                 self._vector_store_init_error = str(e)
-                logger.exception("Error inicializando vectorstore")
+                logger.exception("Error creando vectorstore de respaldo")
                 self.vector_store = None
+                return
+
+            def _init_vector_store() -> None:
+                try:
+                    print("⏱️ Inicializando vectorstore...")
+                    self.vector_store.embedding_model = self._create_embedding_model()
+                    self.vector_store._initialize_vectorstore("BAAI/bge-small-en-v1.5")
+                    self._vector_store_init_error = None
+                except Exception as e:
+                    self._vector_store_init_error = str(e)
+                    logger.exception("Error inicializando vectorstore")
+                finally:
+                    self._vector_store_init_thread = None
+
+            self._vector_store_init_error = "Vectorstore inicializándose en segundo plano..."
+            self._vector_store_init_thread = threading.Thread(
+                target=_init_vector_store,
+                name="vectorstore-init",
+            )
+            self._vector_store_init_thread.start()
 
     def _load_system_prompt(self) -> str:
         prompt_path = Path(__file__).parent / 'system_prompt_rag.md'
@@ -340,11 +392,9 @@ class RAGDomainChunkingAgent(GenSIEAgent):
                 f"{self._vector_store_init_error or 'error desconocido'}"
             )
         else:
-            # Obtener contexto del vectorstore
             context = self.vector_store.format_context(
                 user_prompt, domain, top_k=2)
 
-        # Prompt minimalista
         prompt = f"""## DOMINIO: {domain.upper()}
 ## CONTEXTO
 {context}

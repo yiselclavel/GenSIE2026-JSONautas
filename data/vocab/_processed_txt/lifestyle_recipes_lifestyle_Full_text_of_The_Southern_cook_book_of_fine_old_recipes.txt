@@ -1,7 +1,6 @@
 # DOCUMENTO: lifestyle_Full_text_of_The_Southern_cook_book_of_fine_old_recipes.txt
 # DOMINIO: lifestyle
 # SUBDOMINIO: recipes
-# SIN_CHUNKING: true
 # TOKEN_LIMIT: 1000
 
 ================================================================================

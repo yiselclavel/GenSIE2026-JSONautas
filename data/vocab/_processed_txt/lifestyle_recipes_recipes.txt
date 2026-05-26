@@ -1,7 +1,6 @@
 # DOCUMENTO: recipes.csv
 # DOMINIO: lifestyle
 # SUBDOMINIO: recipes
-# SIN_CHUNKING: true
 # TOKEN_LIMIT: 1000
 
 ================================================================================

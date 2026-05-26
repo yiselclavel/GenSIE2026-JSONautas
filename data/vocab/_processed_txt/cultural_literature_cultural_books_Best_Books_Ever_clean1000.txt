@@ -1,7 +1,6 @@
 # DOCUMENTO: cultural_books_Best_Books_Ever_clean1000.csv
 # DOMINIO: cultural
 # SUBDOMINIO: literature
-# SIN_CHUNKING: true
 # TOKEN_LIMIT: 1000
 
 ================================================================================

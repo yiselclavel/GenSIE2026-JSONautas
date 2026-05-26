@@ -1,7 +1,6 @@
 # DOCUMENTO: ecology.csv
 # DOMINIO: environmental
 # SUBDOMINIO: ecology
-# SIN_CHUNKING: true
 # TOKEN_LIMIT: 1000
 
 ================================================================================

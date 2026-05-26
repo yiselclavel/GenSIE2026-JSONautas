@@ -81,13 +81,13 @@ class OfficialParticipant(Participant):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
             #"baseline": BasicAgent(),
-            "prompt_eng" : PromptEngAgent(),
+            # "prompt_eng" : PromptEngAgent(),
             # "rag": RAGAgent(),
             "rag_domain": RAGDomainAgent(),
             # "rag_chunking": RAGDomainChunkingAgent(),            
             #"grammar_cd": GrammarCDApproachAgent(),
             #"gramar_cd_prompt": GrammarCDPromptApproachAgent(),
-            "grammar_cd": GrammarCDSpanishApproachAgent(), 
+            # "grammar_cd": GrammarCDSpanishApproachAgent(), 
         }
 
     def get_info(self) -> ParticipantInfo:
