@@ -362,9 +362,10 @@ class RAGDomainAgent(GenSIEAgent):
         if self.vector_store is None:
             return None
 
+        stores = getattr(self.vector_store, 'stores', {})
         available_subdomains = [
             item.get('subdomain')
-            for item in self.vector_store.stores.get(domain, {}).get('metadata', [])
+            for item in stores.get(domain, {}).get('metadata', [])
             if item.get('subdomain')
         ]
         unique_subdomains = []
