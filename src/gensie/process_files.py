@@ -27,8 +27,9 @@ class TextChunker:
         - chunk_tokens: número de tokens por chunk (ej. 1000)
         - overlap_tokens: tokens de solapamiento entre chunks (ej. 100)
         - max_text_size: tamaño máximo de texto (en caracteres) para procesar en memoria
-        - chunk_by_tokens: método principal para dividir texto en chunks de tokens
-        - _chunk_single_block: método interno para dividir un bloque de texto en chunks de tokens   
+        - chunk_by_tokens: método principal para dividir texto en chunks de tokens        
+        - chunk_by_sentences: método principal para dividir texto en chunks de oraciones
+        - chunk_by_paragraphs: étodo principal para dividir texto en chunks de párafos
     """
 
     def __init__(self, chunk_tokens: int = 1000, overlap_tokens: int = 100, max_text_size: int = 1000000,  chunk_method: str = "tokens"):
@@ -38,7 +39,7 @@ class TextChunker:
         self.max_text_size = max_text_size  # 1MB limit per chunk before tokenization
         self.chunk_method = chunk_method  # 'tokens', 'sentences', 'paragraphs'
 
-    def chunk_by_sentences(self, text: str, max_chars: int = None) -> List[Dict[str, Any]]:
+    def chunk_by_sentences(self, text: str, max_chars: int = 0) -> List[Dict[str, Any]]: # 
         """
         Divide el texto por oraciones respetando puntuación.
         Cada chunk tiene como máximo max_chars caracteres (o chunk_tokens si no se especifica).
@@ -47,7 +48,7 @@ class TextChunker:
             return []
         
         # Si no se especifica max_chars, usar equivalente aproximado de chunk_tokens
-        if max_chars is None:
+        if max_chars == 0:
             # Estimación: 1 token ≈ 4 caracteres
             max_chars = self.chunk_tokens * 4
         
@@ -133,7 +134,7 @@ class TextChunker:
         
         return chunks
 
-    def chunk_by_paragraphs(self, text: str, max_chars: int = None) -> List[Dict[str, Any]]:
+    def chunk_by_paragraphs(self, text: str, max_chars: int = 0) -> List[Dict[str, Any]]:
         """
         Divide el texto por párrafos respetando estructura.
         Cada chunk tiene como máximo max_chars caracteres (o chunk_tokens si no se especifica).
@@ -142,7 +143,7 @@ class TextChunker:
             return []
         
         # Si no se especifica max_chars, usar equivalente aproximado de chunk_tokens
-        if max_chars is None:
+        if max_chars == 0:
             max_chars = self.chunk_tokens * 4
         
         # Dividir por saltos de línea dobles (párrafos)
@@ -204,7 +205,6 @@ class TextChunker:
             })
         
         return chunks
-
 
     def chunk_by_tokens(self, text: str) -> List[Dict[str, Any]]:
         """
@@ -382,13 +382,17 @@ def save_chunks_to_file(processed_path: Path, domain: str, subdomain: str,
     return txt_path
 
 
-def main():
+def process_files_by_chunking ():
+    """
+    Procesa archivos JSON/XML/TXT usando text_processor.py y crea chunkings según el método selecionado
+    Guarda como TXT plano en _processed_txt, cada archivo original se guarda como un solo TXT
+    """
     base_path = Path("data/vocab")
     processed_path = base_path / "_processed_txt"
     processed_path.mkdir(exist_ok=True)
 
      # Seleccionar método de chunking: 'tokens', 'sentences', o 'paragraphs'
-    CHUNK_METHOD = "sentences"  # Cambiar según necesidad
+    CHUNK_METHOD = "paragraphs"  # Cambiar según necesidad
         
     chunker = TextChunker(
         chunk_tokens=1000, 
@@ -463,9 +467,81 @@ def main():
                 continue
 
     print("\n" + "="*60)
+    print("PROCESAMIENTO CON CHUNKING COMPLETADO")
+    print("="*60)
+
+
+
+def process_files_complete():
+    """
+    Procesa archivos JSON/XML/TXT usando text_processor.py (SIN CHUNKING)
+    Guarda como TXT plano en _processed_txt, cada archivo original se guarda como un solo TXT
+    """
+    from gensie.text_processor import process_file_to_text
+    
+    base_path = Path("data/vocab")
+    processed_path = base_path / "_processed_txt"
+    processed_path.mkdir(exist_ok=True)
+
+    print("="*60)
+    print("PROCESANDO ARCHIVOS usando text_processor)")
+    print("="*60)
+    
+    for folder_path in base_path.iterdir():
+        if not folder_path.is_dir() or folder_path.name == "_processed_txt":
+            continue
+
+        domain, subdomain = extract_domain_and_subdomain_from_folder(folder_path)
+        if domain is None:
+            print(f"⚠️ Carpeta ignorada: {folder_path.name}")
+            continue
+
+        print(f"\n📁 Procesando: {folder_path.name} → {domain}/{subdomain}")
+
+        for file_path in folder_path.rglob("*"):
+            if not file_path.is_file():
+                continue
+
+            txt_filename = f"{domain}_{subdomain}_{file_path.stem}.txt"
+            txt_path = processed_path / txt_filename
+
+            if txt_path.exists():
+                print(f"   ⏭️ Ya existe: {txt_filename}")
+                continue
+
+            try:
+                print(f"   📄 Procesando: {file_path.name}")
+                
+                # Usar text_processor existente
+                content = process_file_to_text(file_path)
+                
+                if content is None or not content.strip():
+                    print(f"   ⚠️ Sin contenido: {file_path.name}")
+                    continue
+                
+                # Guardar TXT plano
+                with open(txt_path, 'w', encoding='utf-8') as f:
+                    f.write(f"# DOCUMENTO: {file_path.name}\n")
+                    f.write(f"# DOMINIO: {domain}\n")
+                    f.write(f"# SUBDOMINIO: {subdomain}\n")
+                    f.write(f"# SIN_CHUNKING: true\n")
+                    f.write(f"# TOKEN_LIMIT: 1000\n")
+                    f.write("\n" + "="*80 + "\n\n")
+                    f.write(content)
+                
+                print(f"   ✅ Guardado: {txt_filename} ({len(content)} caracteres)")
+                gc.collect()
+                
+            except Exception as e:
+                print(f"   ❌ Error procesando {file_path.name}: {e}")
+                continue
+
+    print("\n" + "="*60)
     print("PROCESAMIENTO COMPLETADO")
     print("="*60)
 
+
+  
 
 if __name__ == "__main__":
     # pd.set_option('display.max_columns', None)  # Mostrar todas las columnas
@@ -573,5 +649,6 @@ if __name__ == "__main__":
     # xml_restantes = glob.glob(os.path.join(ruta_xml, "*.xml"))
     # print(f"\n📄 Archivos XML restantes: {len(xml_restantes)}")
 
-    main()
+    # process_files_by_chunking()
+    process_files_complete()
     # print(f"Usando dispositivo: {device}")

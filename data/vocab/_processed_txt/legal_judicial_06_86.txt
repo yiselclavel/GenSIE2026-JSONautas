@@ -2,25 +2,18 @@
 # DOMINIO: legal
 # SUBDOMINIO: judicial
 # TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# CHUNK_METHOD: sentences
+# CHUNK_SIZE_CHARS: ~4000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 409)
+## CHUNK 1 (tokens: 408, method: sentences)
 CZAH v Minister for Immigration and Multicultural Affairs [2006] FCA 86 (13 February 2006)
 http://www.austlii.edu.au/au/cases/cth/FCA/2006/86.html
 no point of principle
 migration
-1 This is an application for an extension of time in which to seek leave to appeal from a judgment of a Federal Magistrate of 9 August 2005.
-That judgment concerned an application for judicial review of a decision of the Refugee Review Tribunal of 17 June 2003.
-The application was dismissed by the Federal Magistrate as incompetent, because the Federal Magistrate concluded that the Tribunal's decision was a privative clause decision and in relation to such a decision applications had to be made within specified times.
-The Federal Magistrate was, in my view, correct in reaching the conclusion he did.
-It was against a background in which the applicant had litigated both in the Federal Court and the Full Court of the Federal Court and the High Court the question of whether or not the Tribunal's decision was attended by jurisdictional error.
-2 In my opinion, the prospects of the applicant succeeding in any appeal, were time to be extended and leave given, are remote in the extreme.
-Accordingly, the application for an extension of time in which to seek leave to appeal is refused with costs.
-I certify that the preceding two (2) numbered paragraphs are a true copy of the Reasons for Judgment herein of the Honourable Justice Moore.
-Associate:
+1 This is an application for an extension of time in which to seek leave to appeal from a judgment of a Federal Magistrate of 9 August 2005. That judgment concerned an application for judicial review of a decision of the Refugee Review Tribunal of 17 June 2003. The application was dismissed by the Federal Magistrate as incompetent, because the Federal Magistrate concluded that the Tribunal's decision was a privative clause decision and in relation to such a decision applications had to be made within specified times. The Federal Magistrate was, in my view, correct in reaching the conclusion he did. It was against a background in which the applicant had litigated both in the Federal Court and the Full Court of the Federal Court and the High Court the question of whether or not the Tribunal's decision was attended by jurisdictional error.
+2 In my opinion, the prospects of the applicant succeeding in any appeal, were time to be extended and leave given, are remote in the extreme. Accordingly, the application for an extension of time in which to seek leave to appeal is refused with costs. I certify that the preceding two (2) numbered paragraphs are a true copy of the Reasons for Judgment herein of the Honourable Justice Moore. Associate:
 Dated: 20 February 2006
 The Applicant appeared in person
 Counsel for the First Respondent: A Chand

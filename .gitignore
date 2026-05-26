@@ -214,3 +214,6 @@ src/gensie/__pycache__/*
 
 server_logs.txt
 docs/integracion_modelos_docker.md
+
+/.idea/*
+

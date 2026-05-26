@@ -1,7 +1,7 @@
-# DOCUMENTO: movie_reviews_clean1000.csv
+500# DOCUMENTO: movie_reviews_clean1000.csv
 # DOMINIO: cultural
 # SUBDOMINIO: movie_reviews
-# TOTAL_CHUNKS: 3535
+# TOTAL_CHUNKS: 1000
 # CHUNK_SIZE_TOKENS: 1000
 # OVERLAP_TOKENS: 100
 

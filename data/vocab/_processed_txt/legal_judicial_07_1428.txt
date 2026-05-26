@@ -2,12 +2,12 @@
 # DOMINIO: legal
 # SUBDOMINIO: judicial
 # TOTAL_CHUNKS: 2
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# CHUNK_METHOD: sentences
+# CHUNK_SIZE_CHARS: ~4000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 1000)
+## CHUNK 1 (tokens: 999, method: sentences)
 Ashmere Cove Pty Ltd v Knightsbridge Managed Funds Ltd (In liq) [2007] FCA 1428 (11 September 2007)
 http://www.austlii.edu.au/au/cases/cth/FCA/2007/1428.html
 insolvency
@@ -57,26 +57,14 @@ KNIGHTSBRIDGE MANAGED FUNDS LIMITED (IN LIQ)
 Second Respondent
 JUDGE: FRENCH J DATE OF ORDER: 11 SEPTEMBER 2007 WHERE MADE: PERTH
 THE COURT ORDERS THAT:
-1.
-The applicants have leave pursuant to s 500(2) of the Corporations Act 2001 (Cth) to commence and proceed with proceeding WAD 305 of 2006 against the second respondent herein, such leave to be given nunc pro tunc to the extent necessary, on the conditions set out below.
-2.
-The applicants shall not be at liberty to enter judgment against the second respondent herein, nor to enforce any judgment against I, without leave of the Honourable Court to do so.
-3.
-Unless and until further order to the contrary, the second respondent herein shall not be required to participate further, or take any further steps, in the proceedings WAD 305 of 2006.
-4.
-The costs of this application be reserved until after the determination of WAD 305 of 2006 or until further orders.
-Note: Settlement and entry of orders is dealt with in Order 36 of the Federal Court Rules .
-IN
+1. The applicants have leave pursuant to s 500(2) of the Corporations Act 2001 (Cth) to commence and proceed with proceeding WAD 305 of 2006 against the second respondent herein, such leave to be given nunc pro tunc to the extent necessary, on the conditions set out below.
+2. The applicants shall not be at liberty to enter judgment against the second respondent herein, nor to enforce any judgment against I, without leave of the Honourable Court to do so.
+3. Unless and until further order to the contrary, the second respondent herein shall not be required to participate further, or take any further steps, in the proceedings WAD 305 of 2006.
+4. The costs of this application be reserved until after the determination of WAD 305 of 2006 or until further orders. Note: Settlement and entry of orders is dealt with in Order 36 of the Federal Court Rules .
 
 ----------------------------------------
 
-## CHUNK 2 (tokens: 643)
- without leave of the Honourable Court to do so.
-3.
-Unless and until further order to the contrary, the second respondent herein shall not be required to participate further, or take any further steps, in the proceedings WAD 305 of 2006.
-4.
-The costs of this application be reserved until after the determination of WAD 305 of 2006 or until further orders.
-Note: Settlement and entry of orders is dealt with in Order 36 of the Federal Court Rules .
+## CHUNK 2 (tokens: 544, method: sentences)
 IN THE FEDERAL COURT OF AUSTRALIA
 WESTERN AUSTRALIA DISTRICT REGISTRY WAD 307 OF 2006
 BETWEEN: ASHMERE COVE PTY LTD
@@ -106,11 +94,7 @@ KNIGHTSBRIDGE MANAGED FUNDS LIMITED (IN LIQ)
 Second Respondent
 JUDGE: FRENCH J DATE: 11 SEPTEMBER 2007 PLACE: PERTH
 REASONS FOR ORDERS ON LEAVE TO PROCEED AGAINST SECOND RESPONDENT
-1 Having regard to the conclusions which I have reached in the related proceedings, WAD 305 of 2006 allowing joinder of the second respondent's Insurers, I propose to give leave to the applicants to proceed against the second respondent in that action.
-The opposition to the grant of that leave was substantially based upon argument against the joinder of the Insurers.
-I shall make an order in terms of the minute proposed by the applicants.
-I certify that the preceding one (1) numbered paragraphs are a true copy of the Reasons for Judgment herein of the Honourable Justice French.
-Associate:
+1 Having regard to the conclusions which I have reached in the related proceedings, WAD 305 of 2006 allowing joinder of the second respondent's Insurers, I propose to give leave to the applicants to proceed against the second respondent in that action. The opposition to the grant of that leave was substantially based upon argument against the joinder of the Insurers. I shall make an order in terms of the minute proposed by the applicants. I certify that the preceding one (1) numbered paragraphs are a true copy of the Reasons for Judgment herein of the Honourable Justice French. Associate:
 Dated: 11 September 2007
 Counsel for the Applicants: Mr MD Cuerden
 Solicitor for the Applicants: Dwyer Durack
