@@ -285,8 +285,7 @@ class RAGDomainAgent(GenSIEAgent):
     DOMAINS = ['cultural', 'environmental', 'general',
                'legal', 'lifestyle', 'medical', 'stem', 'technical']
 
-    def __init__(self):
-        self.max_tokens = int(os.getenv("MAX_TOKENS", "300"))
+    def __init__(self):        
         self.client = OpenAI(
             base_url=os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:1234/v1"),
             api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
@@ -316,7 +315,7 @@ class RAGDomainAgent(GenSIEAgent):
         self.frequency_penalty = float(os.getenv("FREQUENCY_PENALTY", "0.0"))
         self.presence_penalty = float(os.getenv("PRESENCE_PENALTY", "0.0"))
         self.seed = int(os.getenv("SEED", "42"))
-        self.max_tokens = int(os.getenv("MAX_TOKENS", "4096"))
+        self.max_tokens = int(os.getenv("MAX_TOKENS", "8192"))
 
         # Cache de prompts para evitar reconstrucción
         self._schema_cache = {}
@@ -394,7 +393,8 @@ class RAGDomainAgent(GenSIEAgent):
                 task.get_input_prompt(), domain, top_k=1, subdomain=subdomain
             )
             print("Glosario añadido.")  
-        glossary = self._truncate_text(glossary, 1200)
+        glossary = self._truncate_text(glossary, 1000)
+        print(glossary)  # Debug: mostrar el glosario generado
         
         user_prompt = task.instruction
 
