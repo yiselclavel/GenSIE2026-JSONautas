@@ -87,7 +87,7 @@ class OfficialParticipant(Participant):
             "rag_domain": RAGDomainAgent(),
             # "rag_chunking": RAGDomainChunkingAgent(),            
             #"grammar_cd": GrammarCDApproachAgent(),
-            #"gramar_cd_prompt": GrammarCDPromptApproachAgent(),
+            "gramar_cd_prompt": GrammarCDPromptApproachAgent(),
             "grammar_cd": GrammarCDSpanishApproachAgent(), 
         }
 

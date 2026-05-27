@@ -217,3 +217,5 @@ docs/integracion_modelos_docker.md
 
 /.idea/*
 
+data/vocab/_processed*
+*/_pycache__/*.cpython-313.pyc

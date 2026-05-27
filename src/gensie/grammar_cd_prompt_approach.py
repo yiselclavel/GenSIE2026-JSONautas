@@ -56,7 +56,7 @@ class GrammarCDPromptApproachAgent(GenSIEAgent):
 
     def _load_template(self) -> str:
         try:
-            template_path = Path(__file__).parent / 'system_prompt_v2.md'
+            template_path = Path(__file__).parent / 'system_prompt_gcd.md'
             with open(template_path, 'r', encoding='utf-8') as file:
                 return file.read()
         except FileNotFoundError:

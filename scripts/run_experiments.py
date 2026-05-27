@@ -190,13 +190,20 @@ if __name__ == "__main__":
         #     "api_key": "ollama",   
         #     "data_dir": "data/starter"
         # }, 
+        # {
+        #     "pipeline": "grammar_cd",
+        #     "model": "llama3.2:1b",
+        #     "base_url": "http://localhost:11434/v1",
+        #     "api_key": "ollama",
+        #     "data_dir": "data/starter"
+        # },
         {
-            "pipeline": "grammar_cd",
+            "pipeline": "gramar_cd_prompt",
             "model": "llama3.2:1b",
             "base_url": "http://localhost:11434/v1",
             "api_key": "ollama",
             "data_dir": "data/starter"
-        }        
+        }         
         # {
         #     "pipeline": "baseline",
         #     "model": "llama-3.2-1b-instruct",

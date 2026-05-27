@@ -23,6 +23,7 @@ dependencies = [
     "langchain-core>=0.3",
     "faiss-cpu>=1.8.0",
     "pandas>=2.3.3",
+    "tiktoken>=0.13.0",
 ]
 
 [project.scripts]
