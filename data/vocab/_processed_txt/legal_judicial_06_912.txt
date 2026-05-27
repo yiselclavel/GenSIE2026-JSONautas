@@ -1,13 +1,10 @@
 # DOCUMENTO: 06_912.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 501)
 SFE Corporation Limited, in the matter of SFE Corporation Limited [2006] FCA 912 (7 July 2006)
 http://www.austlii.edu.au/au/cases/cth/FCA/2006/912.html
 scheme of arrangement
@@ -34,6 +31,3 @@ Date of Hearing: 7 July 2006
 Date of Judgment: 7 July 2006
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2006/912.html
-
-----------------------------------------
-

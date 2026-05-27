@@ -1,13 +1,10 @@
 # DOCUMENTO: 07_546.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 407)
 Australian Postal Corporation v Johnston (No. 2) [2007] FCA 546 (17 April 2007)
 http://www.austlii.edu.au/au/cases/cth/FCA/2007/546.html
 disposition of the question of reserved costs arising out of judgment in australian postal corporation v johnston [2007] fca 386
@@ -28,6 +25,3 @@ Date of Further Submissions: 2 April 2007
 Date of Judgment: 17 April 2007
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2007/546.html
-
-----------------------------------------
-

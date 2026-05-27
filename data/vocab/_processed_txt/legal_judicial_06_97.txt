@@ -1,13 +1,10 @@
 # DOCUMENTO: 06_97.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 445)
 S255 of 2003 v Refugee Review Tribunal [2006] FCA 97 (14 February 2006)
 http://www.austlii.edu.au/au/cases/cth/FCA/2006/97.html
 no point of principle
@@ -31,6 +28,3 @@ Date of Hearing: 14 February 2006
 Date of Judgment: 14 February 2006
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2006/97.html
-
-----------------------------------------
-

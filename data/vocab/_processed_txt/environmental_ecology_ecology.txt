@@ -1,13 +1,10 @@
 # DOCUMENTO: ecology.csv
 # DOMINIO: environmental
 # SUBDOMINIO: ecology
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 298)
 Degradation process;Example variables
 Desertification of rangelands;"Proportional cover of bare ground, soil density, soil compaction indices, remote sensing landcover indices"
 "Eutrophication of soils, freshwaterstreams or lakes";"Levels of dissolved or soil nitrogen, phosphorus, cations, oxygen, turbidity, bioassay"
@@ -20,6 +17,3 @@ Salinisation of soils or wetlands;"Field monitoring of salinity of soils or grou
 Structural simplification of benthic marine ecosystems (e.g. by bottom trawling);"Microrelief, abundance of benthic debris, trawling frequency and spatial pattern"
 Sea level rise;"Acoustic monitoring of sea level, extent of tidal inundation"
 Retreat of ice masses;Remote sensing of sea ice extent
-
-----------------------------------------
-

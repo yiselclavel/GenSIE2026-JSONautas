@@ -1,13 +1,10 @@
 # DOCUMENTO: 06_1549.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 457)
 SZIAM v Minister for Immigration &amp; Multicultural Affairs [2006] FCA 1549 (8 November 2006)
 http://www.austlii.edu.au/au/cases/cth/FCA/2006/1549.html
 no appearance by appellant
@@ -30,6 +27,3 @@ Date of Hearing: 8 November 2006
 Date of Judgment: 8 November 2006
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2006/1549.html
-
-----------------------------------------
-

@@ -10,6 +10,8 @@ from gensie.grammar_cd_prompt_approach import GrammarCDPromptApproachAgent
 from gensie.grammar_cd_spanish_agent import GrammarCDSpanishApproachAgent
 from gensie.rag_glove_agent import RAGAgent
 from gensie.rag_domain_agent import RAGDomainAgent
+from gensie.rag_domain_sys_agent import RAGDomainSysAgent
+from gensie.rag_domain_chunking_agent import RAGDomainChunkingAgent
 from gensie.prompt_eng_agent import PromptEngAgent
 from dotenv import load_dotenv
 from logging import getLogger
@@ -82,7 +84,8 @@ class OfficialParticipant(Participant):
             #"baseline": BasicAgent(),
             "prompt_eng" : PromptEngAgent(),
             # "rag": RAGAgent(),
-            "rag_domain": RAGDomainAgent(),            
+            "rag_domain": RAGDomainAgent(),
+            # "rag_chunking": RAGDomainChunkingAgent(),            
             #"grammar_cd": GrammarCDApproachAgent(),
             #"gramar_cd_prompt": GrammarCDPromptApproachAgent(),
             "grammar_cd": GrammarCDSpanishApproachAgent(), 

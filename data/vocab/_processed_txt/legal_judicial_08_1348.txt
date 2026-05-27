@@ -1,13 +1,10 @@
 # DOCUMENTO: 08_1348.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 354)
 SZLRA v Minister for Immigration and Citizenship (No. 2) [2008] FCA 1348 (26 August 2008)
 http://www.austlii.edu.au/au/cases/cth/FCA/2008/1348.html
 consideration of an application for costs of the appeal
@@ -28,6 +25,3 @@ Date of Hearing: 25 August 2008
 Date of Judgment: 26 August 2008
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2008/1348.html
-
-----------------------------------------
-

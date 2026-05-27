@@ -1,8 +1,4 @@
-gensie
-data/vocab/RxTerms202604.zip
 data/vocab/glove.6B.50d.txt
-src/gensie/scrape_fair_terms.py
-src/gensie/fair_terminology_from_selenium.json
 
 
 # Byte-compiled / optimized / DLL files
@@ -213,14 +209,11 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-test_eval.py
-scripts/lmstudio_adapter.py
-server_logs.txt
-docs/integracion_modelos_docker.md
-src/gensie/grammar_cd_approach.py
-
-data/vocab/*
-
 src/gensie/__pycache__/*
 *.cpython-311.pyc
-.env
+
+server_logs.txt
+docs/integracion_modelos_docker.md
+
+/.idea/*
+

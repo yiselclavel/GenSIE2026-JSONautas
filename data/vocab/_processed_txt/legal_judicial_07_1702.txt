@@ -1,13 +1,10 @@
 # DOCUMENTO: 07_1702.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 525)
 SZILF v Minister for Immigration &amp; Citizenship (Corrigendum 9 November 2007) [2007] FCA 1702 (7 November 2007)
 http://www.austlii.edu.au/au/cases/cth/FCA/2007/1702.html
 consideration of an appeal from the federal magistrates court raising questions going to s 424a(1) of the migration act 1958 (cth) and whether the refugee review tribunal was required to make particular findings of fact
@@ -32,6 +29,3 @@ Date of Hearing: 7 November 2007
 Date of Judgment: 7 November 2007
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2007/1702.html
-
-----------------------------------------
-

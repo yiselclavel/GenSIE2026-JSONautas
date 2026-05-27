@@ -1,13 +1,10 @@
 # DOCUMENTO: 07_1403.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 488)
 Walters v Commissioner of Taxation (No. 2) [2007] FCA 1403 (7 September 2007)
 http://www.austlii.edu.au/au/cases/cth/FCA/2007/1403.html
 resolution of the question of costs arising out of walters v commissioner of taxation [2007] fca 1270
@@ -29,6 +26,3 @@ Date of Submissions by the Commissioner of Taxation: 3 September 2007
 Date of Judgment: 7 September 2007
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2007/1403.html
-
-----------------------------------------
-

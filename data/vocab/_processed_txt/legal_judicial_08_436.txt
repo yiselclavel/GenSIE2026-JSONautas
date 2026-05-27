@@ -1,13 +1,10 @@
 # DOCUMENTO: 08_436.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 427)
 Australian Competition &amp; Consumer Commission v NuEra Wellness Centre Pty Ltd [2008] FCA 436 (20 March 2008)
 http://www.austlii.edu.au/au/cases/cth/FCA/2008/436.html
 sentencing
@@ -30,6 +27,3 @@ Date of Hearing: 22 December 2007, 18 &amp; 25 February &amp; 20 March 2008
 Date of Judgment: 20 March 2008
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2008/436.html
-
-----------------------------------------
-

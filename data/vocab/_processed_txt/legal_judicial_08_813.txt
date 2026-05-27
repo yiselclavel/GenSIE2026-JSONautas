@@ -1,13 +1,10 @@
 # DOCUMENTO: 08_813.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 510)
 SZJDI v Minister for Immigration &amp; Citizenship (No. 2) [2008] FCA 813 (16 May 2008)
 http://www.austlii.edu.au/au/cases/cth/FCA/2008/813.html
 consideration of an application for an order that costs of the appeal be fixed in an amount
@@ -31,6 +28,3 @@ Date of Hearing: 13 May 2008
 Date of Judgment: 16 May 2008
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2008/813.html
-
-----------------------------------------
-

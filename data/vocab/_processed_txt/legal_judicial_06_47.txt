@@ -1,13 +1,10 @@
 # DOCUMENTO: 06_47.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 281)
 Khan v Migration Agent Registration Authority [2006] FCA 47 (1 February 2006)
 http://www.austlii.edu.au/au/cases/cth/FCA/2006/47.html
 no point of principle
@@ -24,6 +21,3 @@ Date of Hearing: 1 February 2006
 Date of Judgment: 1 February 2006
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2006/47.html
-
-----------------------------------------
-

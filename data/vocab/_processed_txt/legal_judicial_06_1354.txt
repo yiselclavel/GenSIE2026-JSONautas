@@ -1,13 +1,10 @@
 # DOCUMENTO: 06_1354.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 474)
 Australian Securities and Investments Commission v Sleiman, in the matter of Sleiman [2006] FCA 1354 (6 October 2006)
 http://www.austlii.edu.au/au/cases/cth/FCA/2006/1354.html
 external administration
@@ -30,6 +27,3 @@ Date of Hearing: 6 October 2006
 Date of Judgment: 6 October 2006
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2006/1354.html
-
-----------------------------------------
-

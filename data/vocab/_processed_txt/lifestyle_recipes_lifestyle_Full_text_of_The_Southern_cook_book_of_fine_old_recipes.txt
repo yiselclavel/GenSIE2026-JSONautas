@@ -1,13 +1,10 @@
 # DOCUMENTO: lifestyle_Full_text_of_The_Southern_cook_book_of_fine_old_recipes.txt
 # DOMINIO: lifestyle
 # SUBDOMINIO: recipes
-# TOTAL_CHUNKS: 47
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 1000)
 "APPETITE - WHETTING, COMPETENT, DELICIOUS RECIPES
 THAT HAVE MADE SOUTHERN COOKING FAMOUS THE WORLD
 OVER." — Charlotte, N. C., News.
@@ -64,17 +61,6 @@ your culinary efforts.
 Thought about m' yaller gal, and took it back.
 Oh honey, how long?
 THE SOUTHERN COOK BOOK
-KENTUCKY BURGOO
-(This recipe makes 1200 gallons)
-"Kentucky Burgoo" is the celebrated stew which is served in Kentucky on Derby Day, at
-Political Rallies, Horse Sales and at other outdoor events. This recipe is from a hand-
-written copy by Mr. J. T. Looney, of Lexington. Mr. Looney is Kentucky's most f amou ^
-Burgoo-maker and it was for him
-
-----------------------------------------
-
-## CHUNK 2 (tokens: 1000)
-HERN COOK BOOK
 KENTUCKY BURGOO
 (This recipe makes 1200 gallons)
 "Kentucky Burgoo" is the celebrated stew which is served in Kentucky on Derby Day, at
@@ -150,22 +136,6 @@ After chicken is cleaned and dressed, cut
 it into serving portions. Dredge lightly with the
 flour and saute in the butter, along with the
 chopped onion. When the chicken is nicely
-browned, add the okra, tomatoes, parsley and
-water. Season to taste with salt and pepper.
-Cook very slowly until the chicken is tender
-and the okra well-cooked — about 2V-2 hours.
-Add water as required during the slow cook-
-ing process. If a thin soup is preferred, the
-quantity of water may be increased.
-Almond Chicken Soup
-Vz cup blanched almonds
-6 bitter almonds
-3 cups chicken.
-
-----------------------------------------
-
-## CHUNK 3 (tokens: 1000)
- is nicely
 browned, add the okra, tomatoes, parsley and
 water. Season to taste with salt and pepper.
 Cook very slowly until the chicken is tender
@@ -296,22 +266,6 @@ Crab Soup, Baltimore
 2 tablespoons butter
 1 onion, finely chopped
 1 tablespoon flour
-2 cups warm
-
-----------------------------------------
-
-## CHUNK 4 (tokens: 1000)
-chopped parsley, celery, salt, pepper
-Melt butter in top of double boiler, add
-flour and blend. Gradually add the milk and
-onion, parsley and celery, and season to taste.
-Cook slowly until the soup thickens a little,
-then add the crab meat. Serve in individual
-dishes with a spoonful of whipped cream on top.
-Crab Soup, Baltimore
-2 tablespoons butter
-1 onion, finely chopped
-1 tablespoon flour
 2 cups warm water
 1 cup crab meat
 !/4 cup chopped celery
@@ -417,25 +371,6 @@ salt and pepper
 Lightly brown the peppers in the melted
 butter; blend in the flour. Slowly add the soup
 stock and tomato pulp; place over fire and con-
-tinue to stir until soup boils. Reduce the heat,
-cover and let cook slowly for 20 minutes. Strain
-into another pot, add the corn and season to
-taste with salt and pepper.
-Onion Soup Au Cratin
-2 quarts meat broth
-8 medium sized onions
-2 tablespoons butter
-1 teaspoon Worcestershire sauce
-salt and pepper
-toast
-grated parmesan cheese
-Slice onions thin and brown in butter. Add
-the broth, Worce
-
-----------------------------------------
-
-## CHUNK 5 (tokens: 1000)
--
 tinue to stir until soup boils. Reduce the heat,
 cover and let cook slowly for 20 minutes. Strain
 into another pot, add the corn and season to
@@ -567,25 +502,6 @@ salt and pepper
 1 egg, beaten
 cracker crumbs
 Only the hind legs of the frogs are eaten.
-Skin the
-
-----------------------------------------
-
-## CHUNK 6 (tokens: 1000)
- water to cover, add 1 onion,
-2 stalks celery, 6 slices carrot. Remove meat.
-Season with salt and pepper, dredge with
-flour and brown in butter. Serve with brown
-sauce.
-Calvert Manor Frogs* Legs
-(A Dish for the Epicure)
-8 frog legs
-boiling salt water
-% cup lemon juice
-salt and pepper
-1 egg, beaten
-cracker crumbs
-Only the hind legs of the frogs are eaten.
 Skin the legs and scald them in boiling salt
 water and lemon juice for about two minutes.
 Dry after scalding. Season with salt and
@@ -678,22 +594,6 @@ Rice and Chicken Casserole
 2 cups rice
 2 cups milk
 \V&lt;2 tablespoons butter
-2 eggs
-1 cooked chicken
-Bone the chicken and cut into one-inch
-pieces. Boil the rice in salted water until ten-
-der. Stir in the butter, the milk and the eggs.
-Put a* layer of this into a casserole, then the
-chicken, then the rice. Bake in a (350° F.)
-moderate oven until well browned.
-Dixie Chicken Shortcake
-1 large chicken, cooked
-2 cups chicken stock
-2 tablespoons
-
-----------------------------------------
-
-## CHUNK 7 (tokens: 1000)
 2 eggs
 1 cooked chicken
 Bone the chicken and cut into one-inch
@@ -811,21 +711,6 @@ butter or chicken fat the size of an egg. Place
 in hot oven (400° F.) and when the flour is
 browned reduce the heat to (350° F.) mod-
 erately hot, then add */4 cup of fat dissolved
-in % cup boiling water and
-
-----------------------------------------
-
-## CHUNK 8 (tokens: 1000)
-f
-12
-THE SOUTHERN COOK BOOK
-Roast Chicken or Turkey
-Dredge a four-pound seasoned chicken with
-flour and place on its back in dripping pan with
-butter or chicken fat the size of an egg. Place
-in hot oven (400° F.) and when the flour is
-browned reduce the heat to (350° F.) mod-
-erately hot, then add */4 cup of fat dissolved
 in % cup boiling water and baste every
 quarter of an hour. Turn chicken often until
 breast meat is tender, then it is done. About
@@ -933,21 +818,6 @@ butter, fold and roll again until the butter is
 blended into the dough. Roll out thin, cover
 the top of the pie; press the edges together
 and make small slashes in the crust to allow
-the steam
-
-----------------------------------------
-
-## CHUNK 9 (tokens: 1000)
-
-piece of dough into strips, cover the chicken,
-alternating until all the chicken and dough
-are used. Add the milk and about *4 cup of
-the stock in which the chicken was cooked.
-Roll out the second piece of dough, dot with
-butter, fold and roll again until the butter is
-blended into the dough. Roll out thin, cover
-the top of the pie; press the edges together
-and make small slashes in the crust to allow
 the steam to escape. Bake the pie in a mod-
 erately hot oven (400° F.) until contents are
 cooked and the crust is well-browned.
@@ -1040,20 +910,6 @@ m cups stewed tomatoes
 salt and pepper
 buttered crumbs
 'Mix together the chicken, rice and to-
-matoes, and allow them to cook for ten min-
-utes. Then chop and add the onion, green
-pepper and celery. Turn the mixture into a
-baking dish and cover with buttered crumbs.
-Bake for one hour in a moderate oven (350°
-F.). Serve very hot. This is an excellent
-way of utilizing left-over meat or chicken.
-Aunt Linda's Creole Beef Stew
-1 ' 2
-
-----------------------------------------
-
-## CHUNK 10 (tokens: 1000)
-ix together the chicken, rice and to-
 matoes, and allow them to cook for ten min-
 utes. Then chop and add the onion, green
 pepper and celery. Turn the mixture into a
@@ -1181,23 +1037,6 @@ cured ham
 1 can sliced pineapple
 Soak the ham in the milk for four hours.
 When ready to cook remove ham from the
-
-----------------------------------------
-
-## CHUNK 11 (tokens: 1000)
- the whole hard
-cooked eggs and the remaining half of the meat.
-Cover meat with slices of bacon and bake in
-a moderately hot oven (400° F.) for VA&gt; hours.
-Ham and Pineapple
-(Something to Write Home About)
-1 slice of ham 1 inch thick, center cut of
-cured ham
-2 cups milk
-2 tablespoons butter
-1 can sliced pineapple
-Soak the ham in the milk for four hours.
-When ready to cook remove ham from the
 milk and place in hot pan with the butter.
 Cook slowly until brown and then turn ham
 and brown on other side. Transfer ham to
@@ -1283,23 +1122,6 @@ Louisiana Poultry Sauce
 Il/2 cups chicken broth or stock
 1 medium onion, sliced
 2 tablespoons chopped celery
-salt and pepper
-2 egg yolks
-2 teaspoons flour
-1 tablespoon butter
-2 teaspoons tarragon vinegar
-2 teaspoons chopped parsley
-Place soup stock in saucepan with the onion,
-celery, salt and pepper and boil four minutes.
-Mix egg yolks with flour and when well mixed
-add a tablespoon of cold stock, pour contents
-of saucepan over the egg mixture very slowly,
-place on fire again and let thicken, stirring fast
-and evenly so that the sauce will
-
-----------------------------------------
-
-## CHUNK 12 (tokens: 1000)
 salt and pepper
 2 egg yolks
 2 teaspoons flour
@@ -1420,27 +1242,6 @@ leg of lamb
 pepper and salt
 2 tablespoons olive oil
 After wiping lamb well with a damp cloth
-rub thoroughly with the spices
-
-----------------------------------------
-
-## CHUNK 13 (tokens: 1000)
- corn
-cut from the cob. Let simmer one hour.
-Then add the butter and bread crumbs and
-cook V'2 hour longer.
-Barbecued Lamb
-leg of lamb
-2 tablespoons Chili sauce
-2 onions (sliced)
-1 clove garlic
-1* tablespoon Worcestershire sauce
-1 teaspoon ginger (ground)
-1 teaspoon dry mustard
-1 tablespoon vinegar
-pepper and salt
-2 tablespoons olive oil
-After wiping lamb well with a damp cloth
 rub thoroughly with the spices, which have
 heen mixed together. Dredge well with flour
 and brown quickly in a hot oven (400° F.)
@@ -1522,23 +1323,6 @@ sweet potatoes and apple sauce.
 Apple Ball Sauce for Suckling
 (For Goose, Too)
 1 cup sugar
-1 cup water
-4 cloves
-grated rind of l/2 lemon
-P/2 cups apple balls
-Make a syrup of the sugar and water, add-
-ing the lemon peel and cloves. Cook for sev-
-eral minutes, remove the lemon rind and the
-cloves and drop in the apples, which have
-been cut in balls with a potato cutter. Cook
-until apples are done. Serve with poultry
-or roasts.
-THE SOUTHER
-
-----------------------------------------
-
-## CHUNK 14 (tokens: 1000)
- cup sugar
 1 cup water
 4 cloves
 grated rind of l/2 lemon
@@ -1661,21 +1445,6 @@ cut in small squares, boil up quickly and
 serve.
 The Ballad of Bouillabaisse
 This Bouillabaisse a noble dish is —
-A sort of soup
-
-----------------------------------------
-
-## CHUNK 15 (tokens: 1000)
-, tomatoes and
-tomato puree, salt, black pepper to taste, and
-a few whole cloves. Boil for two hours. Add
-sherry wine. Strain the soup through cheese-
-cloth. Then add boiled fresh turtle meat
-cut in small squares, lemon and eggs, also
-cut in small squares, boil up quickly and
-serve.
-The Ballad of Bouillabaisse
-This Bouillabaisse a noble dish is —
 A sort of soup, or broth, or stew,
 Or hotchpotch of all sort of fishes,
 That Greenwich never could outdo;
@@ -1774,24 +1543,6 @@ l/2 cup of peas
 This may be served as a cold plate for five,
 with one tablespoon each of celery, chopped
 eggs and peas placed around the tablespoon
-of shrimps, in which case you would need al-
-most a whole cup of celery. Or you may mix
-all the ingredients lightly together with may-
-onnaise, first thinning the mayonnaise with
-cream and seasoning, and serve as a salad on
-crisp lettuce.
-Oyster Pie
-2 cups white sauce
-celery salt
-1 teaspoon onion juice
-1 dozen oysters
-Into the white sauce put the celery salt,
-onion juice and
-
-----------------------------------------
-
-## CHUNK 16 (tokens: 1000)
- around the tablespoon
 of shrimps, in which case you would need al-
 most a whole cup of celery. Or you may mix
 all the ingredients lightly together with may-
@@ -1914,23 +1665,6 @@ lobster, which has been cut in small pieces;
 cover and let simmer slowly for 5 minutes,
 then add the wine and cook 3 minutes. Beat
 the egg yolks and to them add the cream, beat
-together and add to the lobster
-
-----------------------------------------
-
-## CHUNK 17 (tokens: 1000)
- boiled lobster meat
-2 tablespoons butter
-1 cup Madeira or sherry wine
-1 cup cream
-2 egg yolks
-% teaspoon salt
-dash cayenne
-Melt the butter in a saucepan and add the
-lobster, which has been cut in small pieces;
-cover and let simmer slowly for 5 minutes,
-then add the wine and cook 3 minutes. Beat
-the egg yolks and to them add the cream, beat
 together and add to the lobster. Shake the
 pan until the mixture is thickened. If the
 mixture is stirred it will break up the.lobster.
@@ -2034,23 +1768,6 @@ Combine egg yolks, onion, celery and flour
 and soup stock (enough to cover meat), add
 the lemon, nutmeg, terrapin eggs and
 meat. Then add the cream, sherry wine, Wor-
-cestershire sauce and seasonings. Add the
-chopped egg whites and enough hot milk to
-thin out if the stew becomes too thick. Let
-simmer in a double boiler until meat drops
-from bones (about 15 minutes). Remove all
-the bones before serving. Serve in a chafing
-dish with toast on the side.
-Fillets of Flounder
-5 flounder fillets
-3 tablespoons butter
-1 cup milk
-bread crumbs (
-
-----------------------------------------
-
-## CHUNK 18 (tokens: 1000)
-erry wine, Wor-
 cestershire sauce and seasonings. Add the
 chopped egg whites and enough hot milk to
 thin out if the stew becomes too thick. Let
@@ -2177,23 +1894,6 @@ dandelion salad, asparagus, cucumbers, or
 fish.
 Mint Tea
 2 cups sugar
-1 ••
-
-----------------------------------------
-
-## CHUNK 19 (tokens: 1000)
- cup sour cream
-1 egg yolk
-Mix the seasonings, add the flour and su-
-gar, add the vinegar and water, cook in dou-
-ble boiler until thickened, stirring constantly.
-Add the egg yolk and butter, cook a few
-minutes longer. Cool. Whip the sour cream
-and add to above mixture. Serve on lettuce,
-dandelion salad, asparagus, cucumbers, or
-fish.
-Mint Tea
-2 cups sugar
 1 ••&gt; cup water
 grated rind of one orange
 juice of 6 oranges
@@ -2309,21 +2009,6 @@ chopped fine and partially boiled.
 South Carolina Scrapple
 Select three pounds of bony pieces of
 pork. For each pound of meat use a quart
-
-----------------------------------------
-
-## CHUNK 20 (tokens: 1000)
- tea-
-spoon chopped parsley, Vz teaspoon onion,
-chopped fine (onions may be omitted if de-
-sired). Add 2 tablespoons melted fat and
-mix thoroughly. Beat 1 egg lightly and add
-to above mixture. Then add heart, liver and
-gizzard of fowl or pork or liver sausage
-chopped fine and partially boiled.
-South Carolina Scrapple
-Select three pounds of bony pieces of
-pork. For each pound of meat use a quart
 of water and simmer until the meat drops
 from the bone. Remove the meat from bones
 carefully being certain to get all the small
@@ -2420,20 +2105,6 @@ on crisp lettuce. Sprinkle with chopped
 almonds.
 Poinsettia Salad
 Place a lettuce leaf on a salad plate and a
-slice of canned pineapple in the center. Cut
-a pimiento into ^-2 inch strips and place one
-end in the center of the pineapple letting the
-other end extend to the rim. Arrange the
-strips all around like the spokes of a wheel,
-make a soft paste of cream cheese moistened
-with French dressing and season with salt and
-paprika. Place a small ball of this mixture in
-the center of the pineapple
-
-----------------------------------------
-
-## CHUNK 21 (tokens: 1000)
- lettuce leaf on a salad plate and a
 slice of canned pineapple in the center. Cut
 a pimiento into ^-2 inch strips and place one
 end in the center of the pineapple letting the
@@ -2564,23 +2235,6 @@ water ice.
 Brandy Sauce for Fritters
 (For Puddings, Also)
 % cup water
-J/2 cup
-
-----------------------------------------
-
-## CHUNK 22 (tokens: 1000)
-ermint extract
-green vegetable coloring
-Wash and pick mint from stems and soak
-in lemon juice for % hour, strain. Dissolve
-l/2 cup of sugar in 4 cups of water and add to
-the strained lemon and mint juice. Just be-
-fore freezing add the green vegetable color-
-ing and peppermint extract. Freeze as a
-water ice.
-Brandy Sauce for Fritters
-(For Puddings, Also)
-% cup water
 J/2 cup sherry or brandy or both
 sugar to taste
 % teaspoon grated nutmeg
@@ -2675,21 +2329,6 @@ Place the washed prunes and lemon in a
 double boiler with very little water, and sprin-
 kle with the sugar. Let steam slowly until
 thoroughly cooked. Serve with cream.
-India Relish
-V&gt;2 peck ripe tomatoes
-% dozen sweet peppers (yellow, cut fine)
-2 large onions
-Boil these for 25 miryites, and drain. Add
-V-2 ounce mu'stard seed, 2 tablespoons salt, 1
-Quart vinegar and boil. Pour into a bag and
-^main. Boil together % ounce celery seed, %
-ounce whole allspice, % ounce cloves, %
-
-
-----------------------------------------
-
-## CHUNK 23 (tokens: 1000)
-. Serve with cream.
 India Relish
 V&gt;2 peck ripe tomatoes
 % dozen sweet peppers (yellow, cut fine)
@@ -2806,27 +2445,6 @@ sugar according to
 pectin test.0 Con-
 tinue to boil to the
 jellying point, or
-about 2 2 5^/2
-
-----------------------------------------
-
-## CHUNK 24 (tokens: 1000)
-. Mix by gently shaking;
-into a spoon. If the precipitated pectin
-is a solid clot
-add one meas-
-ure of sugar
-for on'e of
-fruit ; if the
-pectin is not well
-collected decrease
-the sugar.
-Bring the juice
-to a bon and add
-sugar according to
-pectin test.0 Con-
-tinue to boil to the
-jellying point, or
 about 2 2 5^/2 de-
 grees, indicated by
 the flaki^| from
@@ -2920,23 +2538,6 @@ sauce or with melted butter.
 Okra and Tomatoes
 Take an equal quantity of young sliced
 okra and skinned tomatoes. Put them to-
-gether in a pan, without water, adding a
-lump of buttdH a finely chopped onion, some
-salt and pepper. Stew over a slow fire for
-one hour.
-Old-Fashioned String Beans
-* and Bacon
-1 can string beans and liquid, or an elfual
-amount of fresh beans
-2 medium potatoes (cut into Vz inch dice)
-% pound bacon (cut into % inch dice and
-well browned) «
-^4 teaspoon
-
-----------------------------------------
-
-## CHUNK 25 (tokens: 1000)
- to-
 gether in a pan, without water, adding a
 lump of buttdH a finely chopped onion, some
 salt and pepper. Stew over a slow fire for
@@ -3059,25 +2660,6 @@ Fruit Fritter Batter
 J/2 teaspoon salt
 2 eggs well beaten
 % cup milk
-Mix the flour, sugar, and salt
-
-----------------------------------------
-
-## CHUNK 26 (tokens: 1000)
- butter
-1 cup drained crushed corn
-Mix the dry ingredients, gradually adding
-the milk and the well beaten egg, beat thor-
-oughly and then add the melted butter and
-corn. Drop by spoonsful into hot deep fat
-and fry until well browned. Drain on brown
-paper.
-Fruit Fritter Batter
-1 cup flour
-1 teaspoon sugar
-J/2 teaspoon salt
-2 eggs well beaten
-% cup milk
 Mix the flour, sugar, and salt. Add milk
 slowly and then gradually add the eggs.
 Apple, Peach, Apricot, or Pear
@@ -3170,27 +2752,6 @@ tom of pan and bake in hot oven (400° F.}
 until squash are well browned on top. Lift
 out with a spatula and serve at once.
 THE SOUTHERN COOK BOOK
-29
-Eggs New Orleans
-2l/2 cups tomatoes
-1 small onion, chopped
-% green pepper, chopped
-1 teaspoon sugar
-% cup bread crumbs
-% cup celery
-4 eggs
-% cup American cheese, grated
-salt, pepper and bay leaf
-Cook tomatoes, pepper, onion and season-
-ing together for ten minutes, remove bay leaf,
-add bread crumbs and place in casserole.
-Break the eggs on top and sprinkle with
-salt
-
-----------------------------------------
-
-## CHUNK 27 (tokens: 1000)
- COOK BOOK
 29
 Eggs New Orleans
 2l/2 cups tomatoes
@@ -3324,28 +2885,6 @@ Embodied in the title of this recipe is a most
 interesting story.
 Years ago (in some sections it is still the
 custom) the negroes of Tallahassee, Florida,
-that quaint
-
-----------------------------------------
-
-## CHUNK 28 (tokens: 1000)
-
-this the onions,
-tomatoes and pep-
-pers. Add salt
-and paprika, cook
-slowly till wanted
-for the omelet.
-run
-un-
-under. When
-30
-THE SOUTHERN COOK BOOK
-Tallahassee Hush Puppies
-Embodied in the title of this recipe is a most
-interesting story.
-Years ago (in some sections it is still the
-custom) the negroes of Tallahassee, Florida,
 that quaint southern capital, would congregate
 on warm fall evenings for cane grindings. Some
 of them would feed the sugar cane to a one-
@@ -3439,21 +2978,6 @@ Remove from the fire and stir in the other
 ingredients. Turn into a buttered baking dish
 suitable to send to the table. Set in a pan of
 boiling water and cook slowly until the center
-is firm. Serve hot with the meat course. A
-tablespoon of chopped green or red pepper
-may be added if desired.
-Hoe Cake
-Moisten salted corn meal with scalding
-water or milk. Allow it to stand for an
-hour. Put two or three teaspoons of this
-on hot greased griddle. Smooth it out to
-make cakes one-half inch thick and let it
-.cook. When one side
-
-----------------------------------------
-
-## CHUNK 29 (tokens: 1000)
- water and cook slowly until the center
 is firm. Serve hot with the meat course. A
 tablespoon of chopped green or red pepper
 may be added if desired.
@@ -3564,25 +3088,6 @@ the milk with the egg and add to the dry in-
 gredients. Add the melted butter and pour
 batter into a well-greased pan. Bake in a hot
 oven (425° F.) about 25 minutes.
-Corn Meal Muffins
-1 cup corn meal
-2 cups white flour
-4 teaspoons baking powder
-l/2 teaspoon salt
-V-2 cup sugar
-1 cup milk
-2 eggs, beaten
-2 tablespoons melted butter
-Sift all the dry ingredients into a bowl; add
-the milk, mixing well. Stir in the beaten eggs,
-add the melted butter and beat mixture vigor-
-ously for 2 minutes. Bake about 20 minutes
-in
-
-----------------------------------------
-
-## CHUNK 30 (tokens: 1000)
- F.) about 25 minutes.
 Corn Meal Muffins
 1 cup corn meal
 2 cups white flour
@@ -3718,25 +3223,6 @@ Griddle Cakes
 2 tablespoons melted butter
 1 heaping tablespoon sugar
 I1/-} cups milk
-Sift flour, salt,
-
-----------------------------------------
-
-## CHUNK 31 (tokens: 1000)
-, add the melted but-
-ter and lastly the well beaten egg whites.
-Drop by spoonsful on a hot greased griddl&lt;%
-brown on both sides and serve hot with
-syrup. Pork sausage goes well with flannel
-cakes.
-Griddle Cakes
-2 cups flour
-2 eggs
-2 teaspoons baking powder
-% teaspoon salt
-2 tablespoons melted butter
-1 heaping tablespoon sugar
-I1/-} cups milk
 Sift flour, salt, sugar and baking powder,
 add the milk and egg yolks, beat well and
 then add the melted butter. Beat the egg
@@ -3831,24 +3317,6 @@ cuit cutter and bake in a hot oven (450° F.)
 for 15 minutes. Serve hot.
 Buttermilk Muffins
 1 quart buttermilk
-2 eggs
-1 tablespoon sugar
-4 cups sifted flour
-2 tablespoons corn meal
-1 teaspoon salt
-1 teaspoon soda
-Cream sugar and eggs, add milk and finally
-the flour, corn meal, salt and soda, which has
-been sifted three times. Beat hard one min-
-ute and bake in a hot oven (400° F.) for 20
-minutes in greased muffin tins.
-Cheese Biscuits
-l/2 cup flour
-
-----------------------------------------
-
-## CHUNK 32 (tokens: 1000)
- buttermilk
 2 eggs
 1 tablespoon sugar
 4 cups sifted flour
@@ -3987,25 +3455,6 @@ Rice Flour Waffles
 J/4 teaspoon salt
 1 cup milk
 % cup water
-
-
-----------------------------------------
-
-## CHUNK 33 (tokens: 1000)
- pineapple over the top. Sprin-
-kle with some of the brown sugar. Repeat
-this until all the rice is used, having the
-top layer of pineapple. Pour the juice from
-the can over this and bake in a moderate
-oven (350° F.) for 30 minutes.
-Rice Flour Waffles
-1 cup cooked cold hominy
-2 eggs
-1 cup rice flour
-% cup wheat flour
-J/4 teaspoon salt
-1 cup milk
-% cup water
 2 tablespoons melted butter
 Beat the cold hominy into the egg until it
 is smooth. Mix and sift the dry ingredients,
@@ -4101,24 +3550,6 @@ Georgian Style Sweet Potatoes
 1 tablespoon butter
 Mash the sweet potatoes and place in a but-
 tered casserole. Boil together the molasses
-and butter for 7 minutes. Pour over the
-sweet potatoes and bake in a moderate oven
-until delicately brown.
-Sweet Potato Pone
-2 cups grated sweet potato
-1 cup butter
-1 cup sugar
-*/2 cup milk
-1 teaspoon powdered ginger
-grated rind of one orange
-Blend the sugar and butter, add grated
-sweet potato and milk; beat well and then
-add the ginger and orange rind.
-
-----------------------------------------
-
-## CHUNK 34 (tokens: 1000)
- casserole. Boil together the molasses
 and butter for 7 minutes. Pour over the
 sweet potatoes and bake in a moderate oven
 until delicately brown.
@@ -4238,20 +3669,6 @@ baking pan. Bake in a moderate oven (350°
 F.) about thirty to thirty-five minutes. When
 the roll has baked this length of time begi i
 basting with the following mixture every five
-
-
-----------------------------------------
-
-## CHUNK 35 (tokens: 1000)
-. Roll dough very thin (o i
-floured board) into an oblong sheet. Pour
-berries on one end of pastry dough, roll over
-and pour more berries, roll again and so o i
-until berries are all used. Place in buttered
-baking pan. Bake in a moderate oven (350°
-F.) about thirty to thirty-five minutes. When
-the roll has baked this length of time begi i
-basting with the following mixture every five
 minutes for another half hour:
 1 tablespoon butter — melted
 */2 cup sugar
@@ -4354,23 +3771,6 @@ ll/2 cups sugar
 Cream butter, adding sugar slowly and beat
 well. Add yolks and jelly and fold in the
 whites of eggs. Mix in the lemon juice and
-pour in pie shell. Bake in a moderate oven
-(350° F.) for about thirty minutes.
-Cocoanut Pie
-V-2 cup shredded cocoanut
-3 eggs, separated
-y-z cup sugar
-2 cups scalded milk
-pinch of salt
-Beat yolks with sugar and pinch of salt.
-Add well beaten whites. Stir in scalded
-milk and last mix in the cocoanut. Bake
-
-
-----------------------------------------
-
-## CHUNK 36 (tokens: 1000)
-ites of eggs. Mix in the lemon juice and
 pour in pie shell. Bake in a moderate oven
 (350° F.) for about thirty minutes.
 Cocoanut Pie
@@ -4500,24 +3900,6 @@ Butterscotch Pie
 1 cup milk
 1 egg white beaten well
 Boil the sugar and butter together until
-soft. Beat the egg yolk well and add it
-
-----------------------------------------
-
-## CHUNK 37 (tokens: 1000)
- Cover
-pie with narrow strips of dough criss-crossed,
-bake in a hot oven (450° F.) for 20 minutes
-and in a moderate oven (350° F.) for 10
-minutes.
-Butterscotch Pie
-1 cup brown sugar
-2 tablespoons butter
-2 generous teaspoons flour
-1 egg yolk
-1 cup milk
-1 egg white beaten well
-Boil the sugar and butter together until
 soft. Beat the egg yolk well and add it to
 the flour, then adding the milk. Beat this
 until very smooth. Mix this well into the
@@ -4628,22 +4010,6 @@ Apple Dumpling
 sugar and cinnamon
 Sift flour, baking powder and salt; cut in
 shortening, add milk and mix to smooth
-dough. Turn onto floured board and divide
-into six portions. Roll each large enough to
-cover one apple. Place apple on each piece
-of dough ... fill with cinnamon and sugar . . .
-wet edges of dough and fold over apple.
-Place on greased baking pan, and bake in
-moderate oven (350° F.) until apples are ten-
-der (about Vz hour).
-Monficello Pandowdy
-6 apples
-
-
-----------------------------------------
-
-## CHUNK 38 (tokens: 1000)
- add milk and mix to smooth
 dough. Turn onto floured board and divide
 into six portions. Roll each large enough to
 cover one apple. Place apple on each piece
@@ -4780,22 +4146,6 @@ Rice Custard
 Vz cup brown sugar
 2 cups cooked rice
 3 tablespoons butter
-
-----------------------------------------
-
-## CHUNK 39 (tokens: 1000)
- boiler put the sugar, cream,
-brown sugar, egg yolks and butter and cook
-until thick. Remove from the fire, add the
-vanilla and the well-beaten egg whites. Pour
-into unbaked pie shell, sprinkle with nutmeg,
-bake in a slow oven (275° F.) for about 45
-minutes or until custard is set. Serve very
-cold.
-Rice Custard
-Vz cup brown sugar
-2 cups cooked rice
-3 tablespoons butter
 1 cup milk
 3 eggs
 V'2 cup raisins
@@ -4895,20 +4245,6 @@ slowly beat the milk mixture into the flour.
 Drop batter by large tablespoonfuls on hot
 greased griddle. The batter should be thin
 enough to spread very easily. Fry slowly on
-one side: turn and fry until other side is golden
-brown. Make Suzette sauce as follows: Pour
-a wineglass of champagne, white wine or
-brandy into a chafing dish. Crush the lumps of
-sugar in the orange juice and add to the
-champagne which has been heating in the
-chafing dish. Add a little of the grated orange
-rind and V-2 cup melted butter. Cover and cook
-
-
-----------------------------------------
-
-## CHUNK 40 (tokens: 1000)
- Fry slowly on
 one side: turn and fry until other side is golden
 brown. Make Suzette sauce as follows: Pour
 a wineglass of champagne, white wine or
@@ -5035,25 +4371,6 @@ y&lt;i teaspoon salt
 1 cup milk
 6 egg whites
 Cream the butter and sugar together. Sift
-the baking powder and flour
-
-----------------------------------------
-
-## CHUNK 41 (tokens: 1000)
- baking
-soda in a little warm water and add last.
-Bake in a deep pan, in a slow oven 2l/2 to 3
-hours, or until done when tried with a tooth-
-pick.
-Lady Baltimore Cake
-2 cups confectioner's sugar
-1 cup butter
-3 cups flour
-3 teaspoons baking powder
-y&lt;i teaspoon salt
-1 cup milk
-6 egg whites
-Cream the butter and sugar together. Sift
 the baking powder and flour together twice,
 add the salt and mix with the butter and
 sugar and the milk. Beat thoroughly. Beat
@@ -5157,23 +4474,6 @@ Spiced Devil's Food Cake
 1 teaspoon allspice
 1 teaspoon cloves
 1 teaspoon baking soda dissolved in
-% cup boiling water
-1 teaspoon vanilla
-Cream sugar and butter and add to well
-beaten eggs; then add milk, chocolate, and
-beat flour in lightly, adding a teaspoonful of
-vanilla and spices. Add soda dissolved in
-boiling water. Bake in layer cake tins in a
-moderate oven (350° F.) about 30 minutes.
-Pickaninny Doughnuts
-2 cups brown sugar
-2 eggs beaten light
-4 tablespoons melted
-
-----------------------------------------
-
-## CHUNK 42 (tokens: 1000)
- dissolved in
 % cup boiling water
 1 teaspoon vanilla
 Cream sugar and butter and add to well
@@ -5314,24 +4614,6 @@ Mocha Icing
 Cream butter, add cocoa and sugar and
 moisten with coffee to the consistency desired
 for icing.
-
-
-----------------------------------------
-
-## CHUNK 43 (tokens: 1000)
- the peel in the
-juice and let stand one hour and strain. Whip
-the cream and add the strained orange juice.
-Add the wine and then fold in the stiffly beat-
-en egg whites. Serve at once.
-Mocha Icing
-*/4 cup butter
-3 teaspoons cocoa
-% cup confectioner's sugar (more if needed)
-1 tablespoon strong, clear coffee
-Cream butter, add cocoa and sugar and
-moisten with coffee to the consistency desired
-for icing.
 Orange Icing
 2 egg whites, unbeaten
 IMj cups sugar
@@ -5431,24 +4713,6 @@ y^ teaspoon salt
 Beat the eggs well and add the sugar and
 butter which have been creamed; then add
 the salt, cinnamon, 2^ cups sifted flour, bak-
-ing soda dissolved in the hot water. Dredge
-fruit and nuts with remaining flour and add
-to mixture. Then add vanilla and drop by
-spoonsful on greased cookie pan. Bake in
-a moderate oven (350° F.) from 10 to 12
-minutes.
-Plantation Sour Cream Cookies
-2 cups brown sugar
-1 cup rich sour cream
-1 cup butter
-3 teaspoons baking soda
-3 eggs
-
-
-----------------------------------------
-
-## CHUNK 44 (tokens: 1000)
-, 2^ cups sifted flour, bak-
 ing soda dissolved in the hot water. Dredge
 fruit and nuts with remaining flour and add
 to mixture. Then add vanilla and drop by
@@ -5562,23 +4826,6 @@ from the pan, cut in squares. This recipe
 will make two dozen brownies.
 46
 THE SOUTHERN COOK BOOK
-New Orleans Pralines
-iVz cups sugar
-y% cup cream
-1 teaspoon butter
-% teaspoon vanilla
-2 cups pecan meats, chopped
-Boil the sugar and cream together until it
-forms a firm ball when tried in cold -water. Add
-butter and vanilla; remove from fire, cool and
-beat until creamy. Add the broken nut meats
-and stir well. Drop by tablespoonfuls on
-buttered paper and allow to become firm
-
-----------------------------------------
-
-## CHUNK 45 (tokens: 1000)
- BOOK
 New Orleans Pralines
 iVz cups sugar
 y% cup cream
@@ -5706,25 +4953,6 @@ Cocktail
 dash of cayenne
 Beat whites of two eggs to a very stiff froth,
 and add one cup of grated cheese, cayenne
-and
-
-----------------------------------------
-
-## CHUNK 46 (tokens: 1000)
-Roll, Jordan, Roll!
-Roll, Jordan, Roll!
-I wants to go to Heaven when I die
-To see old Jordan roll!
-THE SOUTHERN COOK BOOK
-47
-Cheese Appetizer For the Master's
-Cocktail
-2 egg whites
-1 cup grated cheese
-^4 cup grated stale bread crumbs
-dash of cayenne
-Beat whites of two eggs to a very stiff froth,
-and add one cup of grated cheese, cayenne
 and ^4 cup bread crumbs. Pat into small
 balls and fry in deep fat.
 The Delicious Appetizer
@@ -5827,18 +5055,6 @@ alternately with the sher-
 ry wine. Add raisins
 and pecan meats. Fold
 // in the stiffly beaten egg whites
-/) and bake in a large well-
-buttered cake pan in slow
-oven (300° F.) for 4 hours.
-Some Southern homes make quite an event of the "Guest Breakfast" which
-frequently consists of fruit, chicken hash, hot cakes, sausage, corn bread, pie and
-coffee . . . and then there is that celebrated ritual known as the "Kentucky Break
-fast" which is said to consist of a big beefsteak,
-
-----------------------------------------
-
-## CHUNK 47 (tokens: 1000)
-ly beaten egg whites
 /) and bake in a large well-
 buttered cake pan in slow
 oven (300° F.) for 4 hours.
@@ -5948,7 +5164,35 @@ Zazarac Cocktail
 1 dash angostura bitters
 1 dash orange bitters
 3 dashes absinthe
-Put all the ingredients in a
-
-----------------------------------------
-
+Put all the ingredients in a cocktail shaker
+with some ice. Shake well, strain, pour in
+glass and serve.
+Orange Julep
+1 quart orange juice
+1 cup sugar
+6 limes (juice)
+V&lt;t cup minced mint
+1 pint charged water
+ice
+Mix orange juice, sugar, lime juice and
+minced mint. Place on ice one hour. Half
+fill glasses with ice, add prepared juice and
+sprigs of mint.
+Tom and Jerry Southern Style
+Beware! A sudden jolt of this has been
+known to stop a victim's watch, snap both of
+his suspenders and crack his glass eye right
+across ... a// in the same motion. — COBB.
+Beat 12 eggs very well and slowly add 1
+pound of 4X sugar, continuing to beat. For
+each serving pour one large jigger of whiskey
+into a cup. Fill each cup % full of boiling
+water; put spoonful of egg mixture on top
+and a dash of nutmeg and serve. WOW-W!
+Idle Hour Cocktail
+% gin
+1/6 Italian vermouth
+1/6 grapefruit juice
+Mix all the ingredients, stir well, but do
+not shake.
+THE CUNEO PRESS, INC., U. S.A.

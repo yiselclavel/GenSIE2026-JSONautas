@@ -1,13 +1,10 @@
 # DOCUMENTO: 06_1495.xml
 # DOMINIO: legal
 # SUBDOMINIO: judicial
-# TOTAL_CHUNKS: 1
-# CHUNK_SIZE_TOKENS: 1000
-# OVERLAP_TOKENS: 100
+# TOKEN_LIMIT: 1000
 
 ================================================================================
 
-## CHUNK 1 (tokens: 505)
 Applicant S117 of 2003 v Minister for Immigration and Multicultural Affairs [2006] FCA 1495 (1 November 2006)
 http://www.austlii.edu.au/au/cases/cth/FCA/2006/1495.html
 application for leave to appeal dismissed
@@ -30,6 +27,3 @@ Date of Hearing: 1 November 2006
 Date of Judgment: 1 November 2006
 AustLII: Copyright Policy | Disclaimers | Privacy Policy | Feedback
 URL: http://www.austlii.edu.au/au/cases/cth/FCA/2006/1495.html
-
-----------------------------------------
-

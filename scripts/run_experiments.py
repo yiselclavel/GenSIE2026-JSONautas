@@ -228,11 +228,11 @@ if __name__ == "__main__":
         #     "data_dir": "data/simple/"            
         # }, 
         # {
-        #     "pipeline": "rag_domain",
-        #     "model": "llama-3.2-3b-instruct",
+        #     "pipeline": "rag_chunking",
+        #     "model": "llama-3.2-1b-instruct",
         #     "base_url": "http://127.0.0.1:1234/v1", # ubuntu 22.04
-        #     "data_dir": "data/starter/"            
-        # },
+        #     "data_dir": "data/simple/"            
+        # },         
     ]
 	
     print("Starting experiment suite...")
