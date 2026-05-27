@@ -283,6 +283,7 @@ class RAGDomainAgent(GenSIEAgent):
     """
     Agente RAG que filtra contexto por dominio
     Lee directamente los archivos ya procesados
+    Glosario en user prompt
     """
 
     DOMAINS = ['cultural', 'environmental', 'general',
@@ -295,7 +296,7 @@ class RAGDomainAgent(GenSIEAgent):
             timeout=300
         )
 
-        print("⏱️ Inicializando vectorstore (leyendo documentos procesados)...")
+        print("⏱️ Inicializando vectorstore...")
         # evaluator = Evaluator(model_name="BAAI/bge-small-en-v1.5")
         # wrapped_embedding_model = FastEmbedEmbeddingsWrapper(evaluator.model)
         self.vector_store = DomainVectorStore(
@@ -394,13 +395,17 @@ class RAGDomainAgent(GenSIEAgent):
         if self.vector_store is not None:
             subdomain = self._extract_subdomain_from_task(task, domain)
             glossary = self.vector_store.format_context(
-                task.get_input_prompt(), domain, top_k=3, subdomain=subdomain
+                task.get_input_prompt(), domain, top_k=2, subdomain=subdomain
             )
-            print("Glosario añadido.")
-        glossary = self._truncate_text(glossary, 2000)
-        print(glossary)  # Debug: mostrar el glosario generado
+            # print("Glosario añadido.")
+        glossary = self._truncate_text(glossary, 3000)
+        # print(glossary)  # Debug: mostrar el glosario generado
+        user_prompt = f"""## DOMINIO: {domain.upper()}
+            ## GOSARIO
+            {glossary}
 
-        user_prompt = task.instruction
+            ## TAREA		
+            {task.instruction}"""         
 
         schema_key = getattr(task, 'id', 'unknown')
         if schema_key not in self._schema_cache:
@@ -409,14 +414,10 @@ class RAGDomainAgent(GenSIEAgent):
             )
         schema_str = self._schema_cache[schema_key]
 
-        system_prompt = self.system_prompt.replace(
-            "{instruction}", task.instruction
-        ).replace(
+        system_prompt = self.system_prompt.replace(            
             "{schema}", schema_str
         ).replace(
             "{context}", task.input_text
-        ).replace(
-            "{glossary}", glossary
         )
 
         return system_prompt, user_prompt
@@ -426,7 +427,7 @@ class RAGDomainAgent(GenSIEAgent):
 
         domain = self._extract_domain_from_task(task)
         task_id = getattr(task, 'id', 'unknown')
-        print(f"🔍 [{domain.upper()}] {task_id}")
+        # print(f"🔍 [{domain.upper()}] {task_id}")
 
         system_prompt, enhanced_prompt = self._build_request_messages(
             task, domain)

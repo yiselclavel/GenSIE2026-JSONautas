@@ -6,12 +6,6 @@ Tu única tarea es convertir el TEXTO A PROCESAR en un objeto JSON estricto que 
 Analiza la INSTRUCCIÓN del usuario y si es necesario, usa el GLOSARIO (si existe) para expandir acrónimos, sinónimos y coloquialismos.
 </task>
 <data>
-INSTRUCCIÓN:
-{instruction}
-
-GLOSARIO:
-{glossary}
-
 ESQUEMA:
 {schema}
 

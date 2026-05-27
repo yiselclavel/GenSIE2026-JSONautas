@@ -1,4 +1,4 @@
-from gensie.rag_domain_agent import DomainVectorStore, RAGDomainAgent
+from gensie.rag_domain_sys_agent import DomainVectorStore, RAGDomainAgent
 from gensie.schemas.core import GenSIESchema
 from gensie.task import Task
 from pydantic import Field

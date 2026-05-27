@@ -10,6 +10,7 @@ from gensie.grammar_cd_prompt_approach import GrammarCDPromptApproachAgent
 from gensie.grammar_cd_spanish_agent import GrammarCDSpanishApproachAgent
 from gensie.rag_glove_agent import RAGAgent
 from gensie.rag_domain_agent import RAGDomainAgent
+from gensie.rag_domain_sys_agent import RAGDomainSysAgent
 from gensie.rag_domain_chunking_agent import RAGDomainChunkingAgent
 from gensie.prompt_eng_agent import PromptEngAgent
 from dotenv import load_dotenv
