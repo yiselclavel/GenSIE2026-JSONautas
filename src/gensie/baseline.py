@@ -84,11 +84,11 @@ class OfficialParticipant(Participant):
             #"baseline": BasicAgent(),
             "prompt_eng" : PromptEngAgent(),
             # "rag": RAGAgent(),
-            "rag_domain": RAGDomainAgent(),
+            "rag": RAGDomainAgent(),
             # "rag_chunking": RAGDomainChunkingAgent(),            
             #"grammar_cd": GrammarCDApproachAgent(),
-            "gramar_cd_prompt": GrammarCDPromptApproachAgent(),
-            "grammar_cd": GrammarCDSpanishApproachAgent(), 
+            "gramar_cd": GrammarCDPromptApproachAgent(),
+            #"grammar_cd": GrammarCDSpanishApproachAgent(), 
         }
 
     def get_info(self) -> ParticipantInfo:
