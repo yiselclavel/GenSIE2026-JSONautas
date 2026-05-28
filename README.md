@@ -17,7 +17,7 @@ It's recommend using [**uv**](https://github.com/astral-sh/uv) for fast dependen
 ```bash
 git clone https://github.com/yiselclavel/GenSIE2026-JSONautas.git # Clone this repository.
 pip install -e .  # Install the repo as lib.
-uv sync --group dev  # 76 packages
+uv sync --group dev  # 125 packages
 ```
 
 Or you can use Docker: Use the provided `Dockerfile` and `docker-compose.yml`.

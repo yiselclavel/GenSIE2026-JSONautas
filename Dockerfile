@@ -19,19 +19,7 @@ RUN uv pip install --system -r pyproject.toml
 # Create cache directories for models
 RUN mkdir -p /root/.cache/fastembed /root/.cache/huggingface
 # Descargar y cachear el modelo bge-small-en-v1.5
-RUN python -c "
-import os
-import sys
-os.environ['FASTEMBED_CACHE'] = '/root/.cache/fastembed'
-try:
-    from fastembed import TextEmbedding
-    # Esto fuerza la descarga y caché del modelo
-    model = TextEmbedding(model_name='BAAI/bge-small-en-v1.5')    
-    print('✅ FastEmbed model descargado correctamente')
-except Exception as e:
-    print(f'❌ Error descargando FastEmbed model: {e}')
-    sys.exit(1)
-"
+RUN python -c "import os; import sys; os.environ['FASTEMBED_CACHE'] = '/root/.cache/fastembed'; from fastembed import TextEmbedding; model = TextEmbedding(model_name='BAAI/bge-small-en-v1.5')"
 
 # 3. Copy the actual source code into a subfolder
 COPY . /app/gensie-lib
