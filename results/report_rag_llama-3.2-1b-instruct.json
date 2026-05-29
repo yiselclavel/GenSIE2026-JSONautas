@@ -23,28 +23,28 @@
     "data_source": "/media/yisel/Datos/Experiments/IberLEF2026/TEST/GenSIE2026-JSONautas/data/starter"
   },
   "metrics": {
-    "precision": 0.5319822188668206,
-    "recall": 0.45684348738845615,
-    "f1": 0.49155803810186466
+    "precision": 0.5492544474877722,
+    "recall": 0.4716761356957139,
+    "f1": 0.5075177873443244
   },
   "tasks": [
     {
       "task_id": "legal_legislation_004",
-      "tps": 2.4402614071613327,
+      "tps": 1.0819507067064298,
       "gold_keys": 5,
       "system_keys": 4,
       "status": "PASS"
     },
     {
       "task_id": "cultural_entities_001",
-      "tps": 0.2715007258045335,
+      "tps": 0.23324694747564995,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
     },
     {
       "task_id": "cultural_entities_002",
-      "tps": 0.4382202300497289,
+      "tps": 0.07302733632928088,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
@@ -65,42 +65,42 @@
     },
     {
       "task_id": "cultural_media_001",
-      "tps": 2.7642109582597296,
+      "tps": 3.460075392455516,
       "gold_keys": 8,
       "system_keys": 4,
       "status": "PASS"
     },
     {
       "task_id": "cultural_media_002",
-      "tps": 2.471381541955182,
+      "tps": 2.597306937727873,
       "gold_keys": 9,
-      "system_keys": 10,
-      "status": "PASS"
-    },
-    {
-      "task_id": "cultural_media_003",
-      "tps": 0.8159576242972977,
-      "gold_keys": 8,
       "system_keys": 4,
       "status": "PASS"
     },
     {
-      "task_id": "cultural_media_004",
-      "tps": 2.220686955165529,
+      "task_id": "cultural_media_003",
+      "tps": 1.1303977046499456,
       "gold_keys": 8,
-      "system_keys": 8,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_media_004",
+      "tps": 2.177421635427479,
+      "gold_keys": 8,
+      "system_keys": 6,
       "status": "PASS"
     },
     {
       "task_id": "cultural_media_005",
-      "tps": 2.457861724002716,
+      "tps": 2.518125540483544,
       "gold_keys": 8,
       "system_keys": 4,
       "status": "PASS"
     },
     {
       "task_id": "legal_entities_001",
-      "tps": 0.29968028606981584,
+      "tps": 0.387513182664531,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
@@ -135,77 +135,77 @@
     },
     {
       "task_id": "legal_legislation_003",
-      "tps": 1.9803022917029947,
+      "tps": 2.175850458801094,
       "gold_keys": 5,
       "system_keys": 4,
       "status": "PASS"
     },
     {
       "task_id": "legal_legislation_005",
-      "tps": 2.9744409016460303,
+      "tps": 1.361844426267257,
       "gold_keys": 5,
-      "system_keys": 4,
+      "system_keys": 5,
       "status": "PASS"
     },
     {
       "task_id": "medical_drug_001",
-      "tps": 2.945266437413036,
+      "tps": 4.19186343674482,
       "gold_keys": 6,
       "system_keys": 6,
       "status": "PASS"
     },
     {
       "task_id": "medical_drug_002",
-      "tps": 2.680275640600565,
+      "tps": 3.3341101829912745,
       "gold_keys": 6,
       "system_keys": 5,
       "status": "PASS"
     },
     {
       "task_id": "medical_drug_003",
-      "tps": 1.8502822102460172,
+      "tps": 2.731020128712888,
       "gold_keys": 6,
       "system_keys": 5,
       "status": "PASS"
     },
     {
       "task_id": "medical_drug_004",
-      "tps": 3.02626396378024,
+      "tps": 3.0433042206586993,
       "gold_keys": 6,
       "system_keys": 6,
       "status": "PASS"
     },
     {
       "task_id": "medical_drug_005",
-      "tps": 3.7245450313657873,
+      "tps": 2.87701170703354,
       "gold_keys": 6,
-      "system_keys": 6,
+      "system_keys": 5,
       "status": "PASS"
     },
     {
       "task_id": "medical_entities_001",
-      "tps": 0.23348456078849933,
+      "tps": 0.27204426201268955,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
     },
     {
       "task_id": "medical_entities_002",
-      "tps": 0.06972437698539276,
+      "tps": 0.2394680590162911,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
     },
     {
       "task_id": "medical_extraction_001",
-      "tps": 0.8898618495476698,
+      "tps": 0.8812371679912707,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
     },
     {
       "task_id": "medical_extraction_002",
-      "tps": 0.6250052887373958,
+      "tps": 0.6229805858732472,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
@@ -219,14 +219,14 @@
     },
     {
       "task_id": "technical_entities_001",
-      "tps": 0.056068398057419554,
+      "tps": 0.447988318436994,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
     },
     {
       "task_id": "technical_entities_002",
-      "tps": 0.5153611169695531,
+      "tps": 0.4,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
@@ -240,7 +240,7 @@
     },
     {
       "task_id": "technical_extraction_001",
-      "tps": 0.4890398685989377,
+      "tps": 0.5674063259356722,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
@@ -254,7 +254,7 @@
     },
     {
       "task_id": "technical_extraction_003",
-      "tps": 0.6721058922722284,
+      "tps": 0.9104126979805104,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
@@ -268,35 +268,35 @@
     },
     {
       "task_id": "technical_software_002",
-      "tps": 4.02378506534296,
+      "tps": 5.14628685115153,
       "gold_keys": 9,
       "system_keys": 8,
       "status": "PASS"
     },
     {
       "task_id": "technical_software_003",
-      "tps": 6.1352202141193946,
+      "tps": 6.626698681102322,
       "gold_keys": 9,
-      "system_keys": 8,
+      "system_keys": 9,
       "status": "PASS"
     },
     {
       "task_id": "technical_software_004",
-      "tps": 6.9894962142178585,
+      "tps": 7.177539341836767,
       "gold_keys": 9,
       "system_keys": 8,
       "status": "PASS"
     },
     {
       "task_id": "technical_software_005",
-      "tps": 6.097197689377215,
+      "tps": 6.567283922496719,
       "gold_keys": 9,
-      "system_keys": 8,
+      "system_keys": 9,
       "status": "PASS"
     },
     {
       "task_id": "technical_software_006",
-      "tps": 3.390364596527132,
+      "tps": 2.9398156524829746,
       "gold_keys": 9,
       "system_keys": 8,
       "status": "PASS"

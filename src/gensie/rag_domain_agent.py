@@ -396,11 +396,11 @@ class RAGDomainAgent(GenSIEAgent):
         if self.vector_store is not None:
             subdomain = self._extract_subdomain_from_task(task, domain)
             glossary = self.vector_store.format_context(
-                task.get_input_prompt(), domain, top_k=1, subdomain=subdomain
+                task.get_input_prompt(), domain, top_k=2, subdomain=subdomain
             )
             # print("Glosario añadido.")
         # glossary = self._truncate_text(glossary, 3000)
-        # print(glossary)  # Debug: mostrar el glosario generado
+        print(glossary)  # Debug: mostrar el glosario generado
         user_prompt = f"""## DOMINIO: {domain.upper()}
             ## GOSARIO
             {glossary}

@@ -103,7 +103,7 @@ Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experim
 | gramar_cd_cot_spanish | qwen2.5:14b    | 0.6460631909987539 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 01:44:04 | 0.0 |
 | gramar_cd_prompt | qwen2.5:14b    | 0.6172427061991608 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 01:51:22 | 0.0 |
 | rag        | llama3.2:1b    | 0.4177550363875147 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-05-13 21:21:04 | 0.0 |
-| rag        | llama-3.2-1b-instruct | 0.5723063828482695 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-15 11:54:56 | 0.0 |
+| rag        | llama-3.2-1b-instruct | 0.5075177873443244 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 10:46:04 |
 | prompt_eng_gcd  | llama 3.2 1b   | 0.4229  | CPU:i5-10 RAM:16GB    | 60      | Ollama   | Q8_0         | 2026-05-15 14:31:56 | 0.0     |
 | rag_domain | llama-3.2-3b-instruct | 0.5207682440249949 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-20 23:09:43 | 0.0 |
 | rag_domain | llama-3.2-1b-instruct | 0.53383546389507 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-26 15:41:44 |
