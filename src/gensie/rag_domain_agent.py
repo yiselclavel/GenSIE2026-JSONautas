@@ -209,7 +209,7 @@ class DomainVectorStore:
         query: str,
         domain: str,
         top_k: int = 3,
-        threshold: float = 0.25,
+        threshold: float = 0.5,
         subdomain: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """Búsqueda usando cosine_similarity de eval.py."""
@@ -398,9 +398,9 @@ class RAGDomainAgent(GenSIEAgent):
             glossary = self.vector_store.format_context(
                 task.get_input_prompt(), domain, top_k=2, subdomain=subdomain
             )
-            # print("Glosario añadido.")
+            print("Glosario añadido.")
         # glossary = self._truncate_text(glossary, 3000)
-        print(glossary)  # Debug: mostrar el glosario generado
+        # print(glossary)  # Debug: mostrar el glosario generado
         user_prompt = f"""## DOMINIO: {domain.upper()}
             ## GOSARIO
             {glossary}

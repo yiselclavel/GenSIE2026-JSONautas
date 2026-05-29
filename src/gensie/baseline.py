@@ -12,6 +12,7 @@ from gensie.rag_glove_agent import RAGAgent
 from gensie.rag_domain_agent import RAGDomainAgent
 from gensie.rag_domain_sys_agent import RAGDomainSysAgent
 from gensie.rag_domain_chunking_agent import RAGDomainChunkingAgent
+from gensie.rag_domain_glove_agent import RAGDomainGloveAgent
 from gensie.prompt_eng_agent import PromptEngAgent
 from dotenv import load_dotenv
 from logging import getLogger
@@ -84,7 +85,8 @@ class OfficialParticipant(Participant):
             #"baseline": BasicAgent(),
             "prompt_eng" : PromptEngAgent(),
             # "rag": RAGAgent(),
-            "rag": RAGDomainAgent(),
+            # "rag": RAGDomainAgent(),
+            "rag": RAGDomainGloveAgent(),
             # "rag_chunking": RAGDomainChunkingAgent(),            
             #"grammar_cd": GrammarCDApproachAgent(),
             "gramar_cd": GrammarCDPromptApproachAgent(),
