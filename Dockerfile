@@ -22,7 +22,7 @@ RUN mkdir -p /tmp/fastembed_cache/
 ARG HF_TOKEN
 ENV HF_TOKEN=$HF_TOKEN
 # Descargar y cachear el modelo bge-small-en-v1.5
-RUN python -c "import os; import sys; from huggingface_hub import login; login(token=os.getenv('HF_TOKEN')); os.environ['FASTEMBED_CACHE'] = '/tmp/fastembed_cache/'; from fastembed import TextEmbedding; model = TextEmbedding(model_name='BAAI/bge-small-en-v1.5')"
+RUN python -c "import os; import sys; os.environ['FASTEMBED_CACHE'] = '/tmp/fastembed_cache/'; from fastembed import TextEmbedding; model = TextEmbedding(model_name='BAAI/bge-small-en-v1.5')"
 
 # 3. Copy the actual source code into a subfolder
 COPY . /app/gensie-lib
