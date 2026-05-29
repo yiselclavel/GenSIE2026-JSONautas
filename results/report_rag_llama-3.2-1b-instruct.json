@@ -23,9 +23,9 @@
     "data_source": "/media/yisel/Datos/Experiments/IberLEF2026/TEST/GenSIE2026-JSONautas/data/starter"
   },
   "metrics": {
-    "precision": 0.5760707988146191,
-    "recall": 0.48494095493434036,
-    "f1": 0.5265923252967991
+    "precision": 0.5842260922748407,
+    "recall": 0.4951068578600345,
+    "f1": 0.53598724061912
   },
   "tasks": [
     {
@@ -93,14 +93,14 @@
     },
     {
       "task_id": "cultural_media_005",
-      "tps": 2.5507834582025675,
+      "tps": 2.470400832960028,
       "gold_keys": 8,
       "system_keys": 4,
       "status": "PASS"
     },
     {
       "task_id": "legal_entities_001",
-      "tps": 0.37826280833572756,
+      "tps": 0.17197414927077487,
       "gold_keys": 1,
       "system_keys": 1,
       "status": "PASS"
@@ -142,9 +142,9 @@
     },
     {
       "task_id": "legal_legislation_005",
-      "tps": 0.9242454608401498,
+      "tps": 3.010281562995502,
       "gold_keys": 5,
-      "system_keys": 4,
+      "system_keys": 5,
       "status": "PASS"
     },
     {
