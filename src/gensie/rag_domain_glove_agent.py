@@ -272,44 +272,37 @@ class DomainGloveVectorStore:
         if not scope_indices:
             return []
 
+        # Generar embedding de la query con GloVe
         query_embedding = self.glove.sentence_embedding(query)
         query_embedding = np.asarray(query_embedding, dtype=np.float32)
+        # Reshape a 2D para cosine_similarity
         if query_embedding.ndim == 1:
             query_embedding = query_embedding.reshape(1, -1)
-
+        # OPTIMIZACIÓN: Calcular similitudes en batch vectorizado
         embeddings_matrix = self.stores[domain]['embeddings_matrix']
         if embeddings_matrix is None:
             return []
-
+        # Usar solo documentos en scope
         scope_embeddings = embeddings_matrix[scope_indices]
         if scope_embeddings.size == 0:
             return []
 
-        query_norm = np.linalg.norm(query_embedding)
-        if query_norm == 0.0:
-            return []
-
-        doc_norms = np.linalg.norm(scope_embeddings, axis=1)
-        denom = doc_norms * query_norm
-        similarities = np.zeros(len(scope_embeddings), dtype=np.float32)
-        valid = denom > 0
-        if np.any(valid):
-            similarities[valid] = (
-                scope_embeddings[valid].dot(query_embedding.ravel()) / denom[valid]
-            )
+        # Calcular similitudes para TODOS en batch (mucho más rápido que bucle)
+        similarities = cosine_similarity(query_embedding, scope_embeddings)[0]
 
         if len(similarities) == 0:
             return []
-
+        
+        # Ordenar top k índices
         top_k = max(1, min(top_k, len(similarities)))
         if len(similarities) > top_k * 4:
             candidate_indices = np.argpartition(similarities, -top_k)[-top_k:]
-            ordered_local_indices = candidate_indices[np.argsort(similarities[candidate_indices])[::-1]]
+            ordered_top_indices = candidate_indices[np.argsort(similarities[candidate_indices])[::-1]]
         else:
-            ordered_local_indices = np.argsort(similarities)[-top_k:][::-1]
-
+            ordered_top_indices = np.argsort(similarities)[-top_k:][::-1]
+        # Buscar solo los top k índices mayor que el umbral
         results = []
-        for local_idx in ordered_local_indices:
+        for local_idx in ordered_top_indices:
             if similarities[local_idx] >= threshold:
                 idx = scope_indices[local_idx]
                 results.append({
