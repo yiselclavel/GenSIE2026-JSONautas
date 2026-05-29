@@ -294,7 +294,7 @@ class RAGDomainAgent(GenSIEAgent):
         self.client = OpenAI(
             base_url=os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:1234/v1"),
             api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
-            timeout=300
+            timeout=120
         )
 
         print("⏱️ Inicializando vectorstore...")
@@ -396,10 +396,10 @@ class RAGDomainAgent(GenSIEAgent):
         if self.vector_store is not None:
             subdomain = self._extract_subdomain_from_task(task, domain)
             glossary = self.vector_store.format_context(
-                task.get_input_prompt(), domain, top_k=2, subdomain=subdomain
+                task.get_input_prompt(), domain, top_k=1, subdomain=subdomain
             )
             # print("Glosario añadido.")
-        glossary = self._truncate_text(glossary, 3000)
+        # glossary = self._truncate_text(glossary, 3000)
         # print(glossary)  # Debug: mostrar el glosario generado
         user_prompt = f"""## DOMINIO: {domain.upper()}
             ## GOSARIO
