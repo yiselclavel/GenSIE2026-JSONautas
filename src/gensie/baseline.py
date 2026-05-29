@@ -102,7 +102,7 @@ class OfficialParticipant(Participant):
                 # ),       
                 # Add descriptions for your other pipelines here:
                 PipelineInfo(name="prompt_eng", description="Standard prompt-based extraction."),
-                PipelineInfo(name="rag_domain", description="RAG-based extraction by domain."), 
+                PipelineInfo(name="rag", description="RAG-based extraction by domain."), 
                 PipelineInfo(name="grammar_cd", description="Extraction based on Grammar-Constrained Decoding."),
             ]                
         )
