@@ -24,6 +24,7 @@ dependencies = [
     "faiss-cpu>=1.8.0",
     "pandas>=2.3.3",
     "tiktoken>=0.13.0",
+    "huggingface-hub>=1.16.1",
 ]
 
 [project.scripts]

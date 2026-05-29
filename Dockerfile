@@ -17,9 +17,12 @@ COPY pyproject.toml uv.lock README.md ./
 RUN uv pip install --system -r pyproject.toml
 
 # Create cache directories for models
-RUN mkdir -p /root/.cache/fastembed /root/.cache/huggingface
+RUN mkdir -p /tmp/fastembed_cache/
+# export HF_TOKEN="tu_token_aqui" # Configurar tu token de Hugging Face antes de construir la imagen
+ARG HF_TOKEN
+ENV HF_TOKEN=$HF_TOKEN
 # Descargar y cachear el modelo bge-small-en-v1.5
-RUN python -c "import os; import sys; os.environ['FASTEMBED_CACHE'] = '/root/.cache/fastembed'; from fastembed import TextEmbedding; model = TextEmbedding(model_name='BAAI/bge-small-en-v1.5')"
+RUN python -c "import os; import sys; from huggingface_hub import login; login(token=os.getenv('HF_TOKEN')); os.environ['FASTEMBED_CACHE'] = '/tmp/fastembed_cache/'; from fastembed import TextEmbedding; model = TextEmbedding(model_name='BAAI/bge-small-en-v1.5')"
 
 # 3. Copy the actual source code into a subfolder
 COPY . /app/gensie-lib
@@ -34,7 +37,7 @@ EXPOSE 8000
 ENV PARTICIPANT_PATH="src.gensie.baseline.OfficialParticipant"
 ENV OPENAI_BASE_URL=""
 ENV OPENAI_API_KEY="sk-dummy"
-ENV FASTEMBED_CACHE=/root/.cache/fastembed
+ENV FASTEMBED_CACHE=/tmp/fastembed_cache/
 
 # Run the server via the CLI
 ENTRYPOINT ["gensie"]

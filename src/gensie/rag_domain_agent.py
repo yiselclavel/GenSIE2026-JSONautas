@@ -37,6 +37,7 @@ class FastEmbedEmbeddingsWrapper(FastEmbedEmbeddings):
         if text_embedding_model is None:
             raise ValueError("text_embedding_model must not be None")
         self._model = text_embedding_model
+        self.cache_dir = "/tmp/fastembed_cache/"
 
     def embed_documents(self, texts: List[str]) -> List[List[float]]:
         """Embed documents usando el modelo compartido"""
