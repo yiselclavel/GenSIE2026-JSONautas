@@ -262,7 +262,7 @@ class DomainGloveVectorStore:
         domain: str,
         top_k: int = 3,
         threshold: float = 0.2,
-        subdomain: Optional[str] = None,
+        subdomain: Optional[str] = None,        
     ) -> List[Dict[str, Any]]:
         """Búsqueda vectorizada usando GloVe embeddings y similitud coseno."""
         if domain not in self.stores or not self.stores[domain]['embeddings']:
@@ -272,29 +272,44 @@ class DomainGloveVectorStore:
         if not scope_indices:
             return []
 
-        # Generar embedding de la query con GloVe
         query_embedding = self.glove.sentence_embedding(query)
-        
-        # Reshape a 2D para cosine_similarity
+        query_embedding = np.asarray(query_embedding, dtype=np.float32)
         if query_embedding.ndim == 1:
             query_embedding = query_embedding.reshape(1, -1)
 
-        # OPTIMIZACIÓN: Calcular similitudes en batch vectorizado
         embeddings_matrix = self.stores[domain]['embeddings_matrix']
         if embeddings_matrix is None:
             return []
-        
-        # Usar solo documentos en scope
-        scope_embeddings = embeddings_matrix[scope_indices]
-        
-        # Calcular similitudes para TODOS en batch (mucho más rápido que bucle)
-        similarities = cosine_similarity(query_embedding, scope_embeddings)[0]
 
-        # Obtener top_k índices
-        top_local_indices = np.argsort(similarities)[-top_k:][::-1]
+        scope_embeddings = embeddings_matrix[scope_indices]
+        if scope_embeddings.size == 0:
+            return []
+
+        query_norm = np.linalg.norm(query_embedding)
+        if query_norm == 0.0:
+            return []
+
+        doc_norms = np.linalg.norm(scope_embeddings, axis=1)
+        denom = doc_norms * query_norm
+        similarities = np.zeros(len(scope_embeddings), dtype=np.float32)
+        valid = denom > 0
+        if np.any(valid):
+            similarities[valid] = (
+                scope_embeddings[valid].dot(query_embedding.ravel()) / denom[valid]
+            )
+
+        if len(similarities) == 0:
+            return []
+
+        top_k = max(1, min(top_k, len(similarities)))
+        if len(similarities) > top_k * 4:
+            candidate_indices = np.argpartition(similarities, -top_k)[-top_k:]
+            ordered_local_indices = candidate_indices[np.argsort(similarities[candidate_indices])[::-1]]
+        else:
+            ordered_local_indices = np.argsort(similarities)[-top_k:][::-1]
 
         results = []
-        for local_idx in top_local_indices:
+        for local_idx in ordered_local_indices:
             if similarities[local_idx] >= threshold:
                 idx = scope_indices[local_idx]
                 results.append({
@@ -347,8 +362,8 @@ class RAGDomainGloveAgent(GenSIEAgent):
     def __init__(self):
         self.client = OpenAI(
             base_url=os.getenv("OPENAI_BASE_URL", "http://127.0.0.1:1234/v1"),
-            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy"),
-            timeout=120
+            api_key=os.getenv("OPENAI_API_KEY", "sk-dummy") #,
+            # timeout=120
         )
 
         print("⏱️ Inicializando vectorstore con GloVe...")
@@ -366,7 +381,7 @@ class RAGDomainGloveAgent(GenSIEAgent):
             base_path="data/vocab",
             glove_model=self.glove,
             max_tokens=300,
-            max_docs_per_domain=10  # Limitar docs por dominio para búsqueda rápida
+            max_docs_per_domain=5  # Limitar docs por dominio para búsqueda rápida
         )
         
         self.system_prompt = self._load_system_prompt()
@@ -452,7 +467,7 @@ class RAGDomainGloveAgent(GenSIEAgent):
         # print(f"🔍 [{domain.upper()}]", end="")
         # if subdomain:
         #     print(f"/{subdomain}", end="")
-        print(f" - Glossary obtenido")
+        print(f" - Glosario obtenido")
         # print(glossary)  
         
         # Construir user prompt con el glosario

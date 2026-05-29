@@ -110,6 +110,7 @@ Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experim
 | rag        | llama-3.2-1b-instruct | 0.49155803810186466 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 02:48:57 |
 | rag        | llama-3.2-3b-instruct | 0.5751668570225661 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 09:54:21 |
 | rag_domain_glove | llama-3.2-1b-instruct | 0.5298514744366105 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 13:18:27 |
+| rag_domain_glove | llama-3.2-1b-instruct | 0.5265923252967991 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 16:22:02 |
 
 ## Parameters
 
