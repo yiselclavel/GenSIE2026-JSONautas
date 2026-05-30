@@ -221,12 +221,12 @@ if __name__ == "__main__":
         #     "base_url": "http://127.0.0.1:1234/v1", # ubuntu 22.04
         #     "data_dir": "data/starter/"            
         # },
-        {
-            "pipeline": "rag",
-            "model": "llama-3.2-1b-instruct",
-            "base_url": "http://127.0.0.1:1234/v1", # ubuntu 22.04
-            "data_dir": "data/starter/"            
-        },
+        # {
+        #     "pipeline": "rag",
+        #     "model": "llama-3.2-1b-instruct",
+        #     "base_url": "http://127.0.0.1:1234/v1", # ubuntu 22.04
+        #     "data_dir": "data/starter/"            
+        # },
         {
             "pipeline": "rag",
             "model": "llama-3.2-3b-instruct",
