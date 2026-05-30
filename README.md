@@ -107,7 +107,7 @@ Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experim
 | rag_domain | llama-3.2-3b-instruct | 0.5207682440249949 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-20 23:09:43 | 0.0 |
 | rag_domain | llama-3.2-1b-instruct | 0.53383546389507 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-26 15:41:44 | 0.0 |
 | rag        | llama-3.2-1b-instruct | 0.49155803810186466 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 02:48:57 | 0.0 |
-| rag        | llama-3.2-3b-instruct | 0.5975741505457657 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 19:12:33 |
+| rag_domain_glove | llama-3.2-3b-instruct | 0.5975741505457657 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 19:12:33 |
 | rag_domain_glove | llama-3.2-1b-instruct | 0.5298514744366105 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 13:18:27 | 0.0 |
 | rag_domain_glove | llama-3.2-1b-instruct | 0.5265923252967991 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 16:22:02 | 0.0 |
 | rag_domain_glove | llama-3.2-1b-instruct | 0.53598724061912 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 17:11:37 | 0.0 |
