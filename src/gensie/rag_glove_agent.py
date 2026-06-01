@@ -17,7 +17,7 @@ import sys
 
 
 # Configurar logging
-load_dotenv(override=True)
+load_dotenv(override=False)
 logger = logging.getLogger("gensie")
 # logger.setLevel(logging.INFO)
 

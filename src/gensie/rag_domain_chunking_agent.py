@@ -23,7 +23,7 @@ from gensie.eval import Evaluator
 import faiss
 import re  
 
-load_dotenv(override=True)
+load_dotenv(override=False)
 logger = logging.getLogger("gensie")
 
 
