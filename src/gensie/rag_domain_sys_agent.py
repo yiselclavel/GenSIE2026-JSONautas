@@ -25,7 +25,7 @@ from gensie.process_files import TextChunker
 
 # print(" rag_domain_agent.py se está ejecutando", flush=True)
 
-load_dotenv(override=True)
+load_dotenv(override=False)
 logger = logging.getLogger("gensie")
 
 

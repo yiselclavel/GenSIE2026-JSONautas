@@ -3,3 +3,6 @@ __pycache__
 *.pyc
 .git
 data/
+# RAGDomainGloveAgent reads the GloVe zip from data/vocab/ at startup, so the
+# tracked zip must end up inside the image even though the rest of data/ does not.
+!data/vocab/glove.6B.50d.zip

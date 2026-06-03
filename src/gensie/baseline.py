@@ -17,7 +17,7 @@ from gensie.prompt_eng_agent import PromptEngAgent
 from dotenv import load_dotenv
 from logging import getLogger
 
-load_dotenv(override=True)
+load_dotenv(override=False)
 logger = getLogger("gensie")
 
 
@@ -89,8 +89,8 @@ class OfficialParticipant(Participant):
             "rag": RAGDomainGloveAgent(),
             # "rag_chunking": RAGDomainChunkingAgent(),            
             #"grammar_cd": GrammarCDApproachAgent(),
-            "gramar_cd": GrammarCDPromptApproachAgent(),
-            #"grammar_cd": GrammarCDSpanishApproachAgent(), 
+            "grammar_cd": GrammarCDPromptApproachAgent(),
+            #"grammar_cd": GrammarCDSpanishApproachAgent(),
         }
 
     def get_info(self) -> ParticipantInfo:

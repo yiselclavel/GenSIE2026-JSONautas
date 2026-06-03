@@ -15,7 +15,7 @@ import os
 import logging
 from pathlib import Path
 
-load_dotenv(override=True)
+load_dotenv(override=False)
 logger = logging.getLogger("gensie")
 
 
