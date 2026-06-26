@@ -82,7 +82,7 @@ class OfficialParticipant(Participant):
     def __init__(self):
         # Default pipeline using the reference BasicAgent
         self.pipelines = {
-            #"baseline": BasicAgent(),
+            "baseline": BasicAgent(),
             "prompt_eng" : PromptEngAgent(),
             # "rag": RAGAgent(),
             # "rag": RAGDomainAgent(),

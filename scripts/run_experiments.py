@@ -163,19 +163,19 @@ if __name__ == "__main__":
     experiments = [
         # You can add more model or pipeline combinations here...
         # {
-        #     "pipeline": "grammar_cd_english",
-        #     "model": "llama3.2:1b",
+        #     "pipeline": "grammar_cd",
+        #     "model": "gemma4:e4b",
         #     "base_url": "http://localhost:11434/v1",
         #     "api_key": "ollama",   
-        #     "data_dir": "data/simple"
+        #     "data_dir": "data/test"
         # },
-        # {
-        #     "pipeline": "gramar_cd",
-        #     "model": "llama3.2:1b",
-        #     "base_url": "http://localhost:11434/v1",
-        #     "api_key": "ollama",   
-        #     "data_dir": "data/starter"
-        # },
+        {
+            "pipeline": "baseline",
+            "model": "qwen3:14b",
+            "base_url": "http://localhost:11434/v1",
+            "api_key": "ollama",   
+            "data_dir": "data/test"
+        },
         # {
         #     "pipeline": "gramar_cd_prompt",
         #     "model": "llama3.2:1b",
@@ -227,12 +227,12 @@ if __name__ == "__main__":
         #     "base_url": "http://127.0.0.1:1234/v1", # ubuntu 22.04
         #     "data_dir": "data/starter/"            
         # },
-        {
-            "pipeline": "rag",
-            "model": "llama-3.2-3b-instruct",
-            "base_url": "http://127.0.0.1:1234/v1", # ubuntu 22.04
-            "data_dir": "data/starter/"            
-        },
+        # {
+        #     "pipeline": "rag",
+        #     "model": "llama-3.2-3b-instruct",
+        #     "base_url": "http://127.0.0.1:1234/v1", # ubuntu 22.04
+        #     "data_dir": "data/starter/"            
+        # },
         # {
         #     "pipeline": "rag_chunking",
         #     "model": "llama-3.2-1b-instruct",
