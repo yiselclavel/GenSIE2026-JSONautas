@@ -113,8 +113,8 @@ Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experim
 | rag_domain_glove | llama-3.2-1b-instruct | 0.53598724061912 | CPU:i5-10 RAM:16GB    | 120     | LM Studio  | Q8_0         | 2026-05-29 17:11:37 | 0.0 |
 | grammar_cd | qwen3:14b      | 0.5970159139093292 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-06-25 22:20:06 |
 | baseline   | qwen3:14b      | 0.0      | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-06-26 01:46:06 |
-| grammar_cd | gemma4:e4b     | 0.23866707506108395 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-06-25 23:06:41 |
-| baseline   | gemma4:e4b     | 0.36456488020372174 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-06-25 23:48:39 |
+| grammar_cd | gemma4:e4b     | 0.5558656576688289 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-06-28 16:16:34 |
+| baseline   | gemma4:e4b     | 0.4061296581515741 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-06-28 16:58:42 |
 
 ## Parameters
 

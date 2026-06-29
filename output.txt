@@ -1,0 +1,13 @@
+Starting experiment suite...
+
+============================================================
+Starting Test: Pipeline='grammar_cd', Model='qwen3:14b'
+============================================================
+[*] Updating MODEL = qwen3:14b in .env
+[*] Updating OPENAI_BASE_URL = http://localhost:11434/v1 in .env
+[*] Updating OPENAI_API_KEY = sk-dummy in .env
+[*] Starting GenSIE server to apply the new configuration...
+[*] Waiting for the server to be ready on port 8000...
+[*] Server is ready!
+[*] Running evaluation for 'grammar_cd'...
+Auditing Team: JSONautas

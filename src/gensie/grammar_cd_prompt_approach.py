@@ -51,6 +51,8 @@ class GrammarCDPromptApproachAgent(GenSIEAgent):
         self.repeat_penalty = float(os.getenv("REPEAT_PENALTY", "1.0"))
         self.seed = int(os.getenv("SEED", "42"))
 
+        self.thinking =  os.getenv("REASONING_EFFORT", 'low')
+
         self.model = outlines.from_openai(self.openai_client, self.model_name)
         self.prompt_template = self._load_template()
 
@@ -126,8 +128,13 @@ class GrammarCDPromptApproachAgent(GenSIEAgent):
                 "seed": self.seed,
                 "extra_body": {
                     "repeat_penalty": self.repeat_penalty
-                }
+                },
+                #"think":  self.thinking 
+                "reasoning_effort": "high" if self.thinking else "low", 
             }
+
+            #print(f"model argumens : {generation_params}")
+
             response = self.model.generate(messages, output_type, **generation_params)
 
             # 4. Parseo
