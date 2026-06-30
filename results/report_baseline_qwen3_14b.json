@@ -1,7 +1,21 @@
 {
   "participant": {
-    "team_name": "Unknown",
-    "institution": "Unknown"
+    "team_name": "JSONautas",
+    "institution": "UHO-UO-UCI",
+    "pipelines": [
+      {
+        "name": "prompt_eng",
+        "description": "Standard prompt-based extraction."
+      },
+      {
+        "name": "rag",
+        "description": "RAG-based extraction by domain."
+      },
+      {
+        "name": "grammar_cd",
+        "description": "Extraction based on Grammar-Constrained Decoding."
+      }
+    ]
   },
   "config": {
     "model": "qwen3:14b",
@@ -9,972 +23,167 @@
     "data_source": "/teamspace/studios/this_studio/NEW_REPOSITORY/GenSIE2026-JSONautas/data/test"
   },
   "metrics": {
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0
+    "precision": 0.6318603400617739,
+    "recall": 0.5035222416049746,
+    "f1": 0.5604379351004865
   },
   "tasks": [
     {
-      "task_id": "test_cultural_extraction_002",
-      "tps": 0.0,
-      "gold_keys": 1,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "stem_observations_005",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "stem_observations_009",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_environmental_assessments_001",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_theater_009",
-      "tps": 0.0,
-      "gold_keys": 11,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_general_disasters_001",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_general_disasters_006",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "medical_discharge_001",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_people_002",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "medical_discharge_008",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_technical_software_002",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "technical_security_incident_010",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_astronomy_002",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_judicial_004",
-      "tps": 0.0,
-      "gold_keys": 5,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "research_paper_argument_009",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_media_002",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_media_003",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "stem_observations_003",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_album_review_003",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_biology_003",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
       "task_id": "cultural_album_review_009",
-      "tps": 0.0,
+      "tps": 3.106971250922934,
       "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 8,
+      "status": "PASS"
     },
     {
-      "task_id": "cultural_theater_003",
-      "tps": 0.0,
-      "gold_keys": 11,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_environmental_assessments_004",
-      "tps": 0.0,
+      "task_id": "test_stem_biology_004",
+      "tps": 3.2612612612612613,
       "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_theater_008",
-      "tps": 0.0,
-      "gold_keys": 11,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "legal_case_timeline_007",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_diseases_004",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_biology_002",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_album_review_002",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_trials_003",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "research_paper_argument_002",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "stem_observations_010",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "research_paper_argument_003",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_literature_001",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "medical_discharge_005",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_album_review_007",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "medical_discharge_002",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_literature_004",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_general_disasters_003",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_album_review_006",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_legislation_002",
-      "tps": 0.0,
-      "gold_keys": 5,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_album_review_004",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_album_review_008",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_album_review_001",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_extraction_001",
-      "tps": 0.0,
-      "gold_keys": 1,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_trials_007",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_general_disasters_005",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "technical_security_incident_007",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 4,
+      "status": "PASS"
     },
     {
       "task_id": "stem_observations_001",
-      "tps": 0.0,
+      "tps": 5.828684254035501,
       "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 8,
+      "status": "PASS"
     },
     {
-      "task_id": "test_general_disasters_002",
+      "task_id": "test_cultural_entities_001",
+      "tps": 0.8,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_theater_003",
+      "tps": 4.799753464113392,
+      "gold_keys": 11,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_stem_astronomy_003",
+      "tps": 9.0,
+      "gold_keys": 9,
+      "system_keys": 9,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_trials_005",
       "tps": 0.0,
       "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_people_003",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_people_004",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "technical_security_incident_003",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "research_paper_argument_007",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_astronomy_detailed_003",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "stem_observations_008",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_literature_003",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_judicial_002",
-      "tps": 0.0,
-      "gold_keys": 5,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_contracts_005",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_legislation_004",
-      "tps": 0.0,
-      "gold_keys": 5,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_literature_002",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_theater_006",
-      "tps": 0.0,
-      "gold_keys": 11,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "medical_discharge_004",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "research_paper_argument_005",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "medical_discharge_010",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "research_paper_argument_001",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "technical_security_incident_008",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_album_review_010",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_legislation_005",
-      "tps": 0.0,
-      "gold_keys": 5,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "legal_case_timeline_009",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "research_paper_argument_008",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "medical_discharge_007",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_theater_010",
-      "tps": 0.0,
-      "gold_keys": 11,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "research_paper_argument_006",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_literature_005",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "stem_observations_002",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_legislation_006",
-      "tps": 0.0,
-      "gold_keys": 5,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_media_001",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_environmental_assessments_007",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "legal_case_timeline_008",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_people_005",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_legislation_001",
-      "tps": 0.0,
-      "gold_keys": 5,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_biology_001",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "stem_observations_007",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_environmental_assessments_005",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "medical_discharge_009",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_diseases_006",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "legal_case_timeline_001",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "research_paper_argument_004",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_biology_007",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_album_review_005",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_judicial_003",
-      "tps": 0.0,
-      "gold_keys": 5,
       "system_keys": 0,
       "status": "FAIL"
     },
     {
       "task_id": "legal_case_timeline_003",
-      "tps": 0.0,
+      "tps": 2.5223880574501787,
       "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 6,
+      "status": "PASS"
     },
     {
-      "task_id": "test_stem_biology_010",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
+      "task_id": "test_legal_legislation_001",
+      "tps": 4.5,
+      "gold_keys": 5,
+      "system_keys": 5,
+      "status": "PASS"
     },
     {
-      "task_id": "test_medical_trials_008",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_technical_software_001",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_environmental_assessments_006",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "legal_case_timeline_002",
-      "tps": 0.0,
+      "task_id": "test_cultural_literature_005",
+      "tps": 6.0,
       "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_astronomy_detailed_004",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_diseases_002",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "legal_case_timeline_010",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_environmental_assessments_002",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_trials_001",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_biology_008",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "legal_case_timeline_006",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 6,
+      "status": "PASS"
     },
     {
       "task_id": "test_stem_biology_009",
-      "tps": 0.0,
+      "tps": 5.297760210803689,
       "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 6,
+      "status": "PASS"
     },
     {
-      "task_id": "test_stem_biology_005",
-      "tps": 0.0,
+      "task_id": "test_legal_judicial_003",
+      "tps": 3.0,
+      "gold_keys": 5,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_album_review_007",
+      "tps": 1.5678502232634797,
       "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 7,
+      "status": "PASS"
     },
     {
-      "task_id": "legal_case_timeline_005",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_trials_006",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "research_paper_argument_010",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_diseases_001",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_theater_002",
-      "tps": 0.0,
-      "gold_keys": 11,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_theater_005",
-      "tps": 0.0,
-      "gold_keys": 11,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_diseases_003",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_biology_006",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_astronomy_detailed_005",
-      "tps": 0.0,
+      "task_id": "test_stem_astronomy_detailed_004",
+      "tps": 6.0,
       "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 9,
+      "status": "PASS"
     },
     {
-      "task_id": "stem_observations_004",
-      "tps": 0.0,
+      "task_id": "stem_observations_005",
+      "tps": 5.434095529960317,
       "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 8,
+      "status": "PASS"
     },
     {
-      "task_id": "test_cultural_monuments_002",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
+      "task_id": "cultural_album_review_006",
+      "tps": 3.995171486582227,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
     },
     {
-      "task_id": "test_medical_diseases_005",
-      "tps": 0.0,
-      "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_trials_002",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
+      "task_id": "test_stem_biology_010",
+      "tps": 4.290615356689054,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
     },
     {
       "task_id": "cultural_theater_004",
-      "tps": 0.0,
+      "tps": 4.839476069711436,
       "gold_keys": 11,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "technical_security_incident_009",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_contracts_008",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "medical_discharge_006",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "technical_security_incident_004",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "technical_security_incident_002",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_legal_contracts_003",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_theater_007",
-      "tps": 0.0,
-      "gold_keys": 11,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_cultural_entities_001",
-      "tps": 0.0,
-      "gold_keys": 1,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_general_disasters_004",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_medical_trials_004",
-      "tps": 0.0,
-      "gold_keys": 10,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "cultural_theater_001",
-      "tps": 0.0,
-      "gold_keys": 11,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_stem_biology_004",
-      "tps": 0.0,
-      "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 7,
+      "status": "PASS"
     },
     {
       "task_id": "technical_security_incident_006",
-      "tps": 0.0,
+      "tps": 2.1511307440969807,
       "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 7,
+      "status": "PASS"
     },
     {
-      "task_id": "test_environmental_assessments_003",
-      "tps": 0.0,
+      "task_id": "cultural_album_review_008",
+      "tps": 3.5630300275942157,
       "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 8,
+      "status": "PASS"
     },
     {
-      "task_id": "test_cultural_people_001",
-      "tps": 0.0,
+      "task_id": "stem_observations_002",
+      "tps": 8.645331035326416,
       "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 9,
+      "status": "PASS"
     },
     {
-      "task_id": "test_stem_astronomy_003",
-      "tps": 0.0,
+      "task_id": "test_technical_software_001",
+      "tps": 5.563363544745132,
       "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 9,
+      "status": "PASS"
     },
     {
-      "task_id": "stem_observations_006",
-      "tps": 0.0,
-      "gold_keys": 9,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "test_general_disasters_007",
+      "task_id": "test_medical_trials_006",
       "tps": 0.0,
       "gold_keys": 10,
       "system_keys": 0,
@@ -988,46 +197,851 @@
       "status": "FAIL"
     },
     {
-      "task_id": "test_legal_legislation_003",
-      "tps": 0.0,
-      "gold_keys": 5,
-      "system_keys": 0,
-      "status": "FAIL"
-    },
-    {
-      "task_id": "technical_security_incident_001",
-      "tps": 0.0,
+      "task_id": "test_environmental_assessments_002",
+      "tps": 3.2439757135403195,
       "gold_keys": 8,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 7,
+      "status": "PASS"
     },
     {
-      "task_id": "legal_case_timeline_004",
-      "tps": 0.0,
+      "task_id": "medical_discharge_005",
+      "tps": 4.888775114878211,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_stem_biology_001",
+      "tps": 5.2975655873316,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_case_timeline_002",
+      "tps": 2.460716293436696,
       "gold_keys": 6,
-      "system_keys": 0,
-      "status": "FAIL"
+      "system_keys": 6,
+      "status": "PASS"
     },
     {
-      "task_id": "test_medical_trials_005",
+      "task_id": "stem_observations_004",
+      "tps": 6.400566248654494,
+      "gold_keys": 9,
+      "system_keys": 9,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_case_timeline_007",
+      "tps": 2.500889341595347,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "research_paper_argument_007",
+      "tps": 1.9903294999247925,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_legal_legislation_006",
+      "tps": 4.0524054018935765,
+      "gold_keys": 5,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_trials_001",
       "tps": 0.0,
       "gold_keys": 10,
       "system_keys": 0,
       "status": "FAIL"
     },
     {
-      "task_id": "medical_discharge_003",
+      "task_id": "test_general_disasters_006",
+      "tps": 8.294423471535367,
+      "gold_keys": 10,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_stem_biology_005",
+      "tps": 5.1691097604576335,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_album_review_002",
+      "tps": 2.251964120596495,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_literature_004",
+      "tps": 3.4841966068483057,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "stem_observations_010",
+      "tps": 3.94779768279262,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_diseases_004",
+      "tps": 4.598588558946838,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_environmental_assessments_007",
       "tps": 0.0,
       "gold_keys": 8,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_trials_002",
+      "tps": 0.0,
+      "gold_keys": 10,
       "system_keys": 0,
       "status": "FAIL"
     },
     {
-      "task_id": "technical_security_incident_005",
-      "tps": 0.0,
+      "task_id": "legal_case_timeline_004",
+      "tps": 3.0042939431362967,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_general_disasters_002",
+      "tps": 7.089953818287463,
+      "gold_keys": 10,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_legal_contracts_005",
+      "tps": 6.804023541838168,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_legal_legislation_005",
+      "tps": 3.322456165004306,
+      "gold_keys": 5,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "research_paper_argument_009",
+      "tps": 2.445211943202407,
       "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_security_incident_004",
+      "tps": 2.7533068425039393,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_trials_008",
+      "tps": 0.0,
+      "gold_keys": 10,
       "system_keys": 0,
       "status": "FAIL"
+    },
+    {
+      "task_id": "stem_observations_009",
+      "tps": 1.864754230434767,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_trials_004",
+      "tps": 0.0,
+      "gold_keys": 10,
+      "system_keys": 0,
+      "status": "FAIL"
+    },
+    {
+      "task_id": "test_stem_astronomy_detailed_003",
+      "tps": 9.0,
+      "gold_keys": 9,
+      "system_keys": 9,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_environmental_assessments_004",
+      "tps": 3.7421810487112555,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_general_disasters_005",
+      "tps": 9.330491742116159,
+      "gold_keys": 10,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_stem_astronomy_002",
+      "tps": 3.865414174656354,
+      "gold_keys": 9,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_general_disasters_001",
+      "tps": 8.340401755040038,
+      "gold_keys": 10,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_security_incident_002",
+      "tps": 3.6133552554861015,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_legal_legislation_004",
+      "tps": 4.30215948108979,
+      "gold_keys": 5,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_legal_judicial_002",
+      "tps": 3.2876777547304252,
+      "gold_keys": 5,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_diseases_001",
+      "tps": 4.321046319679105,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_technical_software_002",
+      "tps": 6.3920824257856985,
+      "gold_keys": 9,
+      "system_keys": 9,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_discharge_007",
+      "tps": 5.860581012351175,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_discharge_006",
+      "tps": 5.640213501598297,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_diseases_003",
+      "tps": 4.5,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_general_disasters_004",
+      "tps": 7.633832113520583,
+      "gold_keys": 10,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_discharge_010",
+      "tps": 3.1848631405130203,
+      "gold_keys": 8,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_discharge_004",
+      "tps": 4.153344290463611,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_diseases_002",
+      "tps": 2.1657169203392748,
+      "gold_keys": 6,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_media_003",
+      "tps": 7.293807752381264,
+      "gold_keys": 10,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_diseases_006",
+      "tps": 3.614556499911302,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_discharge_002",
+      "tps": 5.86542331526533,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_case_timeline_006",
+      "tps": 2.138698325484391,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_monuments_002",
+      "tps": 0.0,
+      "gold_keys": 6,
+      "system_keys": 0,
+      "status": "FAIL"
+    },
+    {
+      "task_id": "test_stem_biology_008",
+      "tps": 3.991496862276782,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_album_review_003",
+      "tps": 3.4377176760483623,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_extraction_001",
+      "tps": 1.0,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_security_incident_005",
+      "tps": 3.9563292461258603,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_discharge_001",
+      "tps": 3.230535752091374,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "stem_observations_006",
+      "tps": 5.610763118637455,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "research_paper_argument_004",
+      "tps": 2.126183104394373,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_security_incident_008",
+      "tps": 2.7165716193608365,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "stem_observations_007",
+      "tps": 5.807121318649522,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_case_timeline_005",
+      "tps": 2.5561139379577917,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_stem_biology_006",
+      "tps": 5.169931498617955,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_people_003",
+      "tps": 7.515269466281209,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_legal_contracts_003",
+      "tps": 4.544542141098651,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "stem_observations_003",
+      "tps": 6.639252502711332,
+      "gold_keys": 9,
+      "system_keys": 9,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_security_incident_010",
+      "tps": 2.6934220559757267,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_legal_legislation_003",
+      "tps": 3.8270135527089844,
+      "gold_keys": 5,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_legal_contracts_008",
+      "tps": 4.0,
+      "gold_keys": 9,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "stem_observations_008",
+      "tps": 4.895611705381394,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_case_timeline_008",
+      "tps": 2.3420083925887436,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_environmental_assessments_005",
+      "tps": 1.8422534986340355,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_literature_002",
+      "tps": 4.478240060559409,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_theater_010",
+      "tps": 5.404069418400505,
+      "gold_keys": 11,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_people_001",
+      "tps": 6.0,
+      "gold_keys": 9,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_stem_biology_003",
+      "tps": 5.297338792221085,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_media_001",
+      "tps": 8.72946979249113,
+      "gold_keys": 10,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_general_disasters_007",
+      "tps": 8.798933202135188,
+      "gold_keys": 10,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_theater_009",
+      "tps": 7.218707130093614,
+      "gold_keys": 11,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_album_review_001",
+      "tps": 0.0,
+      "gold_keys": 8,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_media_002",
+      "tps": 4.322785847009271,
+      "gold_keys": 10,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_stem_biology_002",
+      "tps": 4.0,
+      "gold_keys": 8,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_people_002",
+      "tps": 5.680837309891925,
+      "gold_keys": 9,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_people_004",
+      "tps": 7.786333774266058,
+      "gold_keys": 9,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_people_005",
+      "tps": 5.2,
+      "gold_keys": 9,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_environmental_assessments_003",
+      "tps": 2.795446421702059,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_security_incident_003",
+      "tps": 3.63196663864333,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_trials_003",
+      "tps": 0.0,
+      "gold_keys": 10,
+      "system_keys": 0,
+      "status": "FAIL"
+    },
+    {
+      "task_id": "test_legal_legislation_002",
+      "tps": 3.5477461350260393,
+      "gold_keys": 5,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_discharge_009",
+      "tps": 4.82804747083857,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_security_incident_007",
+      "tps": 2.945038754394741,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "research_paper_argument_008",
+      "tps": 4.107298613051778,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_discharge_003",
+      "tps": 5.265334788926799,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_album_review_010",
+      "tps": 2.9421356771768226,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_case_timeline_009",
+      "tps": 2.024638903209011,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "research_paper_argument_003",
+      "tps": 2.140661771550699,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_case_timeline_010",
+      "tps": 2.2018049643100075,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_environmental_assessments_001",
+      "tps": 3.0028310446292066,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_literature_001",
+      "tps": 3.497659340588862,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "medical_discharge_008",
+      "tps": 4.917240899544752,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_security_incident_001",
+      "tps": 2.520648320027383,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_theater_005",
+      "tps": 6.3981040598672765,
+      "gold_keys": 11,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "legal_case_timeline_001",
+      "tps": 2.6977665683056995,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_stem_biology_007",
+      "tps": 3.297456690011058,
+      "gold_keys": 8,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "research_paper_argument_001",
+      "tps": 2.3334681859146684,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_theater_007",
+      "tps": 7.0,
+      "gold_keys": 11,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "research_paper_argument_002",
+      "tps": 1.8030002378484733,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_trials_007",
+      "tps": 0.0,
+      "gold_keys": 10,
+      "system_keys": 0,
+      "status": "FAIL"
+    },
+    {
+      "task_id": "cultural_theater_002",
+      "tps": 7.821428571428571,
+      "gold_keys": 11,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_medical_diseases_005",
+      "tps": 2.587794460892467,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "technical_security_incident_009",
+      "tps": 3.851381058132689,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_theater_008",
+      "tps": 4.042021451137866,
+      "gold_keys": 11,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_extraction_002",
+      "tps": 0.8194257592833624,
+      "gold_keys": 1,
+      "system_keys": 1,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_theater_006",
+      "tps": 9.308141857507257,
+      "gold_keys": 11,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "research_paper_argument_005",
+      "tps": 2.115639412217836,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "research_paper_argument_010",
+      "tps": 2.0175707473922917,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_general_disasters_003",
+      "tps": 6.838048419630532,
+      "gold_keys": 10,
+      "system_keys": 10,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_album_review_005",
+      "tps": 3.4124270956379408,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_theater_001",
+      "tps": 6.666666666666667,
+      "gold_keys": 11,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_cultural_literature_003",
+      "tps": 3.4107474388908727,
+      "gold_keys": 6,
+      "system_keys": 6,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_stem_astronomy_detailed_005",
+      "tps": 3.0,
+      "gold_keys": 9,
+      "system_keys": 4,
+      "status": "PASS"
+    },
+    {
+      "task_id": "research_paper_argument_006",
+      "tps": 3.217382311599695,
+      "gold_keys": 8,
+      "system_keys": 8,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_legal_judicial_004",
+      "tps": 3.2193574368316735,
+      "gold_keys": 5,
+      "system_keys": 5,
+      "status": "PASS"
+    },
+    {
+      "task_id": "cultural_album_review_004",
+      "tps": 2.6984727147363614,
+      "gold_keys": 8,
+      "system_keys": 7,
+      "status": "PASS"
+    },
+    {
+      "task_id": "test_environmental_assessments_006",
+      "tps": 4.553546640274644,
+      "gold_keys": 8,
+      "system_keys": 6,
+      "status": "PASS"
     }
   ]
 }

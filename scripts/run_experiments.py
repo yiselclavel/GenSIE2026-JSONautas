@@ -162,13 +162,13 @@ if __name__ == "__main__":
     # You can modify base_url and api_key depending on whether you use ollama, lmstudio, etc.
     experiments = [
         # You can add more model or pipeline combinations here...
-        {
-            "pipeline": "grammar_cd",
-            "model": "qwen3:14b",
-            "base_url": "http://localhost:11434/v1",
-            "api_key": "ollama",   
-            "data_dir": "data/test"
-        },
+        # {
+        #     "pipeline": "grammar_cd",
+        #     "model": "qwen3:14b",
+        #     "base_url": "http://localhost:11434/v1",
+        #     "api_key": "ollama",   
+        #     "data_dir": "data/test"
+        # },
         {
             "pipeline": "baseline",
             "model": "qwen3:14b",
