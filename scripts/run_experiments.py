@@ -170,7 +170,7 @@ if __name__ == "__main__":
         #     "data_dir": "data/test"
         # },
         {
-            "pipeline": "baseline",
+            "pipeline": "prompt_eng",
             "model": "qwen3:14b",
             "base_url": "http://localhost:11434/v1",
             "api_key": "ollama",   
