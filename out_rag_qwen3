@@ -1,0 +1,202 @@
+Auditing Team: JSONautas
+Error processing test_stem_observations_008.json: timed out
+Error processing test_research_paper_argument_006.json: timed out
+Error processing test_cultural_album_review_002.json: timed out
+Error processing test_environmental_assessments_007.json: timed out
+Error processing test_technical_security_incident_004.json: timed out
+Error processing test_cultural_theater_005.json: timed out
+Error processing test_stem_biology_002.json: timed out
+Error processing test_cultural_theater_010.json: timed out
+Error processing test_environmental_assessments_006.json: timed out
+Error processing test_cultural_album_review_003.json: timed out
+Error processing test_cultural_theater_003.json: timed out
+Error processing test_stem_astronomy_detailed_003.json: timed out
+Error processing test_cultural_theater_008.json: timed out
+Error processing test_legal_case_timeline_006.json: timed out
+Error processing test_legal_legislation_002.json: timed out
+Error processing test_cultural_theater_001.json: timed out
+Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 4:22:08
+                       Evaluation Results (Pipeline: rag)                       
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ Task ID                            ┃  TPS ┃ Gold Keys ┃ System Keys ┃ Status ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━┩
+│ test_cultural_literature_002       │ 4.16 │         6 │           6 │  PASS  │
+│ research_paper_argument_005        │ 4.60 │         8 │           8 │  PASS  │
+│ test_medical_trials_002            │ 0.00 │        10 │           1 │  PASS  │
+│ cultural_theater_006               │ 7.00 │        11 │           7 │  PASS  │
+│ test_stem_astronomy_detailed_004   │ 4.00 │         9 │           5 │  PASS  │
+│ test_legal_contracts_005           │ 5.00 │         9 │           7 │  PASS  │
+│ test_medical_diseases_002          │ 1.75 │         6 │           6 │  PASS  │
+│ test_cultural_literature_003       │ 3.22 │         6 │           5 │  PASS  │
+│ research_paper_argument_003        │ 3.90 │         8 │           8 │  PASS  │
+│ test_stem_biology_010              │ 5.30 │         8 │           6 │  PASS  │
+│ cultural_album_review_007          │ 3.72 │         8 │           7 │  PASS  │
+│ stem_observations_008              │ 0.00 │         9 │           0 │  FAIL  │
+│ research_paper_argument_006        │ 0.00 │         8 │           0 │  FAIL  │
+│ test_environmental_assessments_002 │ 4.00 │         8 │           8 │  PASS  │
+│ test_general_disasters_004         │ 8.92 │        10 │          10 │  PASS  │
+│ test_general_disasters_005         │ 8.35 │        10 │          10 │  PASS  │
+│ test_technical_software_002        │ 6.54 │         9 │           9 │  PASS  │
+│ cultural_album_review_002          │ 0.00 │         8 │           0 │  FAIL  │
+│ technical_security_incident_007    │ 4.45 │         8 │           8 │  PASS  │
+│ test_stem_biology_008              │ 3.95 │         8 │           6 │  PASS  │
+│ medical_discharge_001              │ 4.36 │         8 │           8 │  PASS  │
+│ test_general_disasters_007         │ 8.81 │        10 │          10 │  PASS  │
+│ cultural_album_review_010          │ 4.43 │         8 │           7 │  PASS  │
+│ research_paper_argument_001        │ 3.78 │         8 │           8 │  PASS  │
+│ medical_discharge_007              │ 5.09 │         8 │           7 │  PASS  │
+│ test_cultural_people_001           │ 7.00 │         9 │           7 │  PASS  │
+│ test_environmental_assessments_005 │ 2.26 │         8 │           7 │  PASS  │
+│ test_stem_biology_007              │ 4.30 │         8 │           6 │  PASS  │
+│ cultural_theater_007               │ 7.00 │        11 │           7 │  PASS  │
+│ cultural_album_review_004          │ 4.61 │         8 │           8 │  PASS  │
+│ technical_security_incident_002    │ 3.47 │         8 │           8 │  PASS  │
+│ medical_discharge_003              │ 5.72 │         8 │           7 │  PASS  │
+│ test_stem_biology_001              │ 5.30 │         8 │           6 │  PASS  │
+│ stem_observations_009              │ 3.70 │         9 │           8 │  PASS  │
+│ test_medical_diseases_001          │ 4.61 │         6 │           6 │  PASS  │
+│ test_legal_legislation_006         │ 4.32 │         5 │           5 │  PASS  │
+│ cultural_theater_009               │ 6.28 │        11 │           7 │  PASS  │
+│ test_cultural_media_003            │ 5.51 │        10 │           9 │  PASS  │
+│ test_legal_judicial_003            │ 3.00 │         5 │           5 │  PASS  │
+│ test_cultural_entities_001         │ 0.50 │         1 │           1 │  PASS  │
+│ test_cultural_extraction_001       │ 1.00 │         1 │           1 │  PASS  │
+│ test_cultural_people_005           │ 5.57 │         9 │           7 │  PASS  │
+│ cultural_theater_004               │ 6.01 │        11 │           7 │  PASS  │
+│ test_environmental_assessments_001 │ 5.60 │         8 │           8 │  PASS  │
+│ test_environmental_assessments_007 │ 0.00 │         8 │           0 │  FAIL  │
+│ stem_observations_010              │ 6.52 │         9 │           9 │  PASS  │
+│ research_paper_argument_010        │ 5.28 │         8 │           8 │  PASS  │
+│ test_cultural_people_002           │ 6.68 │         9 │           7 │  PASS  │
+│ test_environmental_assessments_004 │ 3.94 │         8 │           8 │  PASS  │
+│ legal_case_timeline_007            │ 2.06 │         6 │           6 │  PASS  │
+│ technical_security_incident_001    │ 3.15 │         8 │           8 │  PASS  │
+│ technical_security_incident_004    │ 0.00 │         8 │           0 │  FAIL  │
+│ legal_case_timeline_002            │ 3.09 │         6 │           6 │  PASS  │
+│ stem_observations_007              │ 6.37 │         9 │           8 │  PASS  │
+│ stem_observations_005              │ 6.94 │         9 │           8 │  PASS  │
+│ cultural_theater_005               │ 0.00 │        11 │           0 │  FAIL  │
+│ test_medical_diseases_006          │ 4.73 │         6 │           6 │  PASS  │
+│ cultural_album_review_008          │ 4.66 │         8 │           8 │  PASS  │
+│ test_general_disasters_003         │ 6.75 │        10 │          10 │  PASS  │
+│ test_technical_software_001        │ 6.53 │         9 │           8 │  PASS  │
+│ test_stem_biology_002              │ 0.00 │         8 │           0 │  FAIL  │
+│ technical_security_incident_008    │ 4.16 │         8 │           8 │  PASS  │
+│ test_medical_diseases_003          │ 4.46 │         6 │           6 │  PASS  │
+│ test_medical_trials_004            │ 0.00 │        10 │           1 │  PASS  │
+│ test_stem_biology_003              │ 3.92 │         8 │           6 │  PASS  │
+│ cultural_theater_010               │ 0.00 │        11 │           0 │  FAIL  │
+│ stem_observations_006              │ 6.71 │         9 │           8 │  PASS  │
+│ test_cultural_media_001            │ 8.60 │        10 │          10 │  PASS  │
+│ test_stem_biology_005              │ 5.30 │         8 │           6 │  PASS  │
+│ test_medical_diseases_004          │ 4.84 │         6 │           6 │  PASS  │
+│ research_paper_argument_004        │ 4.27 │         8 │           8 │  PASS  │
+│ technical_security_incident_005    │ 3.34 │         8 │           8 │  PASS  │
+│ medical_discharge_009              │ 6.05 │         8 │           8 │  PASS  │
+│ legal_case_timeline_008            │ 1.73 │         6 │           6 │  PASS  │
+│ test_environmental_assessments_006 │ 0.00 │         8 │           0 │  FAIL  │
+│ test_cultural_literature_004       │ 3.47 │         6 │           6 │  PASS  │
+│ test_medical_trials_005            │ 0.00 │        10 │           1 │  PASS  │
+│ test_cultural_people_003           │ 6.27 │         9 │           7 │  PASS  │
+│ test_stem_biology_006              │ 5.30 │         8 │           6 │  PASS  │
+│ legal_case_timeline_009            │ 3.21 │         6 │           6 │  PASS  │
+│ research_paper_argument_008        │ 5.04 │         8 │           8 │  PASS  │
+│ research_paper_argument_002        │ 3.68 │         8 │           8 │  PASS  │
+│ test_legal_contracts_003           │ 4.54 │         9 │           8 │  PASS  │
+│ test_cultural_literature_001       │ 3.43 │         6 │           4 │  PASS  │
+│ test_stem_astronomy_detailed_005   │ 3.00 │         9 │           4 │  PASS  │
+│ research_paper_argument_007        │ 4.10 │         8 │           8 │  PASS  │
+│ technical_security_incident_003    │ 2.76 │         8 │           7 │  PASS  │
+│ test_medical_trials_006            │ 0.00 │        10 │           1 │  PASS  │
+│ test_legal_contracts_008           │ 5.00 │         9 │           8 │  PASS  │
+│ legal_case_timeline_005            │ 2.97 │         6 │           6 │  PASS  │
+│ stem_observations_001              │ 7.10 │         9 │           8 │  PASS  │
+│ test_legal_judicial_002            │ 2.65 │         5 │           5 │  PASS  │
+│ test_general_disasters_006         │ 9.42 │        10 │          10 │  PASS  │
+│ test_legal_legislation_005         │ 3.81 │         5 │           5 │  PASS  │
+│ medical_discharge_008              │ 5.57 │         8 │           7 │  PASS  │
+│ test_legal_legislation_004         │ 4.30 │         5 │           5 │  PASS  │
+│ test_legal_judicial_004            │ 2.53 │         5 │           5 │  PASS  │
+│ test_cultural_extraction_002       │ 1.00 │         1 │           1 │  PASS  │
+│ cultural_theater_002               │ 5.71 │        11 │           7 │  PASS  │
+│ cultural_album_review_006          │ 5.15 │         8 │           8 │  PASS  │
+│ test_general_disasters_002         │ 8.13 │        10 │          10 │  PASS  │
+│ test_medical_diseases_005          │ 2.42 │         6 │           6 │  PASS  │
+│ cultural_album_review_003          │ 0.00 │         8 │           0 │  FAIL  │
+│ cultural_theater_003               │ 0.00 │        11 │           0 │  FAIL  │
+│ test_stem_astronomy_detailed_003   │ 0.00 │         9 │           0 │  FAIL  │
+│ medical_discharge_006              │ 6.27 │         8 │           8 │  PASS  │
+│ cultural_theater_008               │ 0.00 │        11 │           0 │  FAIL  │
+│ test_legal_legislation_003         │ 3.77 │         5 │           5 │  PASS  │
+│ test_cultural_monuments_003        │ 0.00 │         6 │           1 │  PASS  │
+│ technical_security_incident_006    │ 5.14 │         8 │           8 │  PASS  │
+│ legal_case_timeline_001            │ 3.16 │         6 │           6 │  PASS  │
+│ medical_discharge_010              │ 3.72 │         8 │           7 │  PASS  │
+│ test_environmental_assessments_003 │ 1.91 │         8 │           8 │  PASS  │
+│ research_paper_argument_009        │ 4.36 │         8 │           8 │  PASS  │
+│ test_medical_trials_008            │ 0.00 │        10 │           1 │  PASS  │
+│ test_stem_biology_009              │ 3.05 │         8 │           4 │  PASS  │
+│ legal_case_timeline_006            │ 0.00 │         6 │           0 │  FAIL  │
+│ test_legal_legislation_002         │ 0.00 │         5 │           0 │  FAIL  │
+│ test_cultural_monuments_002        │ 0.00 │         6 │           1 │  PASS  │
+│ test_medical_trials_007            │ 0.00 │        10 │           1 │  PASS  │
+│ test_cultural_literature_005       │ 6.00 │         6 │           6 │  PASS  │
+│ legal_case_timeline_004            │ 1.75 │         6 │           6 │  PASS  │
+│ cultural_theater_001               │ 0.00 │        11 │           0 │  FAIL  │
+│ test_stem_biology_004              │ 4.29 │         8 │           6 │  PASS  │
+│ legal_case_timeline_003            │ 1.71 │         6 │           6 │  PASS  │
+│ technical_security_incident_010    │ 3.93 │         8 │           7 │  PASS  │
+│ cultural_album_review_005          │ 4.26 │         8 │           7 │  PASS  │
+│ test_cultural_people_004           │ 7.00 │         9 │           7 │  PASS  │
+│ stem_observations_004              │ 5.59 │         9 │           8 │  PASS  │
+│ test_medical_trials_001            │ 0.00 │        10 │           1 │  PASS  │
+│ cultural_album_review_001          │ 3.24 │         8 │           7 │  PASS  │
+│ stem_observations_003              │ 7.73 │         9 │           8 │  PASS  │
+│ stem_observations_002              │ 8.58 │         9 │           9 │  PASS  │
+│ test_cultural_media_002            │ 5.56 │        10 │           8 │  PASS  │
+│ cultural_album_review_009          │ 4.46 │         8 │           7 │  PASS  │
+│ test_stem_astronomy_003            │ 7.34 │         9 │           9 │  PASS  │
+│ medical_discharge_004              │ 5.95 │         8 │           8 │  PASS  │
+│ test_general_disasters_001         │ 8.52 │        10 │          10 │  PASS  │
+│ medical_discharge_005              │ 6.18 │         8 │           8 │  PASS  │
+│ technical_security_incident_009    │ 2.87 │         8 │           7 │  PASS  │
+│ test_stem_astronomy_002            │ 3.87 │         9 │           5 │  PASS  │
+│ medical_discharge_002              │ 7.13 │         8 │           8 │  PASS  │
+│ test_legal_legislation_001         │ 4.08 │         5 │           5 │  PASS  │
+│ test_medical_trials_003            │ 0.00 │        10 │           1 │  PASS  │
+│ legal_case_timeline_010            │ 1.51 │         6 │           6 │  PASS  │
+└────────────────────────────────────┴──────┴───────────┴─────────────┴────────┘
+  Aggregate Metrics   
+┌───────────┬────────┐
+│ Precision │ 0.6714 │
+│ Recall    │ 0.4880 │
+│ Micro-F1  │ 0.5652 │
+└───────────┴────────┘
+
+Report saved to results/report_rag_qwen3_14b.json
+[*] README.md updated with results for rag / qwen3:14b
+
+Summary of Results:
+-----------------------------------------------------------------------------------------------------------------------------
+Pipeline        | Model                | F1         | Environment     | Date                
+-----------------------------------------------------------------------------------------------------------------------------
+rag             | qwen3:14b            | 0.5652133631569419 | Ollama          | 2026-07-02 03:23:44 
+-----------------------------------------------------------------------------------------------------------------------------
+Starting experiment suite...
+
+============================================================
+Starting Test: Pipeline='rag', Model='qwen3:14b'
+============================================================
+[*] Updating MODEL = qwen3:14b in .env
+[*] Updating OPENAI_BASE_URL = http://localhost:11434/v1 in .env
+[*] Updating OPENAI_API_KEY = sk-dummy in .env
+[*] Starting GenSIE server to apply the new configuration...
+[*] Waiting for the server to be ready on port 8000...
+[*] Server is ready!
+[*] Running evaluation for 'rag'...
+[*] Evaluation completed. Report saved at: results/report_rag_qwen3_14b.json
+[*] Updating README.md table...
+[*] Stopping the GenSIE server...
+[*] Server stopped.
+
+All experiments have finished.

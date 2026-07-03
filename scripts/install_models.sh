@@ -61,6 +61,13 @@ echo ""
 # 2. Definición de Modelos Disponibles
 # Array de pares: "tag:nombre_display"
 MODELS=(
+        "llama3.1:8b|Llama 3.1 8b"
+            "llama3.2:3b|Llama 3.2 3b"
+                "llama3.2:1b|Llama 3.2 1b"
+                    "cas/salamandra-7b-instruct|Salamandra 7b Instruct"
+                        "qwen2.5:14b|Qwen 2.5 14b"
+                            "qwen3:14b |Qwen 3 14B"
+                                "gemma2:2b|Gemma 2b"
     "llama3.1:8b|Llama 3.1 8b"
     "llama3.2:3b|Llama 3.2 3b"
     "llama3.2:1b|Llama 3.2 1b"
