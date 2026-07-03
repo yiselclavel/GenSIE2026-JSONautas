@@ -116,7 +116,7 @@ Check [EVALUATION_INSTRUCTION.md](EVALUATION_INSTRUCTION.md) for running experim
 | grammar_cd | gemma4:e4b     | 0.5558656576688289 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-06-28 16:16:34 |
 | baseline   | gemma4:e4b     | 0.4061296581515741 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-06-28 16:58:42 |
 | prompt_eng | qwen3:14b      | 0.613406124299881 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-06-30 22:41:10 |
-| rag        | qwen3:14b      | 0.0      | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-07-02 17:28:40 |
+| rag        | qwen3:14b      | 0.5811802117588742 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-07-03 22:06:10 |
 | rag        | gemma4:e4b     | 0.0      | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-07-03 15:54:03 |
 | prompt_eng | gemma4:e4b     | 0.3513243646932171 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-07-02 17:28:26 |
 | rag        | qwen2.5:14b    | 0.7220280425138442 | CPU:i5-10 RAM:16GB    | 120     | Ollama     | Q8_0         | 2026-07-03 16:04:06 |

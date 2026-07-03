@@ -183,13 +183,20 @@ if __name__ == "__main__":
          #   "api_key": "ollama",   
          #   "data_dir": "data/test"
         #},
-        {
+                {
             "pipeline": "rag",
-            "model": "qwen2.5:14b",
+            "model": "qwen3:14b",
             "base_url": "http://localhost:11434/v1",
             "api_key": "ollama",   
-            "data_dir": "data/starter"
+            "data_dir": "data/test"
         },
+        #{
+         #   "pipeline": "rag",
+         #   "model": "qwen2.5:14b",
+         #   "base_url": "http://localhost:11434/v1",
+         #   "api_key": "ollama",   
+         #   "data_dir": "data/starter"
+        #},
         # {
         #     "pipeline": "gramar_cd_prompt",
         #     "model": "llama3.2:1b",
