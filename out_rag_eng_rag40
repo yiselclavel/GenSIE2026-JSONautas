@@ -334,69 +334,7 @@ Pipeline        | Model                | F1         | Environment     | Date
 -----------------------------------------------------------------------------------------------------------------------------
 prompt_eng      | gemma4:e4b           | 0.3513243646932171 | Ollama          | 2026-07-02 17:28:26 
 -----------------------------------------------------------------------------------------------------------------------------
-Auditing Team: JSONautas
-Processing tasks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:04
-                  Evaluation Results (Pipeline: rag)                  
-┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━┓
-┃ Task ID                  ┃  TPS ┃ Gold Keys ┃ System Keys ┃ Status ┃
-┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━┩
-│ legal_extraction_002     │ 0.00 │         1 │           1 │  PASS  │
-│ technical_software_005   │ 0.00 │         9 │           1 │  PASS  │
-│ medical_extraction_001   │ 0.00 │         1 │           1 │  PASS  │
-│ legal_legislation_004    │ 0.00 │         5 │           1 │  PASS  │
-│ technical_software_001   │ 0.00 │         9 │           1 │  PASS  │
-│ medical_drug_004         │ 0.00 │         6 │           1 │  PASS  │
-│ legal_legislation_002    │ 0.00 │         5 │           1 │  PASS  │
-│ technical_extraction_001 │ 0.00 │         1 │           1 │  PASS  │
-│ cultural_media_003       │ 0.00 │         8 │           1 │  PASS  │
-│ legal_extraction_001     │ 0.00 │         1 │           1 │  PASS  │
-│ cultural_media_002       │ 0.00 │         9 │           1 │  PASS  │
-│ legal_legislation_005    │ 0.00 │         5 │           1 │  PASS  │
-│ technical_software_004   │ 0.00 │         9 │           1 │  PASS  │
-│ technical_extraction_002 │ 0.00 │         1 │           1 │  PASS  │
-│ technical_software_002   │ 0.00 │         9 │           1 │  PASS  │
-│ cultural_extraction_001  │ 0.00 │         1 │           1 │  PASS  │
-│ technical_software_006   │ 0.00 │         9 │           1 │  PASS  │
-│ medical_drug_001         │ 0.00 │         6 │           1 │  PASS  │
-│ technical_entities_001   │ 0.00 │         1 │           1 │  PASS  │
-│ cultural_media_005       │ 0.00 │         8 │           1 │  PASS  │
-│ cultural_media_004       │ 0.00 │         8 │           1 │  PASS  │
-│ legal_legislation_001    │ 0.00 │         5 │           1 │  PASS  │
-│ technical_extraction_003 │ 0.00 │         1 │           1 │  PASS  │
-│ legal_legislation_003    │ 0.00 │         5 │           1 │  PASS  │
-│ technical_software_003   │ 0.00 │         9 │           1 │  PASS  │
-│ cultural_extraction_002  │ 0.00 │         1 │           1 │  PASS  │
-│ medical_drug_002         │ 0.00 │         6 │           1 │  PASS  │
-│ cultural_entities_002    │ 0.00 │         1 │           1 │  PASS  │
-│ medical_entities_002     │ 0.00 │         1 │           1 │  PASS  │
-│ medical_drug_005         │ 0.00 │         6 │           1 │  PASS  │
-│ technical_entities_002   │ 0.00 │         1 │           1 │  PASS  │
-│ medical_extraction_002   │ 0.00 │         1 │           1 │  PASS  │
-│ cultural_entities_001    │ 0.00 │         1 │           1 │  PASS  │
-│ medical_drug_003         │ 0.00 │         6 │           1 │  PASS  │
-│ technical_software_007   │ 0.00 │         9 │           1 │  PASS  │
-│ technical_entities_003   │ 0.00 │         1 │           1 │  PASS  │
-│ medical_entities_001     │ 0.00 │         1 │           1 │  PASS  │
-│ cultural_media_001       │ 0.00 │         8 │           1 │  PASS  │
-│ medical_extraction_003   │ 0.00 │         1 │           1 │  PASS  │
-│ legal_entities_001       │ 0.00 │         1 │           1 │  PASS  │
-└──────────────────────────┴──────┴───────────┴─────────────┴────────┘
-  Aggregate Metrics   
-┌───────────┬────────┐
-│ Precision │ 0.0000 │
-│ Recall    │ 0.0000 │
-│ Micro-F1  │ 0.0000 │
-└───────────┴────────┘
 
-Report saved to results/report_rag_qwen3_14b.json
-[*] README.md updated with results for rag / qwen3:14b
-
-Summary of Results:
------------------------------------------------------------------------------------------------------------------------------
-Pipeline        | Model                | F1         | Environment     | Date                
------------------------------------------------------------------------------------------------------------------------------
-rag             | qwen3:14b            | 0.0        | Ollama          | 2026-07-02 17:28:40 
------------------------------------------------------------------------------------------------------------------------------
 Starting experiment suite...
 
 ============================================================
@@ -431,19 +369,3 @@ Starting Test: Pipeline='prompt_eng', Model='gemma4:e4b'
 [*] Server stopped.
 
 
-============================================================
-Starting Test: Pipeline='rag', Model='qwen3:14b'
-============================================================
-[*] Updating MODEL = qwen3:14b in .env
-[*] Updating OPENAI_BASE_URL = http://localhost:11434/v1 in .env
-[*] Updating OPENAI_API_KEY = sk-dummy in .env
-[*] Starting GenSIE server to apply the new configuration...
-[*] Waiting for the server to be ready on port 8000...
-[*] Server is ready!
-[*] Running evaluation for 'rag'...
-[*] Evaluation completed. Report saved at: results/report_rag_qwen3_14b.json
-[*] Updating README.md table...
-[*] Stopping the GenSIE server...
-[*] Server stopped.
-
-All experiments have finished.
