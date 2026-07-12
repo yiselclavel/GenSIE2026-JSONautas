@@ -162,7 +162,7 @@ MAX_TOKENS=4096
 ### Pipelines
 
 * prompt_eng: Standard prompt-based extraction.
-* rag_domain: RAG-based extraction.
+* rag: RAG-based extraction.
 * grammar_cd: Extraction based on Grammar-Constrained Decoding.
 
 
